@@ -63,11 +63,13 @@ const paths = {
     "M6 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6v8m0 6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M18 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6q0 6-6 6l-4 2",
   back: "M21 12H3m7-7-7 7 7 7",
   close: "M5 5l14 14M5 19 19 5",
+  eye: "M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  eyeOff: "M3 3l18 18M9 4.5Q16 2 22 12l-3 4M6 6Q4 8 2 12Q9 23 17 18M9 9a4 4 0 0 0 6 6",
 };
 const glyph = (name) => icon(paths[name] || paths.book);
 const arrow = icon("M3 12h18m-7-7 7 7-7 7");
 const pages = {
-  404: "404 · Page not found",
+  404: "404 Page not found",
   home: "Home",
   classes: "Classes",
   resources: "Resources",
@@ -78,7 +80,7 @@ const pages = {
   "exit-ticket": "Exit tickets",
 };
 document.documentElement.lang = "en";
-document.title = (pages[page] ? pages[page] + " · " : "") + "Supérate Classes";
+document.title = (pages[page] ? pages[page] + " | " : "") + "Supérate Classes";
 const mainSections = {
   classroom: "classes",
   presentation: "classes",
@@ -151,7 +153,7 @@ function campusFooter() {
  ${groups.map(([heading, links]) => `<section aria-label="${heading}"><h2>${heading}</h2>${links.join("")}</section>`).join("")}
  <div><h2>Local time</h2><time></time><p>Panama (UTC−5)</p></div>
  </div>
- <div class="footer-end"><span>© ${year.format(new Date())} ¡Supérate! · Fundación Alberto Motta</span><button type="button">Back to top ${arrow}</button></div>
+ <div class="footer-end"><span>© ${year.format(new Date())} ¡Supérate! Fundación Alberto Motta</span><button type="button">Back to top ${arrow}</button></div>
  <div class="footer-word" aria-hidden="true">Supérate</div>
  </div></footer>`,
   );
@@ -169,7 +171,7 @@ function campusFooter() {
           !window.ResizeObserver
         )
           return;
-        import("./assets/footer-silk.js?v=0041b04bbfef")
+        import("./assets/footer-silk.js?v=33759a0d7c26")
           .then((m) => m.enhanceFooter(footer.querySelector(".footer-silk")))
           .catch(() => {
             /* El degradado CSS conserva la firma. */

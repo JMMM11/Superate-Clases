@@ -61,14 +61,61 @@ if (page === "home") {
   window.addEventListener("pageshow", resumeVideo);
   $("#copy").innerHTML =
     `<div class="kicker">${glyph("code")} Student campus</div>
- <h1>Supérate <em>Classes</em></h1>
- <p>Choose your classroom or try a coding exercise.</p>
- <div class="row">${["Junior", "Freshman"].map((name) => `<a class="btn" href="classes.html?level=${name}">${glyph(name === "Junior" ? "code" : "lab")} ${levelLabel(name)}</a>`).join("")}
- <a href="#links">Practice ${arrow}</a></div>`;
+ <h1 aria-label="Supérate Classes"><span aria-hidden="true">Supérate </span><em aria-hidden="true">Classes</em></h1>`;
+  typeHeadlines($("#copy h1"));
+  const track = $(".tech-track");
+  const repeat = track.cloneNode(true);
+  repeat.setAttribute("aria-hidden", "true");
+  track.after(repeat);
   const statement = $(".statement p");
   statement.innerHTML =
     "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.";
   reveal(statement);
+}
+
+function typeHeadlines(title) {
+  const phrases = [
+    ["Supérate ", "Classes"],
+    ["Think, plan, ", "code"],
+    ["Imagine it, ", "build it"],
+    ["Build, test, ", "repeat"],
+  ];
+  const [lead, accent] = title.children;
+  let index = 0, count = phrases[0].join("").length, deleting = true;
+  let timer, visible = true;
+  function tick() {
+    const [start, end] = phrases[index];
+    count += deleting ? -1 : 1;
+    lead.textContent = start.slice(0, count);
+    accent.textContent = end.slice(0, Math.max(0, count - start.length));
+    if (!count) {
+      index = (index + 1) % phrases.length;
+      deleting = false;
+    } else if (count === start.length + end.length) {
+      deleting = true;
+    }
+    const complete = count === start.length + end.length;
+    const delay = complete ? 2800 : count === 0 ? 180 : deleting ? 42 : 82;
+    timer = setTimeout(tick, delay);
+  }
+  function sync() {
+    clearTimeout(timer);
+    if (reduced.matches || !visible || document.hidden) {
+      index = 0;
+      [lead.textContent, accent.textContent] = phrases[0];
+      count = lead.textContent.length + accent.textContent.length;
+      deleting = true;
+    } else timer = setTimeout(tick, 3200);
+  }
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(title);
+  }
+  sync();
 }
 
 function reveal(p) {
@@ -199,6 +246,7 @@ function requestScene() {
     for (const [frame, scene] of scenes) {
       if (reduced.matches) {
         scene.media.style.translate = "none";
+        scene.media.style.scale = "none";
         continue;
       }
       if (!scene.visible) continue;
@@ -210,7 +258,11 @@ function requestScene() {
           (innerHeight - box.height - 2 * box.top) / (innerHeight + box.height),
         ),
       );
-      scene.media.style.translate = "0 " + progress * scale * 6.5 + "%";
+      if (frame.classList.contains("hero")) {
+        const depth = Math.max(0, Math.min(1, -box.top / box.height)) * scale;
+        scene.media.style.translate = `0 ${depth * box.height * 0.26}px`;
+        scene.media.style.scale = String(1 + depth * 0.08);
+      } else scene.media.style.translate = "0 " + progress * scale * 6.5 + "%";
     }
   });
 }

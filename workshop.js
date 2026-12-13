@@ -50,7 +50,7 @@ function startWorkshop(host) {
           "</button>",
         css: `button { border-radius: ${state.radius}px; }`,
         js: "let count = 0;\nbutton.onclick = () => {\n  result.textContent = ++count;\n};",
-        ux: "button:focus-visible {\n  outline: 3px solid #007399;\n  outline-offset: 4px;\n}",
+        ux: "button:focus-visible {\n  outline: 3px solid #03588C;\n  outline-offset: 4px;\n}",
       }[id];
       if (id === "js") $("#result").textContent = String(state.clicks);
     }

@@ -49,7 +49,7 @@
     )
       return;
     requested = true;
-    import("./assets/nav-water.js?v=98ccace69dd6")
+    import("./assets/nav-water.js?v=e774bcab7bcd")
       .then((module) => module.enhanceNavigation(menu))
       .catch(() => {
         // La barra inicial conserva todas sus acciones si la mejora opcional falla.

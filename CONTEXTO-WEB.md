@@ -23,7 +23,7 @@ El nombre visible del grupo es **Freshmen**. El identificador interno `Freshman`
 | Ruta | Qué ofrece | Archivos de lógica |
 | --- | --- | --- |
 | index.html | Foto, logo, título y entrada automática con acercamiento. El logo adelanta la entrada. | campus.js |
-| home.html | Timelapse, accesos Junior y Freshmen, frase animada, laboratorio #links, avisos #board y recomendaciones #picks. | campus.js, workshop.js |
+| home.html | Timelapse con parallax, título animado sin botones, frase editorial, carrusel de tecnologías, laboratorio #links, valores #calls-to-action, avisos #board y recomendaciones #picks. | campus.js, workshop.js |
 | classes.html | Elección de aula y diálogo de clave. El parámetro level abre el nivel elegido o reutiliza su sesión. | classrooms.js |
 | classroom.html?level=Junior o Freshmen | Catálogo de doce categorías, detalle por ancla, filtros, progreso y avisos del grupo. | classrooms.js |
 | presentation.html?level=Junior o Freshmen | Índice con título, número, fecha, búsqueda y filtro por mes. Cada clase abre en otra pestaña. | learning.js, data/presentations.js |
@@ -92,7 +92,7 @@ El ZIP llama a los grupos Juniors y Freshmen. Las carpetas de las presentaciones
 - `campus.js` controla portada, video, entrada de la frase, cambio de color de la cabecera y parallax. `workshop.js` crea secciones cuando se aproximan al área visible. `data/campus.js` define prácticas y temas sugeridos. `data/news.js` reúne avisos de muestra y locales.
 - `data/classes.js` define claves de demostración, categorías y enlaces. Conservar los identificadores porque los usa el progreso. `classrooms.js` gestiona acceso, detalle y panel. `data/slides.js` conserva el repaso. `learning.js` presenta biblioteca, mural, repaso e índice 2027.
 - `tools/import-2027.ps1` se usa únicamente para reconstruir desde el ZIP local. Selecciona rutas precisas, retira la sección docente y su atajo, incrusta imágenes relativas y genera el índice. Sobrescribe copias. Verificar cambios manuales antes de usar. Para otra cohorte revisar patrón, meses, año, número de sesiones, rutas del servidor y pruebas.
-- `assets/` contiene logo, respaldo SVG, ilustraciones, Inter.ttf con licencia OFL, building.webp, students.webp y superate-timelapse.mp4. `Superate.png` es el original de respaldo. `tools/timelapse.cjs` requiere FFmpeg únicamente al regenerar el video. La recreación dura 16 segundos. Evitar vídeos adicionales en la carga inicial.
+- `assets/` contiene logo, respaldo SVG, ilustraciones, Inter.ttf con licencia OFL, building.webp, students.webp y superate-timelapse.mp4. La fuente es `¡Supérate! Foundation Building Facade.png` (1620 × 971). Con FFmpeg, `node tools/timelapse.cjs` genera la portada WebP y el video de 1620 × 970. La recreación dura 16 segundos. Evitar vídeos adicionales en la carga inicial.
 - `server.cjs` permite archivos del portal, assets, data y rutas de presentación por nivel. Soporta HEAD y rangos de video. No servir la carpeta completa con un servidor de archivos abierto. `.checks/` es temporal y no forma parte de la aplicación. `.agents/skills/` y `design-system/` son ayudas de desarrollo.
 
 ## Pie de página y alineación
@@ -107,13 +107,14 @@ En los catálogos, usar columnas compartidas con espacio reservado para fechas, 
 
 | Función | Color |
 | --- | --- |
-| Tinta, títulos y controles oscuros | `#092D4B` |
-| Azul principal y enlaces | `#07548E` |
-| Lima de identidad sobre fondo oscuro | `#BAFA47` |
-| Fondo, superficie y cielo | `#F7FAFC` · `#FFFFFF` · `#E3F6FD` |
-| Texto secundario, línea y foco | `#46627A` · `#DBE6EF` · `#007399` |
-| Frase editorial, texto y barrido | `#F3EFDF` · `#253DDB` · `#FF7352` |
-| Fondo del código | `#041F36` |
+| Azul profundo · títulos, texto y fondos oscuros | `#2F3273` |
+| Azul principal · enlaces, Junior y controles | `#03588C` |
+| Celeste · iconos, indicadores y reflejos | `#04B2D9` |
+| Verde · Freshmen y acentos | `#97BF04` |
+| Amarillo · énfasis, barrido y detalles sobre azul | `#F2B705` |
+| Blanco · superficies y texto sobre azul | `#FFFFFF` |
+
+Paleta oficial en styles.css. Usar tonos derivados para fondos suaves, bordes y sombras. Reservar los colores semánticos de éxito y error para los mensajes de estado.
 
 El vidrio se reserva para navegación, selección de aula sobre el video, controles secundarios, diálogo, avisos flotantes, búsqueda, filtros y progreso. Vidrio oscuro sobre video y claro en superficies de lectura. Desenfoque de 18 px y 10 px hasta 768 px. Base sólida si falta soporte. Mantener controles de 44 px como mínimo, foco visible y elevación corta. No aplicar el efecto a toda la página.
 
@@ -135,3 +136,10 @@ Hasta 950 px hay una barra inferior de vidrio con cuatro iconos y etiquetas. El 
 - El directorio `components/ui/` separa los componentes reutilizables de los adaptadores en `components/`. El alias `@/` apunta a la raíz. El proyecto ya incluye TypeScript, React, Lucide, configuración compatible con la estructura de shadcn en `components.json` y utilidades Tailwind sin restablecer los estilos globales. En un proyecto nuevo se puede iniciar la estructura con `npx shadcn@latest init`. En este repositorio basta con `npm ci` y `npm run build` para recompilar los efectos. Conservar los archivos generados en `assets/` y los identificadores actualizados de `app.js` y `navigation.js`. Para abrir la web con `node server.cjs` se incluyen los paquetes ya compilados.
 - `study.css` y `learning.js` definen la cartelera de sesiones. Los colores y las notas se inspiran en las referencias del centro. La foto es `assets/building.webp`. Los HTML de estudiantes permanecen independientes. Tras regenerarlos, ejecutar `node tools/covers.cjs` con Chrome instalado para actualizar las portadas WebP. Nunca capturar el material docente original. Las portadas se presentan en tres columnas, dos hasta 1020 px y una hasta 600 px. La última sesión abierta se recuerda localmente por grupo en `superate:last-session:2027:<nivel>`.
 - Los botones de acción principales usan un borde animado en CSS inspirado en [Liquid Metal Button de johuniq](https://21st.dev/@johuniq/components/liquid-metal-button). El reflejo se activa con puntero o teclado y respeta el movimiento reducido.
+
+### Carrusel de tecnologías
+En home.html, .tech-strip aparece antes de #links. Los PNG originales están en logos/ y las copias optimizadas en assets/tech-*.webp. Editar solo la primera fila en HTML. campus.js duplica la fila y oculta la copia a lectores de pantalla. La animación tech-loop en styles.css dura 32 segundos por vuelta y continúa al pasar el cursor.
+
+### Calls to action
+El título de inicio alterna las frases de `typeHeadlines` en campus.js. Con movimiento reducido muestra Supérate Classes. Los accesos a las aulas están en Classes. Las ilustraciones SVG de los tres valores se dibujan al entrar en pantalla.
+En home.html, #calls-to-action sigue a la práctica. Las tres tarjetas de texto presentan los llamados de [¡Supérate!](https://superate.org/?page_id=4920) con descripciones propias en inglés. Ver .culture-grid en styles.css.

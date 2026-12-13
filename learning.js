@@ -21,7 +21,7 @@ if (
   if (Object.hasOwn(topics, params.get("topic")))
     $("#topic").value = params.get("topic");
   const tag = (topic, advanced) =>
-    tr(topics[topic]) + " · " + (advanced ? "Intermediate" : "Beginner");
+    tr(topics[topic]) + (advanced ? " (Intermediate)" : " (Beginner)");
   catalog({
     rows: [...resources, ...Object.values(extras).flat()],
     filterId: "topic",
@@ -93,7 +93,7 @@ if (
       const row = deck.slides[i];
       if (!Array.isArray(row) || row.length < 6) throw Error();
       const [topic, en, sp, a, b, code, image] = row;
-      return `<article><small>${escapeText(topic)} · ${i + 1} / ${count}</small><h2>${escapeText(en)}</h2><p>${escapeText(a)}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(en)}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
+      return `<article><small>${escapeText(topic)} ${i + 1} / ${count}</small><h2>${escapeText(en)}</h2><p>${escapeText(a)}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(en)}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
     }
     function show(i) {
       index = Math.min(count - 1, Math.max(0, i));
@@ -233,7 +233,7 @@ function studyBoard(label, heading, description, note) {
  <div class="board-copy"><div class="kicker">${glyph("school")} ${escapeText(label)}</div>
  <h1>${escapeText(heading)}</h1><p>${escapeText(description)}</p></div>
  <div class="board-art" aria-hidden="true">
- <figure><img src="assets/building.webp" alt="" width="480" height="270" decoding="async"><figcaption>¡Supérate! · Panama</figcaption></figure>
+ <figure><img src="assets/building.webp" alt="" width="480" height="270" decoding="async"><figcaption>¡Supérate! Panama</figcaption></figure>
  <div class="board-paper">${glyph("code")}<span>${escapeText(note)}</span></div>
  </div></section>`;
 }
@@ -270,7 +270,7 @@ function showSessions() {
     studyBoard(
       levelLabel(level) + " / 2027",
       "Presentations",
-      "Interactive lessons in Spanish. Each opens in a new tab.",
+      "Each lesson opens in Spanish in a new tab.",
       level === "Junior"
         ? "Every site starts with a tag."
         : "An idea, a team, a project.",
@@ -282,13 +282,13 @@ function showSessions() {
         ["04", "April"],
       ],
     )}</select></div><div class="grid sessions"></div>
- <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} Extra practice · Anatomy of a website</a>`;
+ <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} Explore the anatomy of a website</a>`;
   const recentKey = "last-session:2027:" + level;
   const recent = rows.find((row) => row.id === read(recentKey, ""));
   if (recent)
     $(".study-board").insertAdjacentHTML(
       "afterend",
-      `<a id="last-session" href="${recent.file}" target="_blank" rel="noopener noreferrer">${glyph("slides")} Reopen · ${escapeText(recent.title)}</a>`,
+      `<a id="last-session" href="${recent.file}" target="_blank" rel="noopener noreferrer">${glyph("slides")} Reopen ${escapeText(recent.title)}</a>`,
     );
   $(".sessions").addEventListener("click", (event) => {
     const entry = event.target.closest("[data-session]");
@@ -317,6 +317,6 @@ function showShorts() {
   main.insertAdjacentHTML(
     "beforeend",
     `<section id="shorts"><div class="kicker">${glyph("play")} Video library</div><h2>Watch, then test</h2>
- ${shortLessons.map(([title, source, category, url, art, task]) => `<a class="clip" href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="assets/${art}.svg"><span><small>${glyph("play")} ${source} · ${tr(category)}</small><strong lang="en">${title}</strong>${tr(task)}</span>${arrow}</a>`).join("")}</section>`,
+ ${shortLessons.map(([title, source, category, url, art, task]) => `<a class="clip" href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="assets/${art}.svg"><span><small>${glyph("play")} ${tr(category)} by ${source}</small><strong lang="en">${title}</strong>${tr(task)}</span>${arrow}</a>`).join("")}</section>`,
   );
 }

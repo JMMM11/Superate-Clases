@@ -5,8 +5,8 @@ const materials = [
     icon: "slides",
     title: ["Presentations", "Presentaciones"],
     text: [
-      "Interactive class sessions · March and April 2027",
-      "Clases interactivas · Marzo y abril de 2027",
+      "Interactive class sessions in March and April 2027",
+      "Clases interactivas en marzo y abril de 2027",
     ],
     url: "presentation.html",
   },
@@ -15,8 +15,8 @@ const materials = [
     icon: "file",
     title: ["Additional material", "Material adicional"],
     text: [
-      "CSS guide · Try changing the spacing of a paragraph.",
-      "Guía de CSS · Prueba cambiar el espaciado de un párrafo.",
+      "Practice paragraph spacing with the CSS guide.",
+      "Practica el espaciado de un párrafo con la guía de CSS.",
     ],
     url: "resources.html?topic=web",
   },

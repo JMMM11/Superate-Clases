@@ -29,13 +29,12 @@ async function run() {
       "Resources",
       "About",
     ]);
-    await p.waitForSelector("#copy .btn");
+    await p.waitForSelector("#copy h1");
+    assert.equal(await p.locator("#copy a, #copy button").count(), 0);
+    assert.equal(await p.locator("#copy h1").textContent(), "Supérate Classes");
+    assert.equal(await p.locator(".culture-grid h3").count(), 3);
     assert.equal(await p.locator("nav").count(), 1);
     assert.equal(await p.locator("#menu a").count(), 4);
-    const colors = await p
-      .locator("#copy .btn")
-      .evaluateAll((nodes) => nodes.map((n) => getComputedStyle(n).color));
-    assert.notEqual(colors[0], colors[1]);
     assert.equal(
       await p.locator("#menu").evaluate((n) => getComputedStyle(n).position),
       "fixed",
@@ -43,6 +42,23 @@ async function run() {
     assert(!files.some((url) => url.includes("nav-water.js")));
     await p.locator('#menu a[href="classes.html"]').tap();
     await p.waitForSelector(".class-card");
+    const password = p.locator("#class-password");
+    for (const card of await p.locator(".class-card").all()) {
+      await card.tap();
+      assert.equal(await password.getAttribute("type"), "password");
+      assert.equal(await password.inputValue(), "");
+      await password.fill("test-typo");
+      await p.locator("dialog .btn").tap();
+      await p.waitForSelector('input[aria-invalid="true"]');
+      await p.getByRole("button", { name: "Show password" }).tap();
+      assert.equal(await password.getAttribute("type"), "text");
+      assert.equal(await password.inputValue(), "test-typo");
+      await p.getByRole("button", { name: "Hide password" }).tap();
+      assert.equal(await password.getAttribute("type"), "password");
+      await p.locator(".password-toggle").tap();
+      await p.keyboard.press("Escape");
+      await p.waitForSelector('#class-password[type="password"]', { state: "attached" });
+    }
     assert.equal(
       await p.locator("#menu [aria-current]").getAttribute("href"),
       "classes.html",
@@ -73,7 +89,15 @@ async function run() {
       );
       if (width === 1440) await p.waitForSelector("#menu .nimbus-nav");
     }
-    await p.selectOption("#month", "04");
+    assert.equal(await p.locator("figcaption").first().textContent(), "¡Supérate! Panama");
+    const month = p.locator("#month");
+    if (await p.evaluate(() => CSS.supports("appearance", "base-select"))) {
+      await month.tap();
+      assert(await month.evaluate((node) => node.matches(":open")));
+      await p.keyboard.press("End");
+      await p.keyboard.press("Enter");
+      assert.equal(await month.inputValue(), "04");
+    } else await p.selectOption("#month", "04");
     assert.equal(await p.locator(".session").count(), 9);
     await p.emulateMedia({ reducedMotion: "reduce" });
     await go("resources.html");

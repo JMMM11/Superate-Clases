@@ -40,7 +40,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
     return feed
       .map(
         ([en, sp, date], i) =>
-          `<article><small>${i === messages.length ? "Sample · " : ""}${escapeText(date)}</small><p>${escapeText(en || en || sp)}</p></article>`,
+          `<article><small>${i === messages.length ? "Sample announcement, " : ""}${escapeText(date)}</small><p>${escapeText(en || en || sp)}</p></article>`,
       )
       .join("");
   }
@@ -51,22 +51,39 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         "Choose your <span>classroom.</span>",
         "Each space has its own presentations, activities, announcements, evaluations and exit tickets.",
       ) +
-      `<div class="grid two">${levels
+      `<div class="grid two">${["Freshman", "Junior"]
         .map(
           (
             l,
             i,
           ) => `<button class="class-card" data-level="${l}"><small>0${i + 1} / ${states.open}</small>
- <strong aria-hidden="true">${i ? " { } " : "&lt;/&gt;"}</strong>
- <h2>${levelLabel(l)}</h2>${i ? "Practice, challenges and building with confidence." : "Foundations, experiments and first projects."}
+ <strong aria-hidden="true">${l === "Freshman" ? " { } " : "&lt;/&gt;"}</strong>
+ <h2>${levelLabel(l)}</h2>${l === "Freshman" ? "Practice, challenges and building with confidence." : "Foundations, experiments and first projects."}
  <span>Enter ${arrow}</span></button>`,
         )
         .join("")}</div>
  <p class="note">Your teacher will unlock materials as the course progresses.</p>
  <dialog aria-labelledby="heading"><button class="close" aria-label="Close">${glyph("close")}</button><form>
- <h2 id="heading"></h2><label>Classroom password<input type="password" required autofocus autocomplete="current-password"></label>
+ <h2 id="heading"></h2>
+ <div class="password-field">
+   <label for="class-password">Classroom password</label>
+   <input id="class-password" type="password" required autofocus autocomplete="current-password" autocapitalize="none" spellcheck="false">
+   <button type="button" class="password-toggle" aria-controls="class-password" aria-label="Show password">${glyph("eye")}</button>
+ </div>
  <button class="btn">Continue ${arrow}</button></form></dialog>`;
     const dialog = $("dialog");
+    const password = $("#class-password");
+    const toggle = $(".password-toggle");
+    function showPassword(visible) {
+      password.type = visible ? "text" : "password";
+      toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+      toggle.innerHTML = glyph(visible ? "eyeOff" : "eye");
+    }
+    toggle.onclick = () => showPassword(password.type === "password");
+    dialog.addEventListener("close", () => {
+      showPassword(false);
+      password.value = "";
+    });
     for (const button of document.querySelectorAll(".class-card"))
       button.onclick = () => {
         const name = button.dataset.level;
@@ -167,7 +184,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         );
         const badge = `<span class="badge ${state}">${labels[state]}</span>`;
         const control = available
-          ? `<button class="complete" data-id="${m.id}" aria-pressed="${state === "done"}" aria-label="${escapeText(tr(m.title))} · Mark complete">${glyph("check")}${state === "done" ? "Undo" : "Mark complete"}</button>`
+          ? `<button class="complete" data-id="${m.id}" aria-pressed="${state === "done"}" aria-label="${escapeText(tr(m.title))}, mark complete">${glyph("check")}${state === "done" ? "Undo" : "Mark complete"}</button>`
           : "";
         return `<section class="unit" data-id="${m.id}">${content.replace("<small>", badge + "<small>")}${control}</section>`;
       }

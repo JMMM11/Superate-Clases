@@ -90,7 +90,7 @@ const resources = [
     "Estudia funciones y eventos del navegador.",
   ],
   [
-    "web.dev · Flexbox",
+    "Flexbox on web.dev",
     "https://web.dev/learn/css/flexbox/",
     "web",
     "layout",

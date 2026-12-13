@@ -8,11 +8,11 @@ export function enhanceFooter(host: HTMLElement) {
       silkOnly
       preset="nocturne"
       palette={{
-        paperTop: "#092d4b",
-        paperLow: "#06385d",
-        glow: "#07548e",
+        paperTop: "#2F3273",
+        paperLow: "#2F3273",
+        glow: "#03588C",
         ink: "#ffffff",
-        silk: ["#07548e", "#00adce", "#93d9f4", "#12689c", "#bafa47"],
+        silk: ["#03588C", "#04B2D9", "#F2B705", "#03588C", "#97BF04"],
         dark: true,
       }}
       height="100%"

@@ -1,8 +1,10 @@
 // Render local de un ciclo solar acelerado. Requiere FFmpeg en PATH.
 const { spawn, execFileSync } = require("node:child_process");
 const { once } = require("node:events");
-const w = 1440,
-  h = 810,
+const photo = "¡Supérate! Foundation Building Facade.png";
+// H.264 4:2:0 necesita dimensiones pares. Se omite solo la última fila.
+const w = 1620,
+  h = 970,
   fps = 24,
   frames = fps * 16;
 const source = execFileSync(
@@ -11,9 +13,9 @@ const source = execFileSync(
     "-loglevel",
     "error",
     "-i",
-    "Superate.png",
+    photo,
     "-vf",
-    "scale=1440:864,crop=1440:810:0:36",
+    `crop=${w}:${h}:0:0`,
     "-pix_fmt",
     "rgb24",
     "-f",
@@ -63,7 +65,7 @@ for (let i = 0; i < sky.length; i++) {
   const x = i % w,
     y = Math.floor(i / w);
   const [r, g, b] = [source[i * 3], source[i * 3 + 1], source[i * 3 + 2]];
-  const roof = 351 + Math.abs(x - 715) * 0.233;
+  const roof = 436 + Math.abs(x - 804) * (x < 804 ? 0.27 : 0.21);
   if (y < roof)
     sky[i] = smooth(clamp((b - r - 7) / 42)) * smooth(clamp((b - 80) / 95));
 }
@@ -72,7 +74,7 @@ function frame(t) {
   const noon = 0.5 + 0.5 * Math.cos(angle);
   const gold = Math.pow(Math.sin(angle), 2);
   const sunX = w * (0.54 + 0.39 * Math.sin(angle));
-  const sunY = 380 - 386 * noon;
+  const sunY = 470 - 476 * noon;
   const light = 0.24 + 0.72 * noon;
   const shift = period * (1 - t);
   const offset = Math.floor(shift),
@@ -126,6 +128,11 @@ function frame(t) {
   }
 }
 async function render() {
+  execFileSync("ffmpeg", [
+    "-y", "-loglevel", "error", "-i", photo,
+    "-c:v", "libwebp", "-quality", "93", "-compression_level", "6",
+    "assets/building.webp",
+  ]);
   const encoder = spawn(
     "ffmpeg",
     [

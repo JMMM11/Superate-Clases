@@ -121,6 +121,7 @@ function revealCards() {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       observer.unobserve(element);
+      if (element.matches(".culture-grid > div")) element.classList.add("draw");
       if (!reduced.matches)
         element.animate(
           [
@@ -137,7 +138,7 @@ function revealCards() {
     }
   });
   for (const element of document.querySelectorAll(
-    ".card,.class-card,.wall article,#feed article",
+    ".card,.class-card,.wall article,#feed article,.culture-grid > div",
   )) {
     observer.observe(element);
   }
