@@ -64,7 +64,7 @@ test("El timelapse admite reproducción por segmentos", async () => {
   );
 });
 test("Datos de las aulas y la biblioteca", () => {
-  const data = ["classes", "resources", "slides"]
+  const data = ["news", "classes", "resources", "slides"]
     .map((name) =>
       fs.readFileSync(path.join(__dirname, "../data", name + ".js"), "utf8"),
     )
@@ -89,7 +89,7 @@ test("Datos de las aulas y la biblioteca", () => {
     bilingual(m.text);
     if (m.url && !m.url.startsWith("https://"))
       assert.ok(
-        fs.existsSync(path.join(__dirname, "..", m.url.split("?")[0])),
+        fs.existsSync(path.join(__dirname, "..", m.url.split(/[?#]/)[0])),
         m.url,
       );
   }
@@ -117,4 +117,38 @@ test("Las rutas inexistentes devuelven la página 404 del portal", async () => {
       assert.ok(body.includes('<base href="/"'));
     }
   }
+});
+test("Presentaciones de estudiantes 2027 por nivel sin materiales docentes", async () => {
+  const list = vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, "../data/presentations.js"), "utf8") +
+      ";sessions2027",
+  );
+  assert.equal(list.length, 35);
+  assert.equal(new Set(list.map((item) => item.file)).size, 35);
+  for (const [level, total] of [
+    ["Junior", 18],
+    ["Freshman", 17],
+  ]) {
+    const rows = list.filter((item) => item.level === level);
+    assert.equal(rows.length, total);
+    for (const item of rows) {
+      assert.equal(item.file, `presentations/2027/${level}/${item.id}.html`);
+      assert.match(item.date, /^2027-0[34]-[0-3][0-9]$/);
+      assert.ok(item.title.trim());
+      const response = await fetch(base + item.file);
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      assert.match(html, /<title>[^<]+<\/title>/i);
+      assert.doesNotMatch(
+        html,
+        /solo para el docente|id="materiales"|\.docx|planning|(?:<img[^>]+src="|url\()Imagenes\//i,
+      );
+    }
+  }
+  for (const file of [
+    "2027.zip",
+    "presentations/2027/Junior/planning.html",
+    "presentations/2027/Freshman/index.html",
+  ])
+    assert.equal((await fetch(base + file)).status, 404);
 });

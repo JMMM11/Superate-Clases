@@ -10,7 +10,12 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
   const messages = read("news:" + level, []);
   const items = materials.map((m) => ({
     state: "open",
-    date: "2026-03-09",
+    date:
+      m.id === "slides"
+        ? level === "Junior"
+          ? "2027-03-01"
+          : "2027-03-02"
+        : "2026-03-09",
     ...m,
     ...config[m.id],
   }));
@@ -23,9 +28,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       (location.search = "?level=" + e.target.value);
   }
   function news() {
-    const feed = [...messages];
-    if (announcements[level]?.some(Boolean))
-      feed.push([...announcements[level], "2026-03-09"]);
+    const feed = levelNews(level);
     if (!feed.length)
       return notice(
         t("No announcements yet", "Aún no hay anuncios"),
@@ -39,8 +42,8 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       );
     return feed
       .map(
-        ([en, sp, date]) =>
-          `<article><small>${escapeText(date)}</small><p>${escapeText(t(en, sp) || en || sp)}</p></article>`,
+        ([en, sp, date], i) =>
+          `<article><small>${i === messages.length ? t("Sample · ", "Ejemplo · ") : ""}${escapeText(date)}</small><p>${escapeText(t(en, sp) || en || sp)}</p></article>`,
       )
       .join("");
   }
@@ -78,6 +81,21 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         dialog.showModal();
         dialog.dataset.level = name;
       };
+    if (params.get("level") === level)
+      document.addEventListener("DOMContentLoaded", () => {
+        let granted = false;
+        try {
+          granted = sessionStorage.getItem("access:" + level) === "yes";
+        } catch {}
+        if (granted) location.replace(url);
+        else {
+          const button = document.querySelector(
+            '.class-card[data-level="' + level + '"]',
+          );
+          button.focus({ preventScroll: true });
+          button.click();
+        }
+      });
     $("form").onsubmit = (e) => {
       const name = dialog.dataset.level;
       e.preventDefault();
@@ -106,7 +124,8 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         return;
       }
       feedback(e.target, t("Opening classroom…", "Abriendo el aula…"));
-      location.href = url.replace(level, name);
+      if (params.has("level")) location.replace(url.replace(level, name));
+      else location.href = url.replace(level, name);
     };
     $(".close").onclick = () => dialog.close();
   }
@@ -133,13 +152,16 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
           pages.classes,
           t(level + " Classroom", "Aula de " + level),
           level === "Junior"
-            ? t("Start with HTML and CSS.", "Comienza con HTML y CSS.")
+            ? t(
+                "Start with web development, then explore HTML, CSS and JavaScript.",
+                "Comienza con desarrollo web y explora HTML, CSS y JavaScript.",
+              )
             : t(
-                "Explore JavaScript and interactive projects.",
-                "Explora JavaScript y proyectos interactivos.",
+                "Explore AI and build your EXPO-LOGROS project.",
+                "Explora la IA y crea tu proyecto de EXPO-LOGROS.",
               ),
         ) +
-        `<div class="course-progress"><label for="completion"></label><progress id="completion" max="${items.length || 1}"></progress></div>
+        `<p class="progress-note">${t("Progress is saved in this browser. Sample dates do not unlock materials.", "El progreso se guarda en este navegador. Las fechas de ejemplo no habilitan materiales.")}</p><div class="course-progress"><label for="completion"></label><progress id="completion" max="${items.length || 1}"></progress></div>
  <div class="row toolbar">${search()}<select id="filter" aria-label="${t("Status", "Estado")}">${options([["", t("All materials", "Todos los materiales")], ...Object.entries(labels)])}</select><a href="classes.html">${t("Switch class", "Cambiar aula")}</a></div>
  <section id="detail"></section><div class="grid"></div>`;
       function refresh() {
@@ -150,7 +172,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       function draw(m) {
         const target = m.url
           ? m.url +
-            (m.url.startsWith("https")
+            (m.url.startsWith("https") || m.url.includes("#")
               ? ""
               : (m.url.includes("?") ? "&" : "?") + "level=" + level)
           : "#" + m.id;

@@ -7,9 +7,11 @@
 
 ## Contenido docente
 
-- [ ] Reemplazar las prácticas de muestra por el temario de Junior y el de Freshman.
-- [ ] Incorporar presentaciones reales, material adicional y minitalleres.
-- [ ] Seleccionar videos, reels, enlaces de YouTube, artículos y noticias.
+- [ ] Validar prácticas, fechas y descripción del centro con el equipo docente.
+- [x] Incorporar las 35 presentaciones HTML de 2027, sin planning.
+- [ ] Acordar materiales adicionales y minitalleres para cada nivel.
+- [x] Añadir cuatro videos educativos con enlaces públicos.
+- [ ] Verificar el acceso desde la red escolar y el enlace de Canva incluido en el material original.
 - [ ] Revisar enlaces de IA y programación y las plataformas externas de entrega.
 - [ ] Confirmar fechas de desbloqueo, anuncios, mensajes y evaluaciones en ambos idiomas.
 

@@ -19,7 +19,8 @@ const server = http.createServer((req, res) => {
   const file = path.join(__dirname, name);
   if (
     !type ||
-    !/^(?:assets\/|data\/)?[\w-]+\.\w+$/.test(name) ||
+    (!/^presentations\/2027\/(?:Junior|Freshman)\/\d{2}\.html$/.test(name) &&
+      !/^(?:assets\/|data\/)?[\w-]+\.\w+$/.test(name)) ||
     !fs.existsSync(file)
   ) {
     const missing = fs.readFileSync(path.join(__dirname, "404.html"));

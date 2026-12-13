@@ -19,7 +19,7 @@
     const hero = document.querySelector(".campus,video");
     const loaded =
       hero instanceof HTMLImageElement ? hero.complete : hero?.readyState >= 2;
-    if (!hero || loaded) remove();
+    if (!hero || loaded || hero.tagName === "VIDEO") remove();
     else {
       hero.addEventListener(
         hero.tagName === "VIDEO" ? "loadeddata" : "load",
@@ -43,6 +43,24 @@
   window.addEventListener(
     "error",
     (event) => {
+      if (
+        event.target instanceof HTMLScriptElement &&
+        event.target.hasAttribute("data-extra")
+      ) {
+        document.addEventListener("DOMContentLoaded", () =>
+          document.querySelectorAll(".placeholder").forEach((block) => {
+            block.textContent = choose(
+              "This section could not load. ",
+              "No se pudo cargar esta sección. ",
+            );
+            const retry = document.createElement("button");
+            retry.textContent = choose("Reload", "Recargar");
+            retry.onclick = () => location.reload();
+            block.append(retry);
+          }),
+        );
+        return;
+      }
       if (
         event.target instanceof HTMLScriptElement ||
         (event instanceof ErrorEvent && document.readyState === "loading")

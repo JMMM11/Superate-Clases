@@ -80,10 +80,6 @@ const link = (id) =>
   `<a href="${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${pages[id]}</a>`;
 
 if (page !== "index") {
-  const exit = page === "classes";
-  const action = exit
-    ? t("Back home", "Volver al inicio")
-    : t("Start learning", "Empezar");
   const menuIcon = icon("M3 6h18M3 12h18M3 18h18");
   main.insertAdjacentHTML(
     "beforebegin",
@@ -95,7 +91,6 @@ if (page !== "index") {
    </nav>
    <div class="tools">
     <div id="language"></div>
-    <a class="btn start" href="${exit ? "home" : "classes"}.html">${action} ${exit ? glyph("back") : arrow}</a>
     <button id="hamburger" type="button" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu", "Menú")}">${menuIcon}</button>
    </div>
  </header>`,
@@ -105,16 +100,15 @@ if (page !== "index") {
     `<footer><a href="index.html">&lt;/&gt; Supérate Classes</a>${link("admin")}</footer>`,
   );
   if (page !== "home") main.className = "wrap";
-  if (
-    ["classroom", "admin", "exit-ticket", "presentation", "404"].includes(page)
-  ) {
-    const current = document.createElement("span");
-    current.className = "current-page";
-    current.setAttribute("aria-current", "page");
-    current.textContent = pages[page];
-    $("#menu").append(current);
-  }
-
+  main.tabIndex = -1;
+  const jump = document.createElement("button");
+  jump.className = "skip";
+  jump.textContent = t("Skip to content", "Saltar al contenido");
+  jump.onclick = () => {
+    main.focus();
+    main.scrollIntoView();
+  };
+  document.body.prepend(jump);
   const toggle = $("#hamburger");
   const menu = $("#menu");
   function showMenu(open) {
@@ -148,6 +142,45 @@ if (page !== "index") {
 }
 
 if (page !== "index") {
+  const draftKey = "superate:draft:" + location.pathname + location.search;
+  const fields = [
+    "name",
+    "response",
+    "category",
+    "search",
+    "topic",
+    "month",
+    "filter",
+    "order",
+    "item",
+    "title0",
+    "title1",
+    "text0",
+    "text1",
+    "date",
+    "unlock",
+    "state",
+    "en",
+    "es",
+  ];
+  document.addEventListener("DOMContentLoaded", () => {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(draftKey));
+      sessionStorage.removeItem(draftKey);
+      if (!data) return;
+      for (const id of fields) {
+        const input = document.getElementById(id);
+        if (input && typeof data[id] === "string") {
+          input.value = data[id];
+          input.dispatchEvent(
+            new Event(input.tagName === "SELECT" ? "change" : "input", {
+              bubbles: true,
+            }),
+          );
+        }
+      }
+    } catch {}
+  });
   const language = $("#language");
   language.setAttribute("role", "group");
   language.setAttribute("aria-label", t("Language", "Idioma"));
@@ -171,6 +204,14 @@ if (page !== "index") {
         return;
       }
       if (!savePreference("language", code)) return;
+      try {
+        const data = {};
+        for (const id of fields) {
+          const input = document.getElementById(id);
+          if (input && "value" in input) data[id] = input.value;
+        }
+        sessionStorage.setItem(draftKey, JSON.stringify(data));
+      } catch {}
       location.reload();
     };
     language.append(button);
@@ -186,7 +227,7 @@ const options = (items) =>
     )
     .join("");
 const search = () =>
-  `<input type="search" id="search" aria-label="${t("Search", "Buscar")}" placeholder="${t("Search by title, topic, date or type…", "Busca por título, tema, fecha o tipo…")}">`;
+  `<input type="search" id="search" aria-label="${t("Search", "Buscar")}">`;
 const card = (
   url,
   symbol,

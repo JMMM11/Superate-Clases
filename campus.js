@@ -7,7 +7,8 @@ if (page === "index") {
   let timer;
   function schedule() {
     clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(enter, 2800);
+    if (!document.hidden)
+      timer = setTimeout(enter, reduced.matches ? 450 : 1350);
   }
   document.addEventListener("visibilitychange", schedule);
   window.addEventListener("pagehide", () => clearTimeout(timer));
@@ -23,7 +24,7 @@ if (page === "index") {
     photo.style.setProperty("--x", innerWidth / 2 - x + "px");
     photo.style.setProperty("--y", innerHeight / 2 - y + "px");
     main.classList.add("entering");
-    setTimeout(() => location.replace("home.html"), reduced.matches ? 0 : 1200);
+    setTimeout(() => location.replace("home.html"), reduced.matches ? 0 : 850);
   }
   window.addEventListener(
     "wheel",
@@ -52,6 +53,15 @@ if (page === "index") {
 }
 if (page === "home") {
   const video = $("video");
+  if ("IntersectionObserver" in window) {
+    const headerTheme = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle("past-hero", !entry.isIntersecting);
+      },
+      { rootMargin: "-76px 0px 0px" },
+    );
+    headerTheme.observe($(".hero"));
+  }
   video.setAttribute(
     "aria-label",
     t(
@@ -67,103 +77,12 @@ if (page === "home") {
   }
   document.addEventListener("visibilitychange", resumeVideo);
   window.addEventListener("pageshow", resumeVideo);
-  const title = t(
-    "Shaping tomorrow|with vision and action.",
-    "Diseñamos el mañana|con visión y acción.",
-  );
-  let n = 0;
-  const animated = title
-    .split("|")
-    .map((line) =>
-      [...line]
-        .map(
-          (c) =>
-            `<span style="animation-delay:${200 + 30 * n++}ms">${c === " " ? "&nbsp;" : c}</span>`,
-        )
-        .join(""),
-    )
-    .join("<br>");
   $("#copy").innerHTML =
-    `<h1 aria-label="${title.replace("|", " ")}">${animated}</h1>
- <p>${t("Build websites, explore AI and share your projects with the ¡Supérate! community.", "Crea sitios web, explora la IA y comparte tus proyectos con la comunidad de ¡Supérate!")}</p>
- <div class="row"><a class="btn" href="exit-ticket.html?category=question">${t("Start a Chat", "Conversar")}</a><a class="btn glass" href="#links">${t("Explore Now", "Explorar")}</a></div>`;
-  $("aside").textContent = t(
-    "Learn. Code. Create.",
-    "Aprende. Programa. Crea.",
-  );
-  $("#links").innerHTML = [
-    [
-      "classes.html",
-      "school",
-      pages.classes,
-      t(
-        "Learn through practice in Junior and Freshman.",
-        "Aprende con la práctica en Junior y Freshman.",
-      ),
-    ],
-    [
-      "resources.html",
-      "book",
-      pages.resources,
-      t(
-        "Open the library of tools and guides.",
-        "Visita la biblioteca de herramientas y guías.",
-      ),
-    ],
-    [
-      "about.html",
-      "info",
-      pages.about,
-      t(
-        "Meet the ¡Supérate! learning community.",
-        "Conoce la comunidad de ¡Supérate!",
-      ),
-    ],
-    [
-      "presentation.html",
-      "slides",
-      t("Additional material", "Material adicional"),
-      t(
-        "Review the three layers of a website.",
-        "Repasa las tres capas de un sitio web.",
-      ),
-    ],
-    [
-      "resources.html?topic=code",
-      "code",
-      t("Programming", "Programación"),
-      t(
-        "Write and test your first lines of code.",
-        "Escribe y prueba tus primeras líneas de código.",
-      ),
-    ],
-    [
-      "resources.html?topic=ai",
-      "ai",
-      t("Artificial intelligence", "Inteligencia artificial"),
-      t(
-        "Explore prompts and compare models.",
-        "Explora instrucciones y compara modelos.",
-      ),
-    ],
-  ]
-    .map((a, i) => {
-      const art = [
-        "editor.svg",
-        "books.svg",
-        "students.webp",
-        "slides.svg",
-        "terminal.svg",
-        "network.svg",
-      ][i];
-      return card(...a).replace(
-        '<div class="row">',
-        '<img class="art" decoding="async" loading="lazy" alt="" src="assets/' +
-          art +
-          '"><div class="row">',
-      );
-    })
-    .join("");
+    `<div class="kicker">${glyph("code")} ${t("Student campus", "Campus estudiantil")}</div>
+ <h1>Supérate <em>Classes</em></h1>
+ <p>${t("Choose your classroom or try a coding exercise.", "Elige tu aula o prueba un ejercicio de programación.")}</p>
+ <div class="row">${["Junior", "Freshman"].map((name) => `<a class="btn" href="classes.html?level=${name}">${name}</a>`).join("")}
+ <a href="#links">${t("Practice", "Practicar")} ${arrow}</a></div>`;
   const statement = $(".statement p");
   statement.innerHTML = t(
     "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.",
@@ -173,6 +92,8 @@ if (page === "home") {
 }
 
 function reveal(p) {
+  if (!("IntersectionObserver" in window) || !("ResizeObserver" in window))
+    return;
   const original = p.innerHTML;
   const motion = reduced;
   let done = false,
@@ -288,35 +209,54 @@ if (page === "about") {
         "Este portal bilingüe apoya a estudiantes de ¡Supérate! Fundación Alberto Motta en Panamá. Junto con el inglés, el liderazgo y la formación académica, practican tecnología para prepararse para la universidad y el trabajo.",
       ),
     ) +
-    `<div class="class-photo"><img loading="lazy" decoding="async" alt="${t("Illustration of students building a website together", "Ilustración de estudiantes creando un sitio web en equipo")}" src="assets/students.webp"></div><div class="grid">${card("classes.html", "school", pages.classes, t("Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.", "Elige tu nivel. El docente habilita actividades, evaluaciones y anuncios durante el curso."))}
+    `<div class="class-photo"><img loading="lazy" decoding="async" alt="${t("Illustration of students building a website together", "Ilustración de estudiantes creando un sitio web en equipo")}" src="assets/students.webp"></div><div class="guide">${card("classes.html", "school", pages.classes, t("Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.", "Elige tu nivel. El docente habilita actividades, evaluaciones y anuncios durante el curso."))}
  ${card("resources.html", "book", pages.resources, t("Find presentations, mini workshops and resources by topic in English and Spanish.", "Encuentra presentaciones, minitalleres y recursos por tema en inglés y español."))}
  ${card("exit-ticket.html", "chat", pages["exit-ticket"], t("Share questions and reflections. Submit assignments on the platform your teacher selects.", "Comparte preguntas y reflexiones. Entrega tareas en la plataforma que indique tu docente."))}</div>`;
 }
 
-// Desplazamiento relativo al marco, sin interceptar el scroll.
-function parallax(media, frame, amount) {
-  let pending = 0;
-  const draw = () => {
+// Una sola actualización por fotograma para todas las escenas visibles.
+const scenes = new Map();
+let pending = 0;
+function requestScene() {
+  if (pending) return;
+  pending = requestAnimationFrame(() => {
     pending = 0;
-    const box = frame.getBoundingClientRect();
-    const progress = Math.min(
-      1,
-      Math.max(
+    const scale = innerWidth < 768 ? 0.48 : 1;
+    for (const [frame, scene] of scenes) {
+      if (reduced.matches) {
+        scene.media.style.translate = "none";
+        continue;
+      }
+      if (!scene.visible) continue;
+      const box = frame.getBoundingClientRect();
+      const progress = Math.max(
         -1,
-        (innerHeight - box.height - 2 * box.top) / (innerHeight + box.height),
-      ),
-    );
-    media.style.translate = reduced.matches
-      ? "none"
-      : "0 " + progress * amount + "%";
-  };
-  const request = () => {
-    if (!pending) pending = requestAnimationFrame(draw);
-  };
-  window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
-  reduced.addEventListener("change", request);
-  draw();
+        Math.min(
+          1,
+          (innerHeight - box.height - 2 * box.top) / (innerHeight + box.height),
+        ),
+      );
+      scene.media.style.translate = "0 " + progress * scale * 6.5 + "%";
+    }
+  });
 }
-if (page === "home") parallax($("video"), $(".hero"), 7);
-if (page === "about") parallax($(".class-photo img"), $(".class-photo"), 7);
+const visibility =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries)
+          scenes.get(entry.target).visible = entry.isIntersecting;
+        requestScene();
+      })
+    : null;
+function parallax(media, frame) {
+  scenes.set(frame, { media, visible: true });
+  visibility?.observe(frame);
+  requestScene();
+}
+if (page !== "index") {
+  window.addEventListener("scroll", requestScene, { passive: true });
+  window.addEventListener("resize", requestScene);
+  reduced.addEventListener("change", requestScene);
+  if (page === "home") parallax($("video"), $(".hero"));
+  if (page === "about") parallax($(".class-photo img"), $(".class-photo"));
+}

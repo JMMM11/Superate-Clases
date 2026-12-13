@@ -90,12 +90,12 @@ const resources = [
     "Estudia funciones y eventos del navegador.",
   ],
   [
-    "CSS-Tricks",
-    "https://css-tricks.com/",
+    "web.dev · Flexbox",
+    "https://web.dev/learn/css/flexbox/",
     "web",
     "layout",
-    "Read practical layout articles.",
-    "Lee artículos sobre maquetación.",
+    "Align elements with a flexible layout.",
+    "Alinea elementos con un diseño flexible.",
     1,
   ],
   [
@@ -125,3 +125,49 @@ const extras = {
   Articles: [],
   AI: [],
 };
+const shortLessons = [
+  [
+    "Keyboard Compatibility",
+    "W3C WAI",
+    ["Accessibility", "Accesibilidad"],
+    "https://www.w3.org/WAI/perspective-videos/keyboard/",
+    "terminal",
+    [
+      "Try navigating your project with Tab alone.",
+      "Intenta recorrer tu proyecto solo con Tab.",
+    ],
+  ],
+  [
+    "Colors with Good Contrast",
+    "W3C WAI",
+    ["UI design", "Diseño UI"],
+    "https://www.w3.org/WAI/perspective-videos/contrast/",
+    "books",
+    [
+      "Find a label that is hard to read and adjust its color.",
+      "Busca una etiqueta difícil de leer y ajusta su color.",
+    ],
+  ],
+  [
+    "Video Captions",
+    "W3C WAI",
+    ["UX", "UX"],
+    "https://www.w3.org/WAI/perspective-videos/captions/",
+    "slides",
+    [
+      "Mute the video. Which sounds need a caption?",
+      "Silencia el video. ¿Qué sonidos necesitan subtítulos?",
+    ],
+  ],
+  [
+    "Fun & powerful: Intro to Chrome DevTools",
+    "Chrome for Developers",
+    ["Development", "Desarrollo"],
+    "https://www.youtube.com/watch?v=t1c5tNPpXjs",
+    "network",
+    [
+      "Inspect a button and find the styles applied to it.",
+      "Inspecciona un botón y encuentra los estilos que recibe.",
+    ],
+  ],
+];

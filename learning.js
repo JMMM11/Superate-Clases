@@ -19,7 +19,8 @@ if (
         "Encuentra herramientas, tutoriales y documentación para tu próximo proyecto.",
       ),
     ) +
-    `<div class="row toolbar">${search()}<select id="topic" aria-label="${t("Topic", "Tema")}">${options([["", t("All topics", "Todos los temas")], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+    `<a class="return" href="#shorts">${glyph("play")} ${t("Short lessons", "Videos cortos")}</a><div class="row toolbar">${search()}<select id="topic" aria-label="${t("Topic", "Tema")}">${options([["", t("All topics", "Todos los temas")], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+  if (typeof shortLessons !== "undefined") showShorts();
   if (Object.hasOwn(topics, params.get("topic")))
     $("#topic").value = params.get("topic");
   const tag = (topic, advanced) =>
@@ -57,7 +58,14 @@ if (
   });
 }
 
-if (page === "presentation" && typeof decks !== "undefined") {
+if (
+  page === "presentation" &&
+  params.has("level") &&
+  !params.has("deck") &&
+  typeof sessions2027 !== "undefined"
+) {
+  showSessions();
+} else if (page === "presentation" && typeof decks !== "undefined") {
   const id = params.get("deck") || "web";
   const back = params.has("level")
     ? "classroom.html?level=" + level
@@ -88,6 +96,10 @@ if (page === "presentation" && typeof decks !== "undefined") {
       `<section id="deck"><div id="slides"></div><progress aria-label="${t("Progress", "Progreso")}" max="${count}"></progress>
  <div class="row"><button id="prev">${glyph("back")} ${t("Previous", "Anterior")}</button><output aria-live="polite"></output><button id="next">${t("Next", "Siguiente")} ${arrow}</button></div>
  <div class="row"><button id="full">${t("Full screen", "Pantalla completa")}</button><button id="print">${t("Print / PDF", "Imprimir / PDF")}</button></div></section>`;
+    main.insertAdjacentHTML(
+      "beforeend",
+      `<a class="return practice-link" href="home.html#links">${glyph("code")} ${t("Try the button exercise", "Practicar con el botón")}</a>`,
+    );
     const slides = $("#slides");
     function slideHTML(i) {
       const row = deck.slides[i];
@@ -239,4 +251,70 @@ if (page === "exit-ticket") {
   };
   $("#filter").onchange = $("#order").onchange = render;
   render();
+}
+function showSessions() {
+  let allowed = false;
+  try {
+    allowed = sessionStorage.getItem("access:" + level) === "yes";
+  } catch {}
+  if (!allowed || params.get("level") !== level) {
+    location.replace("classes.html?level=" + level);
+    return;
+  }
+  const back = "classroom.html?level=" + level;
+  const state = read("materials:" + level, {}).slides?.state;
+  if (state && state !== "open") {
+    location.replace(back);
+    return;
+  }
+  const rows = sessions2027.filter((item) => item.level === level);
+  main.innerHTML =
+    `<a class="return" href="${back}">${glyph("back")} ${t("Back to class", "Volver al aula")}</a>` +
+    intro(
+      level + " / 2027",
+      t("Presentations", "Presentaciones"),
+      t(
+        "Interactive lessons in Spanish. Each opens in a new tab.",
+        "Clases interactivas en español. Cada una se abre en otra pestaña.",
+      ),
+    ) +
+    `<div class="toolbar row">${search()}<select id="month" aria-label="${t("Month", "Mes")}">${options(
+      [
+        ["", t("All months", "Todos los meses")],
+        ["03", t("March", "Marzo")],
+        ["04", t("April", "Abril")],
+      ],
+    )}</select></div><div class="grid sessions"></div>
+ <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} ${t("Extra practice · Anatomy of a website", "Repaso adicional · Anatomía de un sitio web")}</a>`;
+  const date = new Intl.DateTimeFormat(es ? "es-PA" : "en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  catalog({
+    rows,
+    filterId: "month",
+    dates: true,
+    fields: (item) => [
+      item.title,
+      item.date.slice(5, 7),
+      date.format(new Date(item.date)),
+      item.date,
+    ],
+    draw: (item) =>
+      `<a class="session" href="${item.file}" target="_blank" rel="noopener noreferrer"><small>${item.id}</small><strong lang="es">${escapeText(item.title)}</strong><time datetime="${item.date}">${date.format(new Date(item.date))}</time>${arrow}</a>`,
+    emptyContent: notice(
+      t("No sessions yet", "Aún no hay clases"),
+      " ",
+      pages.classroom,
+      back,
+    ),
+  });
+}
+function showShorts() {
+  main.insertAdjacentHTML(
+    "beforeend",
+    `<section id="shorts"><div class="kicker">${glyph("play")} ${t("Video library", "Videoteca")}</div><h2>${t("Watch, then test", "Mira y ponlo a prueba")}</h2>
+ ${shortLessons.map(([title, source, category, url, art, task]) => `<a class="clip" href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="assets/${art}.svg"><span><small>${glyph("play")} ${source} · ${tr(category)}</small><strong lang="en">${title}</strong>${tr(task)}</span>${arrow}</a>`).join("")}</section>`,
+  );
 }

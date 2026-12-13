@@ -5,8 +5,8 @@ const materials = [
     icon: "slides",
     title: ["Presentations", "Presentaciones"],
     text: [
-      "HTML, CSS and JavaScript · Web basics",
-      "HTML, CSS y JavaScript · Fundamentos web",
+      "Interactive class sessions · March and April 2027",
+      "Clases interactivas · Marzo y abril de 2027",
     ],
     url: "presentation.html",
   },
@@ -90,7 +90,7 @@ const materials = [
     title: ["Videos", "Videos"],
     text: ["Web development tutorials", "Tutoriales de desarrollo web"],
     state: "locked",
-    url: "https://www.youtube.com/@freecodecamp",
+    url: "resources.html#shorts",
   },
   {
     id: "code",
@@ -114,13 +114,3 @@ const materials = [
     state: "locked",
   },
 ];
-const announcements = {
-  Junior: [
-    "Welcome! Start with the HTML slides, then build a profile card.",
-    "¡Te damos la bienvenida! Revisa las diapositivas de HTML y crea una tarjeta personal.",
-  ],
-  Freshman: [
-    "Bring a JavaScript question to the next workshop.",
-    "Trae una pregunta de JavaScript al próximo taller.",
-  ],
-};
