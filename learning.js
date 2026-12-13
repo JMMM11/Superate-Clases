@@ -12,46 +12,36 @@ if (
 ) {
   main.innerHTML =
     intro(
-      t("Open library", "Biblioteca abierta"),
+      "Open library",
       pages.resources,
-      t(
-        "Find tools, tutorials and documentation for your next project.",
-        "Encuentra herramientas, tutoriales y documentación para tu próximo proyecto.",
-      ),
+      "Find tools, tutorials and documentation for your next project.",
     ) +
-    `<a class="return" href="#shorts">${glyph("play")} ${t("Short lessons", "Videos cortos")}</a><div class="row toolbar">${search()}<select id="topic" aria-label="${t("Topic", "Tema")}">${options([["", t("All topics", "Todos los temas")], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+    `<a class="return" href="#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
   if (typeof shortLessons !== "undefined") showShorts();
   if (Object.hasOwn(topics, params.get("topic")))
     $("#topic").value = params.get("topic");
   const tag = (topic, advanced) =>
-    tr(topics[topic]) +
-    " · " +
-    (advanced
-      ? t("Intermediate", "Intermedio")
-      : t("Beginner", "Principiante"));
+    tr(topics[topic]) + " · " + (advanced ? "Intermediate" : "Beginner");
   catalog({
     rows: [...resources, ...Object.values(extras).flat()],
     filterId: "topic",
     fields: ([name, url, topic, symbol, en, sp, advanced]) => [
       name,
       topic,
-      tag(topic, advanced) + " " + t(en, sp),
+      tag(topic, advanced) + " " + en,
     ],
     draw: ([name, url, topic, symbol, en, sp, advanced]) =>
       card(
         /^https?:\/\//.test(url) ? url : "404.html",
         symbol,
         name,
-        t(en, sp),
+        en,
         tag(topic, advanced),
         true,
       ),
     emptyContent: notice(
-      t("No resources yet", "Aún no hay recursos"),
-      t(
-        "Check the classroom for teacher recommendations.",
-        "Consulta las recomendaciones de tu docente en el aula.",
-      ),
+      "No resources yet",
+      "Check the classroom for teacher recommendations.",
       pages.classes,
       "classes.html",
     ),
@@ -75,11 +65,8 @@ if (
   if (!deck && params.has("deck")) location.replace("404.html");
   else if (!count)
     main.innerHTML = notice(
-      t("No slides yet", "Aún no hay diapositivas"),
-      t(
-        "Your teacher will add slides here. Check the classroom for updates.",
-        "Tu docente agregará diapositivas aquí. Revisa los anuncios del aula.",
-      ),
+      "No slides yet",
+      "Your teacher will add slides here. Check the classroom for updates.",
       pages.classroom,
       back,
       "slides",
@@ -87,25 +74,26 @@ if (
   else {
     let index = 0;
     main.innerHTML =
-      `<a class="return" href="${back}">${glyph("back")} ${t("Back to class", "Volver al aula")}</a>` +
-      intro(
-        escapeText(deck.date),
-        escapeText(tr(deck.title)),
-        escapeText(tr(deck.subtitle)),
+      `<a class="return" href="${back}">${glyph("back")} Back to class</a>` +
+      studyBoard(
+        deck.date,
+        tr(deck.title),
+        tr(deck.subtitle),
+        "Read, test, repeat.",
       ) +
-      `<section id="deck"><div id="slides"></div><progress aria-label="${t("Progress", "Progreso")}" max="${count}"></progress>
- <div class="row"><button id="prev">${glyph("back")} ${t("Previous", "Anterior")}</button><output aria-live="polite"></output><button id="next">${t("Next", "Siguiente")} ${arrow}</button></div>
- <div class="row"><button id="full">${t("Full screen", "Pantalla completa")}</button><button id="print">${t("Print / PDF", "Imprimir / PDF")}</button></div></section>`;
+      `<section id="deck"><div id="slides"></div><progress aria-label="Progress" max="${count}"></progress>
+ <div class="row"><button id="prev">${glyph("back")} Previous</button><output aria-live="polite"></output><button id="next">Next ${arrow}</button></div>
+ <div class="row"><button id="full">${glyph("full")} Full screen</button><button id="print">${glyph("print")} Print / PDF</button></div></section>`;
     main.insertAdjacentHTML(
       "beforeend",
-      `<a class="return practice-link" href="home.html#links">${glyph("code")} ${t("Try the button exercise", "Practicar con el botón")}</a>`,
+      `<a class="return practice-link" href="home.html#links">${glyph("code")} Try the button exercise</a>`,
     );
     const slides = $("#slides");
     function slideHTML(i) {
       const row = deck.slides[i];
       if (!Array.isArray(row) || row.length < 6) throw Error();
       const [topic, en, sp, a, b, code, image] = row;
-      return `<article><small>${escapeText(topic)} · ${i + 1} / ${count}</small><h2>${escapeText(t(en, sp))}</h2><p>${escapeText(t(a, b))}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(t(en, sp))}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
+      return `<article><small>${escapeText(topic)} · ${i + 1} / ${count}</small><h2>${escapeText(en)}</h2><p>${escapeText(a)}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(en)}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
     }
     function show(i) {
       index = Math.min(count - 1, Math.max(0, i));
@@ -163,28 +151,25 @@ if (page === "exit-ticket") {
   const key = "wall:" + group;
   const posts = read(key, []);
   const categories = {
-    reflection: t("Reflection", "Reflexión"),
-    question: t("Question", "Pregunta"),
-    idea: t("Idea", "Idea"),
+    reflection: "Reflection",
+    question: "Question",
+    idea: "Idea",
   };
   const list = Object.entries(categories);
   main.innerHTML =
     intro(
-      group,
+      levelLabel(group),
       pages["exit-ticket"],
-      t(
-        "What did you learn today? Share an idea or a question. This wall is visible only in this browser.",
-        "¿Qué aprendiste hoy? Comparte una idea o pregunta. Este mural solo se ve en este navegador.",
-      ),
+      "What did you learn today? Share an idea or a question. This wall is visible only in this browser.",
     ) +
-    `<form><div class="grid two"><label>${t("Name (optional)", "Nombre (opcional)")}<input id="name" maxlength="60"></label>
- <label>${t("Category", "Categoría")}<select id="category">${options(list)}</select></label></div>
- <label>${t("Your response", "Tu respuesta")}<textarea id="response" maxlength="1200" required></textarea></label>
- <button class="btn">${t("Post response", "Publicar respuesta")} ${arrow}</button></form>
- <div class="row toolbar"><select id="filter" aria-label="${t("Filter", "Filtrar")}">${options([["", t("All categories", "Todas las categorías")], ...list])}</select>
- <select id="order" aria-label="${t("Sort", "Ordenar")}">${options([
-   ["desc", t("Newest first", "Más recientes")],
-   ["asc", t("Oldest first", "Más antiguas")],
+    `<form><div class="grid two"><label>Name (optional)<input id="name" maxlength="60"></label>
+ <label>Category<select id="category">${options(list)}</select></label></div>
+ <label>Your response<textarea id="response" maxlength="1200" required></textarea></label>
+ <button class="btn">${glyph("send")} Post response</button></form>
+ <div class="row toolbar"><select id="filter" aria-label="Filter">${options([["", "All categories"], ...list])}</select>
+ <select id="order" aria-label="Sort">${options([
+   ["desc", "Newest first"],
+   ["asc", "Oldest first"],
  ])}</select></div><div class="grid wall" aria-live="polite"></div>`;
   if (params.get("category") === "question") $("#category").value = "question";
   function render() {
@@ -198,22 +183,15 @@ if (page === "exit-ticket") {
         )
         .map(
           (post) =>
-            `<article><small>${categories[post.category]}</small><p>${escapeText(post.text)}</p><b>${escapeText(post.name || t("Anonymous", "Anónimo"))}</b><br><small>${new Date(post.time).toLocaleString(document.documentElement.lang)}</small></article>`,
+            `<article><small>${categories[post.category]}</small><p>${escapeText(post.text)}</p><b>${escapeText(post.name || "Anonymous")}</b><br><small>${new Date(post.time).toLocaleString(document.documentElement.lang)}</small></article>`,
         )
         .join("") ||
       notice(
+        posts.length ? "No matching responses" : "Start the conversation",
         posts.length
-          ? t("No matching responses", "Sin coincidencias")
-          : t("Start the conversation", "Inicia la conversación"),
-        posts.length
-          ? t("Try a different category.", "Prueba otra categoría.")
-          : t(
-              "Be the first to share a question or idea.",
-              "Comparte la primera pregunta o idea.",
-            ),
-        posts.length
-          ? t("Clear filters", "Quitar filtros")
-          : t("Write a response", "Escribir respuesta"),
+          ? "Try a different category."
+          : "Be the first to share a question or idea.",
+        posts.length ? "Clear filters" : "Write a response",
         null,
         "chat",
       );
@@ -240,10 +218,7 @@ if (page === "exit-ticket") {
     finishMaterial(
       params.get("category") === "question" ? "questions" : "exit",
     );
-    feedback(
-      e.target,
-      t("Response added to this wall.", "Respuesta publicada en este mural."),
-    );
+    feedback(e.target, "Response added to this wall.");
     $("#response").value = "";
     $("#filter").value = "";
     $("#order").value = "desc";
@@ -252,6 +227,23 @@ if (page === "exit-ticket") {
   $("#filter").onchange = $("#order").onchange = render;
   render();
 }
+// El mural identifica el nivel sin modificar los HTML de las clases.
+function studyBoard(label, heading, description, note) {
+  return `<section class="study-board">
+ <div class="board-copy"><div class="kicker">${glyph("school")} ${escapeText(label)}</div>
+ <h1>${escapeText(heading)}</h1><p>${escapeText(description)}</p></div>
+ <div class="board-art" aria-hidden="true">
+ <figure><img src="assets/building.webp" alt="" width="480" height="270" decoding="async"><figcaption>¡Supérate! · Panama</figcaption></figure>
+ <div class="board-paper">${glyph("code")}<span>${escapeText(note)}</span></div>
+ </div></section>`;
+}
+function sessionRow(item, date) {
+  return `<a class="session" href="${item.file}" target="_blank" rel="noopener noreferrer" data-session="${item.id}">
+ <span class="session-cover"><img width="480" height="270" alt="" loading="lazy" decoding="async" src="assets/cover-${item.level}-${item.id}.webp"></span>
+ <span class="session-meta"><small>${glyph("slides")} Session ${item.id}</small><time datetime="${item.date}">${glyph("calendar")} ${date.format(new Date(item.date))}</time></span>
+ <strong>${escapeText(item.title)} ${glyph("external")}</strong></a>`;
+}
+
 function showSessions() {
   let allowed = false;
   try {
@@ -267,26 +259,42 @@ function showSessions() {
     location.replace(back);
     return;
   }
-  const rows = sessions2027.filter((item) => item.level === level);
+  const rows = sessions2027
+    .filter((item) => item.level === level)
+    .map((item) => ({
+      ...item,
+      title: sessionTitles[level][Number(item.id) - 1],
+    }));
   main.innerHTML =
-    `<a class="return" href="${back}">${glyph("back")} ${t("Back to class", "Volver al aula")}</a>` +
-    intro(
-      level + " / 2027",
-      t("Presentations", "Presentaciones"),
-      t(
-        "Interactive lessons in Spanish. Each opens in a new tab.",
-        "Clases interactivas en español. Cada una se abre en otra pestaña.",
-      ),
+    `<a class="return" href="${back}">${glyph("back")} Back to class</a>` +
+    studyBoard(
+      levelLabel(level) + " / 2027",
+      "Presentations",
+      "Interactive lessons in Spanish. Each opens in a new tab.",
+      level === "Junior"
+        ? "Every site starts with a tag."
+        : "An idea, a team, a project.",
     ) +
-    `<div class="toolbar row">${search()}<select id="month" aria-label="${t("Month", "Mes")}">${options(
+    `<div class="toolbar row">${search()}<select id="month" aria-label="Month">${options(
       [
-        ["", t("All months", "Todos los meses")],
-        ["03", t("March", "Marzo")],
-        ["04", t("April", "Abril")],
+        ["", "All months"],
+        ["03", "March"],
+        ["04", "April"],
       ],
     )}</select></div><div class="grid sessions"></div>
- <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} ${t("Extra practice · Anatomy of a website", "Repaso adicional · Anatomía de un sitio web")}</a>`;
-  const date = new Intl.DateTimeFormat(es ? "es-PA" : "en-US", {
+ <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} Extra practice · Anatomy of a website</a>`;
+  const recentKey = "last-session:2027:" + level;
+  const recent = rows.find((row) => row.id === read(recentKey, ""));
+  if (recent)
+    $(".study-board").insertAdjacentHTML(
+      "afterend",
+      `<a id="last-session" href="${recent.file}" target="_blank" rel="noopener noreferrer">${glyph("slides")} Reopen · ${escapeText(recent.title)}</a>`,
+    );
+  $(".sessions").addEventListener("click", (event) => {
+    const entry = event.target.closest("[data-session]");
+    if (entry) savePreference(recentKey, entry.dataset.session);
+  });
+  const date = new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -301,20 +309,14 @@ function showSessions() {
       date.format(new Date(item.date)),
       item.date,
     ],
-    draw: (item) =>
-      `<a class="session" href="${item.file}" target="_blank" rel="noopener noreferrer"><small>${item.id}</small><strong lang="es">${escapeText(item.title)}</strong><time datetime="${item.date}">${date.format(new Date(item.date))}</time>${arrow}</a>`,
-    emptyContent: notice(
-      t("No sessions yet", "Aún no hay clases"),
-      " ",
-      pages.classroom,
-      back,
-    ),
+    draw: (item) => sessionRow(item, date),
+    emptyContent: notice("No sessions yet", " ", pages.classroom, back),
   });
 }
 function showShorts() {
   main.insertAdjacentHTML(
     "beforeend",
-    `<section id="shorts"><div class="kicker">${glyph("play")} ${t("Video library", "Videoteca")}</div><h2>${t("Watch, then test", "Mira y ponlo a prueba")}</h2>
+    `<section id="shorts"><div class="kicker">${glyph("play")} Video library</div><h2>Watch, then test</h2>
  ${shortLessons.map(([title, source, category, url, art, task]) => `<a class="clip" href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="assets/${art}.svg"><span><small>${glyph("play")} ${source} · ${tr(category)}</small><strong lang="en">${title}</strong>${tr(task)}</span>${arrow}</a>`).join("")}</section>`,
   );
 }

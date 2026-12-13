@@ -135,6 +135,12 @@ test("Presentaciones de estudiantes 2027 por nivel sin materiales docentes", asy
       assert.equal(item.file, `presentations/2027/${level}/${item.id}.html`);
       assert.match(item.date, /^2027-0[34]-[0-3][0-9]$/);
       assert.ok(item.title.trim());
+      const cover = await fetch(
+        base + "assets/cover-" + level + "-" + item.id + ".webp",
+        { method: "HEAD" },
+      );
+      assert.equal(cover.status, 200);
+      assert.equal(cover.headers.get("content-type"), "image/webp");
       const response = await fetch(base + item.file);
       assert.equal(response.status, 200);
       const html = await response.text();
@@ -151,4 +157,46 @@ test("Presentaciones de estudiantes 2027 por nivel sin materiales docentes", asy
     "presentations/2027/Freshman/index.html",
   ])
     assert.equal((await fetch(base + file)).status, 404);
+});
+
+test("Cabecera compartida y efectos con carga diferida", async () => {
+  const files = fs
+    .readdirSync(path.join(__dirname, ".."))
+    .filter((f) => f.endsWith(".html"));
+  for (const file of files) {
+    const html = await (await fetch(base + file)).text();
+    assert.equal(
+      (html.match(/<script defer src="navigation.js"/g) || []).length,
+      file === "index.html" ? 0 : 1,
+      file,
+    );
+    assert.doesNotMatch(
+      html,
+      /<nav\b|<script[^>]*src="assets\/(nav-water|campus-react|footer-silk)/,
+    );
+  }
+  const nav = await fetch(base + "navigation.js");
+  const js = await nav.text();
+  assert.equal((js.match(/<nav id="menu"/g) || []).length, 1);
+  const cached = await fetch(base + "navigation.js", {
+    headers: { "If-None-Match": nav.headers.get("etag") },
+  });
+  assert.equal(cached.status, 304);
+  for (const entry of ["navigation.js", "app.js"]) {
+    const code = await (await fetch(base + entry)).text();
+    const asset = code.match(/assets\/[\w-]+\.js\?v=[\da-f]+/)[0];
+    const response = await fetch(base + asset, {
+      headers: { "Accept-Encoding": "gzip" },
+    });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("cache-control"), /immutable/);
+    assert.equal(response.headers.get("content-encoding"), "gzip");
+    const shared = (await response.text()).match(
+      /campus-react\.js\?v=[0-9a-f]+/,
+    )[0];
+    assert.equal(
+      (await fetch(base + "assets/" + shared, { method: "HEAD" })).status,
+      200,
+    );
+  }
 });

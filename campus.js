@@ -1,9 +1,6 @@
 if (page === "index") {
-  $("#label").textContent = t("Student portal", "Portal estudiantil");
-  $("#invitation").textContent = t(
-    "Step inside your learning space.",
-    "Entra a tu espacio de aprendizaje.",
-  );
+  $("#label").textContent = "Student portal";
+  $("#invitation").textContent = "Step inside your learning space.";
   let timer;
   function schedule() {
     clearTimeout(timer);
@@ -53,22 +50,7 @@ if (page === "index") {
 }
 if (page === "home") {
   const video = $("video");
-  if ("IntersectionObserver" in window) {
-    const headerTheme = new IntersectionObserver(
-      ([entry]) => {
-        document.body.classList.toggle("past-hero", !entry.isIntersecting);
-      },
-      { rootMargin: "-76px 0px 0px" },
-    );
-    headerTheme.observe($(".hero"));
-  }
-  video.setAttribute(
-    "aria-label",
-    t(
-      "Simulated day at the ¡Supérate! campus",
-      "Recreación de un día en el campus de ¡Supérate!",
-    ),
-  );
+  video.setAttribute("aria-label", "Simulated day at the ¡Supérate! campus");
   function resumeVideo() {
     if (!document.hidden && !video.error && video.paused)
       video.play().catch(() => {
@@ -78,16 +60,14 @@ if (page === "home") {
   document.addEventListener("visibilitychange", resumeVideo);
   window.addEventListener("pageshow", resumeVideo);
   $("#copy").innerHTML =
-    `<div class="kicker">${glyph("code")} ${t("Student campus", "Campus estudiantil")}</div>
+    `<div class="kicker">${glyph("code")} Student campus</div>
  <h1>Supérate <em>Classes</em></h1>
- <p>${t("Choose your classroom or try a coding exercise.", "Elige tu aula o prueba un ejercicio de programación.")}</p>
- <div class="row">${["Junior", "Freshman"].map((name) => `<a class="btn" href="classes.html?level=${name}">${name}</a>`).join("")}
- <a href="#links">${t("Practice", "Practicar")} ${arrow}</a></div>`;
+ <p>Choose your classroom or try a coding exercise.</p>
+ <div class="row">${["Junior", "Freshman"].map((name) => `<a class="btn" href="classes.html?level=${name}">${glyph(name === "Junior" ? "code" : "lab")} ${levelLabel(name)}</a>`).join("")}
+ <a href="#links">Practice ${arrow}</a></div>`;
   const statement = $(".statement p");
-  statement.innerHTML = t(
-    "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.",
-    "En ¡Supérate! convertimos <em>preguntas</em> en código y código en <em>proyectos</em> para nuestra comunidad.",
-  );
+  statement.innerHTML =
+    "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.";
   reveal(statement);
 }
 
@@ -200,18 +180,12 @@ if (page === "about") {
   main.innerHTML =
     intro(
       "Supérate Classes",
-      t(
-        "A shared space for <span>curious minds.</span>",
-        "Un espacio para <span>mentes curiosas.</span>",
-      ),
-      t(
-        "This bilingual hub supports students of ¡Supérate! Fundación Alberto Motta in Panama. Alongside English, leadership and academic skills, students practice technology as they prepare for university and work.",
-        "Este portal bilingüe apoya a estudiantes de ¡Supérate! Fundación Alberto Motta en Panamá. Junto con el inglés, el liderazgo y la formación académica, practican tecnología para prepararse para la universidad y el trabajo.",
-      ),
+      "A shared space for <span>curious minds.</span>",
+      "This learning hub supports students of ¡Supérate! Fundación Alberto Motta in Panama. Alongside English, leadership and academic skills, students practice technology as they prepare for university and work.",
     ) +
-    `<div class="class-photo"><img loading="lazy" decoding="async" alt="${t("Illustration of students building a website together", "Ilustración de estudiantes creando un sitio web en equipo")}" src="assets/students.webp"></div><div class="guide">${card("classes.html", "school", pages.classes, t("Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.", "Elige tu nivel. El docente habilita actividades, evaluaciones y anuncios durante el curso."))}
- ${card("resources.html", "book", pages.resources, t("Find presentations, mini workshops and resources by topic in English and Spanish.", "Encuentra presentaciones, minitalleres y recursos por tema en inglés y español."))}
- ${card("exit-ticket.html", "chat", pages["exit-ticket"], t("Share questions and reflections. Submit assignments on the platform your teacher selects.", "Comparte preguntas y reflexiones. Entrega tareas en la plataforma que indique tu docente."))}</div>`;
+    `<div class="class-photo"><img loading="lazy" decoding="async" alt="Illustration of students building a website together" src="assets/students.webp"></div><div class="guide">${card("classes.html", "school", pages.classes, "Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.")}
+ ${card("resources.html", "book", pages.resources, "Find presentations, mini workshops and resources by topic.")}
+ ${card("exit-ticket.html", "chat", pages["exit-ticket"], "Share questions and reflections. Submit assignments on the platform your teacher selects.")}</div>`;
 }
 
 // Una sola actualización por fotograma para todas las escenas visibles.

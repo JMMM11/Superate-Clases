@@ -2,6 +2,9 @@ const $ = (selector) => document.querySelector(selector);
 const main = $("main");
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
+// Conservar las claves de acceso, datos guardados y enlaces anteriores.
+const levelLabel = (id) => (id === "Freshman" ? "Freshmen" : id);
+if (params.get("level") === "Freshmen") params.set("level", "Freshman");
 const level = ["Junior", "Freshman"].includes(params.get("level"))
   ? params.get("level")
   : "Junior";
@@ -23,9 +26,7 @@ function read(key, fallback) {
 }
 const save = (key, data) =>
   localStorage.setItem("superate:" + key, JSON.stringify(data));
-const es = read("language", "en") === "es";
-const t = (english, spanish) => (es ? spanish : english);
-const tr = (pair) => t(...pair);
+const tr = (pair) => pair[0];
 const escapeText = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -36,6 +37,14 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const icon = (path) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const paths = {
+  calendar:
+    "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2",
+  external:
+    "M14 4h6v6M20 4 10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5",
+  full: "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6",
+  print: "M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1",
+  send: "M3 3l18 9-18 9 3-9-3-9M6 12h15",
+  home: "M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10",
   school: "M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8",
   book: "M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.5",
@@ -58,17 +67,17 @@ const paths = {
 const glyph = (name) => icon(paths[name] || paths.book);
 const arrow = icon("M3 12h18m-7-7 7 7-7 7");
 const pages = {
-  404: t("404 · Page not found", "404 · Página no encontrada"),
-  home: t("Home", "Inicio"),
-  classes: t("Classes", "Clases"),
-  resources: t("Resources", "Recursos"),
-  about: t("About", "Acerca de"),
-  admin: t("Administration", "Administración"),
-  classroom: t("Classroom", "Aula"),
-  presentation: t("Presentation", "Presentación"),
-  "exit-ticket": t("Exit tickets", "Boletos de salida"),
+  404: "404 · Page not found",
+  home: "Home",
+  classes: "Classes",
+  resources: "Resources",
+  about: "About",
+  admin: "Administration",
+  classroom: "Classroom",
+  presentation: "Presentation",
+  "exit-ticket": "Exit tickets",
 };
-document.documentElement.lang = t("en", "es");
+document.documentElement.lang = "en";
 document.title = (pages[page] ? pages[page] + " · " : "") + "Supérate Classes";
 const mainSections = {
   classroom: "classes",
@@ -76,146 +85,12 @@ const mainSections = {
   "exit-ticket": "classes",
 };
 const activeSection = mainSections[page] || page;
-const link = (id) =>
-  `<a href="${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${pages[id]}</a>`;
+const link = (id, symbol = "") =>
+  `<a href="${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${typeof symbol === "string" ? symbol : ""}${pages[id]}</a>`;
 
 if (page !== "index") {
-  const menuIcon = icon("M3 6h18M3 12h18M3 18h18");
-  main.insertAdjacentHTML(
-    "beforebegin",
-    `
- <header class="site-header">
-   <a class="brand" href="home.html"><img decoding="async" class="logo" width="1597" height="873" src="assets/superate-logo.webp" alt="¡Supérate! Fundación Alberto Motta"></a>
-   <nav id="menu" aria-label="${t("Main navigation", "Navegación principal")}">
-    ${["home", "classes", "resources", "about"].map(link).join("")}
-   </nav>
-   <div class="tools">
-    <div id="language"></div>
-    <button id="hamburger" type="button" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu", "Menú")}">${menuIcon}</button>
-   </div>
- </header>`,
-  );
-  main.insertAdjacentHTML(
-    "afterend",
-    `<footer><a href="index.html">&lt;/&gt; Supérate Classes</a>${link("admin")}</footer>`,
-  );
   if (page !== "home") main.className = "wrap";
-  main.tabIndex = -1;
-  const jump = document.createElement("button");
-  jump.className = "skip";
-  jump.textContent = t("Skip to content", "Saltar al contenido");
-  jump.onclick = () => {
-    main.focus();
-    main.scrollIntoView();
-  };
-  document.body.prepend(jump);
-  const toggle = $("#hamburger");
-  const menu = $("#menu");
-  function showMenu(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.innerHTML = open ? glyph("close") : menuIcon;
-    menu.classList.toggle("open", open);
-  }
-  toggle.onclick = () => {
-    const opening = !menu.classList.contains("open");
-    showMenu(opening);
-    if (opening) menu.querySelector("a").focus({ preventScroll: true });
-  };
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.classList.contains("open")) {
-      showMenu(false);
-      toggle.focus();
-    }
-  });
-  function dismiss(event) {
-    if (
-      menu.classList.contains("open") &&
-      !event.target.closest("#menu,#hamburger")
-    )
-      showMenu(false);
-  }
-  document.addEventListener("pointerdown", dismiss);
-  document.addEventListener("focusin", dismiss);
-  matchMedia("(max-width:950px)").addEventListener("change", () =>
-    showMenu(false),
-  );
-}
-
-if (page !== "index") {
-  const draftKey = "superate:draft:" + location.pathname + location.search;
-  const fields = [
-    "name",
-    "response",
-    "category",
-    "search",
-    "topic",
-    "month",
-    "filter",
-    "order",
-    "item",
-    "title0",
-    "title1",
-    "text0",
-    "text1",
-    "date",
-    "unlock",
-    "state",
-    "en",
-    "es",
-  ];
-  document.addEventListener("DOMContentLoaded", () => {
-    try {
-      const data = JSON.parse(sessionStorage.getItem(draftKey));
-      sessionStorage.removeItem(draftKey);
-      if (!data) return;
-      for (const id of fields) {
-        const input = document.getElementById(id);
-        if (input && typeof data[id] === "string") {
-          input.value = data[id];
-          input.dispatchEvent(
-            new Event(input.tagName === "SELECT" ? "change" : "input", {
-              bubbles: true,
-            }),
-          );
-        }
-      }
-    } catch {}
-  });
-  const language = $("#language");
-  language.setAttribute("role", "group");
-  language.setAttribute("aria-label", t("Language", "Idioma"));
-  for (const [code, name] of [
-    ["en", "English"],
-    ["es", "Español"],
-  ]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.lang = code;
-    button.textContent = code.toUpperCase();
-    button.title = name;
-    button.setAttribute("aria-label", name);
-    button.setAttribute(
-      "aria-pressed",
-      String(code === document.documentElement.lang),
-    );
-    button.onclick = () => {
-      if (code === document.documentElement.lang) {
-        button.blur();
-        return;
-      }
-      if (!savePreference("language", code)) return;
-      try {
-        const data = {};
-        for (const id of fields) {
-          const input = document.getElementById(id);
-          if (input && "value" in input) data[id] = input.value;
-        }
-        sessionStorage.setItem(draftKey, JSON.stringify(data));
-      } catch {}
-      location.reload();
-    };
-    language.append(button);
-  }
+  campusFooter();
 }
 const intro = (tag, title, copy = "") =>
   `<div class="kicker"><b>&lt;/&gt;</b> ${tag}</div><h1>${title}</h1><p class="intro">${copy}</p>`;
@@ -226,8 +101,7 @@ const options = (items) =>
         `<option value="${value}">${escapeText(label)}</option>`,
     )
     .join("");
-const search = () =>
-  `<input type="search" id="search" aria-label="${t("Search", "Buscar")}">`;
+const search = () => `<input type="search" id="search" aria-label="Search">`;
 const card = (
   url,
   symbol,
@@ -238,3 +112,92 @@ const card = (
 ) => `<a class="card" ${url ? 'href="' + url + '"' : 'aria-disabled="true"'} ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}>
  <div class="row"><strong>${glyph(symbol)}</strong>${url ? arrow : icon("M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 15v2")}</div>
  <h2>${escapeText(title)}</h2><div>${escapeText(description)}</div><small>${escapeText(tag)}</small></a>`;
+
+function campusFooter() {
+  const clock = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "America/Panama",
+  });
+  const year = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    timeZone: "America/Panama",
+  });
+  const groups = [
+    ["Campus", ["home", "classes", "resources", "about"].map(link)],
+    [
+      "Learn",
+      [
+        ["home.html#links", "Practice lab"],
+        ["presentation.html", "Web basics"],
+        ["resources.html#shorts", "Short videos"],
+        ["exit-ticket.html", pages["exit-ticket"]],
+      ].map(([href, label]) => `<a href="${href}">${label}</a>`),
+    ],
+    [
+      "Classrooms",
+      ["Junior", "Freshman"]
+        .map((id) => `<a href="classes.html?level=${id}">${levelLabel(id)}</a>`)
+        .concat(link("admin")),
+    ],
+  ];
+  main.insertAdjacentHTML(
+    "afterend",
+    `<footer class="campus-footer"><div class="footer-silk" aria-hidden="true"></div><div class="footer-inner">
+ <div class="footer-label">${glyph("code")} Supérate Classes</div>
+ <a class="footer-invite" href="home.html#links"><span>Let’s write <em>some code.</em></span> ${arrow}</a>
+ <div class="footer-columns">
+ ${groups.map(([heading, links]) => `<section aria-label="${heading}"><h2>${heading}</h2>${links.join("")}</section>`).join("")}
+ <div><h2>Local time</h2><time></time><p>Panama (UTC−5)</p></div>
+ </div>
+ <div class="footer-end"><span>© ${year.format(new Date())} ¡Supérate! · Fundación Alberto Motta</span><button type="button">Back to top ${arrow}</button></div>
+ <div class="footer-word" aria-hidden="true">Supérate</div>
+ </div></footer>`,
+  );
+
+  const footer = $(".campus-footer");
+  if ("IntersectionObserver" in window) {
+    const observe = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((item) => item.isIntersecting)) return;
+        observe.disconnect();
+        footer.classList.add("revealed");
+        if (
+          reduced.matches ||
+          navigator.connection?.saveData ||
+          !window.ResizeObserver
+        )
+          return;
+        import("./assets/footer-silk.js?v=0041b04bbfef")
+          .then((m) => m.enhanceFooter(footer.querySelector(".footer-silk")))
+          .catch(() => {
+            /* El degradado CSS conserva la firma. */
+          });
+      },
+      { rootMargin: "120px" },
+    );
+    observe.observe(footer);
+  }
+  const time = $(".campus-footer time");
+  let timer;
+  function updateClock() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now);
+    timer = setTimeout(updateClock, 60000 - (now.getTime() % 60000));
+  }
+  updateClock();
+  document.addEventListener("visibilitychange", updateClock);
+  window.addEventListener("pagehide", () => clearTimeout(timer));
+  window.addEventListener("pageshow", updateClock);
+  $(".footer-end button").onclick = () => {
+    $(".brand").focus({ preventScroll: true });
+    window.scrollTo({
+      top: 0,
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  };
+}

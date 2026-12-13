@@ -1,12 +1,12 @@
 // La vista previa cambia propiedades permitidas. Nunca ejecuta texto del visitante.
 function startWorkshop(host) {
-  const state = { label: t("Explore", "Explorar"), radius: 12, clicks: 0 };
+  const state = { label: "Explore", radius: 12, clicks: 0 };
   const name = (l) => (Array.isArray(l.name) ? tr(l.name) : l.name);
-  host.innerHTML = `<div class="lab-intro"><div class="kicker">${glyph("code")} ${t("Practice lab", "Laboratorio")}</div><h2>${t("One button, five lessons.", "Un botón, cinco lecciones.")}</h2></div>
- <div class="lesson-picker" role="group" aria-label="${t("Choose a topic", "Elige un tema")}">${lessons.map((l) => `<button type="button" data-lesson="${l.id}">${name(l)}</button>`).join("")}</div>
+  host.innerHTML = `<div class="lab-intro"><div class="kicker">${glyph("code")} Practice lab</div><h2>One button, five lessons.</h2></div>
+ <div class="lesson-picker" role="group" aria-label="Choose a topic">${lessons.map((l) => `<button type="button" data-lesson="${l.id}">${name(l)}</button>`).join("")}</div>
  <div class="bench"><div id="instruction"></div><div id="preview"></div></div>
- <div class="lab-foot"><a href="presentation.html">${glyph("slides")} ${t("Review the web basics slides", "Repasar las diapositivas de desarrollo web")}</a>
- <button id="reset-lab">${t("Reset exercise", "Reiniciar práctica")}</button></div>`;
+ <div class="lab-foot"><a href="presentation.html">${glyph("slides")} Review the web basics slides</a>
+ <button id="reset-lab">Reset exercise</button></div>`;
   const tabs = [...host.querySelectorAll("[data-lesson]")];
   let active;
   function select(id) {
@@ -18,32 +18,26 @@ function startWorkshop(host) {
     const run = id === "js" || id === "ux";
     $("#instruction").innerHTML =
       `<h3>${tr(active.title)}</h3><p>${tr(active.prompt)}</p>
- ${id === "html" ? `<label>${t("Button label", "Texto del botón")}<input maxlength="25" id="button-label" value="${escapeText(state.label)}"></label>` : ""}
- ${id === "css" ? `<label>${t("Corner radius", "Radio de las esquinas")}<input type="range" id="radius" min="0" max="32" value="${state.radius}"></label>` : ""}
+ ${id === "html" ? `<label>Button label<input maxlength="25" id="button-label" value="${escapeText(state.label)}"></label>` : ""}
+ ${id === "css" ? `<label>Corner radius<input type="range" id="radius" min="0" max="32" value="${state.radius}"></label>` : ""}
  ${id !== "ai" ? '<pre><code id="snippet"></code></pre>' : ""}`;
     $("#preview").innerHTML =
-      `<span>${id === "ai" ? t("Choose an answer", "Elige una respuesta") : t("Live preview", "Vista previa")}</span>
- ${id === "ai" ? `<button data-answer="yes">${t("Try Tab and Enter, then check MDN", "Probar Tab y Enter y consultar MDN")}</button><button data-answer="no">${t("Only check the color", "Revisar solo el color")}</button>` : run ? '<button id="sample"></button>' : '<span id="sample"></span>'}
+      `<span>${id === "ai" ? "Choose an answer" : "Live preview"}</span>
+ ${id === "ai" ? `<button data-answer="yes">Try Tab and Enter, then check MDN</button><button data-answer="no">Only check the color</button>` : run ? '<button id="sample"></button>' : '<span id="sample"></span>'}
  <output id="result" aria-live="polite"></output>`;
     if (id === "ai") {
       for (const btn of host.querySelectorAll("[data-answer]"))
         btn.onclick = () => {
           $("#result").textContent =
             btn.dataset.answer === "yes"
-              ? t(
-                  "Correct. A native button supports keyboard activation. Test the claim before accepting it.",
-                  "Correcto. Un botón nativo admite el teclado. Comprueba la afirmación antes de aceptarla.",
-                )
-              : t(
-                  "Color cannot tell you whether Enter works. Try the other test.",
-                  "El color no demuestra que Enter funcione. Prueba la otra opción.",
-                );
+              ? "Correct. A native button supports keyboard activation. Test the claim before accepting it."
+              : "Color cannot tell you whether Enter works. Try the other test.";
         };
       return;
     }
     const sample = $("#sample");
     function paint() {
-      const label = state.label.trim() || t("Explore", "Explorar");
+      const label = state.label.trim() || "Explore";
       sample.textContent = label;
       sample.style.borderRadius = state.radius + "px";
       $("#snippet").textContent = {
@@ -75,15 +69,14 @@ function startWorkshop(host) {
         if (id === "js") {
           state.clicks++;
           paint();
-        } else
-          $("#result").textContent = t("Button activated.", "Botón activado.");
+        } else $("#result").textContent = "Button activated.";
       };
     paint();
   }
   for (const tab of tabs) tab.onclick = () => select(tab.dataset.lesson);
   $("#reset-lab").onclick = () => {
     Object.assign(state, {
-      label: t("Explore", "Explorar"),
+      label: "Explore",
       radius: 12,
       clicks: 0,
     });
@@ -95,11 +88,11 @@ function startWorkshop(host) {
 
 function showBoard(host) {
   const names = Object.keys(upcomingTopics);
-  host.innerHTML = `<div class="bulletins"><div class="kicker">${glyph("news")} ${t("Campus notes", "Avisos del campus")}</div>
- <h2>${t("Coming up in class", "Lo próximo en clase")}</h2>
- <div class="levels">${names.map((name) => `<button data-course="${name}">${name}</button>`).join("")}</div>
+  host.innerHTML = `<div class="bulletins"><div class="kicker">${glyph("news")} Campus notes</div>
+ <h2>Coming up in class</h2>
+ <div class="levels">${names.map((name) => `<button data-course="${name}">${levelLabel(name)}</button>`).join("")}</div>
  <div id="news-item" aria-live="polite"></div></div>
- <figure class="class-photo"><img loading="lazy" decoding="async" src="assets/students.webp" alt="${t("Illustration of two students testing a website", "Ilustración de dos estudiantes probando un sitio web")}"></figure>`;
+ <figure class="class-photo"><img loading="lazy" decoding="async" src="assets/students.webp" alt="Illustration of two students testing a website"></figure>`;
   const buttons = [...host.querySelectorAll("[data-course]")];
   function display(name) {
     buttons.forEach((button) =>
@@ -114,17 +107,17 @@ function showBoard(host) {
     } catch {}
     const item = signedIn ? levelNews(name)[0] : null;
     const message = item
-      ? t(item[0], item[1]) || item[0] || item[1]
+      ? item[0] || item[0] || item[1]
       : tr(announcements[name] || ["", ""]);
     const progress = Object.values(read("progress:" + name, {})).filter(
       (s) => s === "done",
     ).length;
     $("#news-item").innerHTML =
-      `<small>${item?.[2] && levelNews(name).length > 1 ? escapeText(item[2]) : t("Sample announcement", "Aviso de ejemplo")}</small>
- <p>${escapeText(message || t("No announcements yet.", "Aún no hay avisos."))}</p>
- <small>${t("Suggested next topic", "Próximo tema sugerido")}</small><p>${tr(upcomingTopics[name])}</p>
- <a href="classes.html?level=${name}">${signedIn ? t("Return to ", "Volver a ") : t("Enter ", "Entrar a ")}${name} ${arrow}</a>
- ${progress && signedIn ? `<small>${progress} ${t("completed", "completados")}</small>` : ""}`;
+      `<small>${item?.[2] && levelNews(name).length > 1 ? escapeText(item[2]) : "Sample announcement"}</small>
+ <p>${escapeText(message || "No announcements yet.")}</p>
+ <small>Suggested next topic</small><p>${tr(upcomingTopics[name])}</p>
+ <a href="classes.html?level=${name}">${signedIn ? "Return to " : "Enter "}${levelLabel(name)} ${arrow}</a>
+ ${progress && signedIn ? `<small>${progress} completed</small>` : ""}`;
   }
   buttons.forEach(
     (button) => (button.onclick = () => display(button.dataset.course)),
@@ -138,17 +131,17 @@ function showBoard(host) {
 
 function showPicks(host) {
   const picks = ["MDN Web Docs", "JavaScript.info", "OpenAI Academy"];
-  host.innerHTML = `<div class="kicker">${glyph("book")} ${t("From the library", "De la biblioteca")}</div>
- <h2>${t("Where to look next", "Dónde seguir aprendiendo")}</h2>
+  host.innerHTML = `<div class="kicker">${glyph("book")} From the library</div>
+ <h2>Where to look next</h2>
  ${picks
    .map((title) => resources.find((row) => row[0] === title))
    .filter(Boolean)
    .map(
      ([title, link, topic, symbol, en, sp]) =>
-       `<a class="pick" href="${link}" target="_blank" rel="noopener noreferrer"><strong>${glyph(symbol)} ${title}</strong><span>${t(en, sp)}</span>${arrow}</a>`,
+       `<a class="pick" href="${link}" target="_blank" rel="noopener noreferrer"><strong>${glyph(symbol)} ${title}</strong><span>${en}</span>${arrow}</a>`,
    )
    .join("")}
- <a class="return" href="resources.html#shorts">${glyph("play")} ${t("Watch short lessons", "Ver videos cortos")}</a>`;
+ <a class="return" href="resources.html#shorts">${glyph("play")} Watch short lessons</a>`;
 }
 
 function mountSection(element, render) {

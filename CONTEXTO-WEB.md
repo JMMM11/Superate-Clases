@@ -6,7 +6,7 @@
 
 Supérate Classes apoya a estudiantes de ¡Supérate! Fundación Alberto Motta en Panamá. El objetivo es que un estudiante encuentre su clase, pruebe una idea y vuelva a sus materiales con pocos pasos. El programa trabaja formación académica, inglés, habilidades digitales, liderazgo y preparación para la universidad y el trabajo. La redacción institucional y el uso público de las imágenes deben confirmarse con el centro.
 
-- Mantener un campus bilingüe, inglés predeterminado y español seleccionable. Los archivos docentes de 2027 se presentan en el español original. No inventar traducciones, fechas, contactos, permisos, logros ni políticas institucionales.
+- Mantener la interfaz en inglés. Se ignoran preferencias de idioma anteriores. Los títulos del catálogo en data/session-titles.js siguen el orden numérico de cada nivel. Los archivos docentes de 2027 se presentan en el español original. No inventar traducciones, fechas, contactos, permisos, logros ni políticas institucionales.
 - **Nunca publicar planning, planificaciones, archivos para docentes ni el ZIP de origen.** Del archivo de 2027 solo se admiten las presentaciones interactivas HTML para estudiantes. Tampoco se publican los sitios de ejemplo independientes. Conservar el original privado y fuera de Git. Revisar diapositivas ocultas antes de importar nuevas clases.
 - Mantener el logo, edificio, entrada automática y timelapse a pantalla completa, en bucle, sin sonido ni control de pausa visible. No usar imágenes de ciudades, emojis, tarjetas flotantes decorativas, un panel blanco detrás del título ni un paso manual obligatorio. La escena de estudiantes con polo blanco y portátil es ilustrativa.
 - Usar iconos SVG, pistas de programación y acciones útiles. Conservar el desplazamiento nativo, los bloques coral y el parallax moderado. No duplicar el menú con una cuadrícula genérica.
@@ -14,21 +14,23 @@ Supérate Classes apoya a estudiantes de ¡Supérate! Fundación Alberto Motta e
 
 ## Cómo ejecutar
 
-Desde la raíz ejecutar `node server.cjs` con Node.js 20 o superior, o F5 en VS Code. Abrir la dirección que indique la consola, habitualmente [127.0.0.1:5500](http://127.0.0.1:5500/). Usar el mismo origen para conservar datos y sesión. Ejecutar `node --test tests/portal.test.cjs` después de editar. El portal usa HTML multipágina, CSS, JavaScript clásico y un servidor local con módulos nativos. No requiere compilación, framework, gestor de paquetes, cuentas externas ni claves API para funcionar.
+Desde la raíz ejecutar `node server.cjs` con Node.js 20 o superior, o F5 en VS Code. Abrir la dirección que indique la consola, habitualmente [127.0.0.1:5500](http://127.0.0.1:5500/). Usar el mismo origen para conservar datos y sesión. Ejecutar `node --test tests/portal.test.cjs` después de editar. El portal usa HTML multipágina, CSS, JavaScript clásico y un servidor local con módulos nativos. Los efectos React están precompilados. El portal se puede abrir con Node sin instalar las herramientas de desarrollo ni aportar claves API.
+
+El nombre visible del grupo es **Freshmen**. El identificador interno `Freshman` se conserva en el almacenamiento, los enlaces y los archivos. Ambas variantes de `?level=` son válidas. En escritorio la navegación queda al principio del documento. En móvil el mismo menú se coloca abajo, con la sección activa elevada.
 
 ## Mapa de las diez vistas
 
 | Ruta | Qué ofrece | Archivos de lógica |
 | --- | --- | --- |
 | index.html | Foto, logo, título y entrada automática con acercamiento. El logo adelanta la entrada. | campus.js |
-| home.html | Timelapse, accesos Junior y Freshman, frase animada, laboratorio #links, avisos #board y recomendaciones #picks. | campus.js, workshop.js |
+| home.html | Timelapse, accesos Junior y Freshmen, frase animada, laboratorio #links, avisos #board y recomendaciones #picks. | campus.js, workshop.js |
 | classes.html | Elección de aula y diálogo de clave. El parámetro level abre el nivel elegido o reutiliza su sesión. | classrooms.js |
-| classroom.html?level=Junior o Freshman | Catálogo de doce categorías, detalle por ancla, filtros, progreso y avisos del grupo. | classrooms.js |
-| presentation.html?level=Junior o Freshman | Índice con título, número, fecha, búsqueda y filtro por mes. Cada clase abre en otra pestaña. | learning.js, data/presentations.js |
+| classroom.html?level=Junior o Freshmen | Catálogo de doce categorías, detalle por ancla, filtros, progreso y avisos del grupo. | classrooms.js |
+| presentation.html?level=Junior o Freshmen | Índice con título, número, fecha, búsqueda y filtro por mes. Cada clase abre en otra pestaña. | learning.js, data/presentations.js |
 | resources.html | Trece referencias por tema y nivel, búsqueda, orden y cuatro videos externos en #shorts. | learning.js, data/resources.js |
 | exit-ticket.html | Mural local de preguntas, ideas y reflexiones. Campus y cada nivel usan registros separados. | learning.js |
 | about.html | Descripción institucional, escena de estudiantes y guía de uso. | campus.js |
-| admin.html | Edición local por nivel de títulos EN/ES, descripciones, fechas, disponibilidad y avisos. | classrooms.js |
+| admin.html | Edición local por nivel de títulos en inglés, descripciones, fechas, disponibilidad y avisos. | classrooms.js |
 | 404.html | Recuperación con enlaces al campus y secciones. El servidor local responde con HTTP 404 para rutas desconocidas. | interactions.js, server.cjs |
 
 `presentation.html` sin nivel mantiene el repaso público de tres diapositivas. `presentation.html?level=Junior&deck=web` lo abre desde el aula. Tiene teclado, pantalla completa e impresión. La última diapositiva de este repaso puede marcar completada la categoría del aula. El progreso es por categoría y no certifica que se hayan visto todas las sesiones.
@@ -43,27 +45,27 @@ La biblioteca enlaza freeCodeCamp, MDN Web Docs, Bootstrap, Codecademy, W3School
 
 ### Presentaciones HTML de marzo y abril de 2027
 
-El ZIP llama a los grupos Juniors y Freshmen. Las rutas conservan Junior y Freshman. Hay 18 y 17 sesiones respectivamente. Cada ruta tiene la forma `presentations/2027/Junior/01.html`. La tabla se deriva de `data/presentations.js`. Las fechas se tomaron de los archivos y no habilitan contenido automáticamente.
+El ZIP llama a los grupos Juniors y Freshmen. Las carpetas de las presentaciones conservan los nombres Junior y Freshman. Hay 18 y 17 sesiones respectivamente. Cada ruta tiene la forma `presentations/2027/Junior/01.html`. La tabla se deriva de `data/presentations.js`. Las fechas se tomaron de los archivos y no habilitan contenido automáticamente.
 
 | Nivel | Fecha | Sesión |
 | --- | --- | --- |
-| Freshman | 2027-03-02 | [01 · Introducción a Claude](presentations/2027/Freshman/01.html) |
-| Freshman | 2027-03-04 | [02 · Arranque de EXPO-LOGROS](presentations/2027/Freshman/02.html) |
-| Freshman | 2027-03-09 | [03 · Ingeniería de prompts](presentations/2027/Freshman/03.html) |
-| Freshman | 2027-03-11 | [04 · Problema y población](presentations/2027/Freshman/04.html) |
-| Freshman | 2027-03-16 | [05 · Pensamiento computacional](presentations/2027/Freshman/05.html) |
-| Freshman | 2027-03-18 | [06 · Soluciones existentes](presentations/2027/Freshman/06.html) |
-| Freshman | 2027-03-23 | [07 · HTML básico](presentations/2027/Freshman/07.html) |
-| Freshman | 2027-03-30 | [08 · CSS básico](presentations/2027/Freshman/08.html) |
-| Freshman | 2027-04-01 | [09 · Diferenciador, propuesta y CRUD](presentations/2027/Freshman/09.html) |
-| Freshman | 2027-04-06 | [10 · HTML semántico](presentations/2027/Freshman/10.html) |
-| Freshman | 2027-04-08 | [11 · Preguntas de investigación](presentations/2027/Freshman/11.html) |
-| Freshman | 2027-04-13 | [12 · CSS consistente](presentations/2027/Freshman/12.html) |
-| Freshman | 2027-04-15 | [13 · Aplicar encuestas](presentations/2027/Freshman/13.html) |
-| Freshman | 2027-04-20 | [14 · JavaScript básico](presentations/2027/Freshman/14.html) |
-| Freshman | 2027-04-22 | [15 · Análisis de datos](presentations/2027/Freshman/15.html) |
-| Freshman | 2027-04-27 | [16 · HTML, CSS y JS juntos](presentations/2027/Freshman/16.html) |
-| Freshman | 2027-04-29 | [17 · FODA y expediente](presentations/2027/Freshman/17.html) |
+| Freshmen | 2027-03-02 | [01 · Introducción a Claude](presentations/2027/Freshman/01.html) |
+| Freshmen | 2027-03-04 | [02 · Arranque de EXPO-LOGROS](presentations/2027/Freshman/02.html) |
+| Freshmen | 2027-03-09 | [03 · Ingeniería de prompts](presentations/2027/Freshman/03.html) |
+| Freshmen | 2027-03-11 | [04 · Problema y población](presentations/2027/Freshman/04.html) |
+| Freshmen | 2027-03-16 | [05 · Pensamiento computacional](presentations/2027/Freshman/05.html) |
+| Freshmen | 2027-03-18 | [06 · Soluciones existentes](presentations/2027/Freshman/06.html) |
+| Freshmen | 2027-03-23 | [07 · HTML básico](presentations/2027/Freshman/07.html) |
+| Freshmen | 2027-03-30 | [08 · CSS básico](presentations/2027/Freshman/08.html) |
+| Freshmen | 2027-04-01 | [09 · Diferenciador, propuesta y CRUD](presentations/2027/Freshman/09.html) |
+| Freshmen | 2027-04-06 | [10 · HTML semántico](presentations/2027/Freshman/10.html) |
+| Freshmen | 2027-04-08 | [11 · Preguntas de investigación](presentations/2027/Freshman/11.html) |
+| Freshmen | 2027-04-13 | [12 · CSS consistente](presentations/2027/Freshman/12.html) |
+| Freshmen | 2027-04-15 | [13 · Aplicar encuestas](presentations/2027/Freshman/13.html) |
+| Freshmen | 2027-04-20 | [14 · JavaScript básico](presentations/2027/Freshman/14.html) |
+| Freshmen | 2027-04-22 | [15 · Análisis de datos](presentations/2027/Freshman/15.html) |
+| Freshmen | 2027-04-27 | [16 · HTML, CSS y JS juntos](presentations/2027/Freshman/16.html) |
+| Freshmen | 2027-04-29 | [17 · FODA y expediente](presentations/2027/Freshman/17.html) |
 | Junior | 2027-03-01 | [01 · Introducción al desarrollo web](presentations/2027/Junior/01.html) |
 | Junior | 2027-03-03 | [02 · Interfaz de Visual Studio Code](presentations/2027/Junior/02.html) |
 | Junior | 2027-03-08 | [03 · HTML - estructura y etiquetas](presentations/2027/Junior/03.html) |
@@ -85,13 +87,19 @@ El ZIP llama a los grupos Juniors y Freshmen. Las rutas conservan Junior y Fresh
 
 ## Estructura y mantenimiento
 
-- `app.js` crea el encabezado y pie, selector EN/ES, salto de teclado, navegación móvil, iconos, etiquetas y utilidades de almacenamiento. `t(en, es)` y `tr([en, es])` resuelven traducciones. Escapar texto variable con `escapeText` o asignar `textContent`.
+- `app.js` crea el pie, iconos, etiquetas y utilidades de almacenamiento. La cabecera independiente vive en `navigation.js`. `tr` lee el primer valor de los pares de datos históricos. Escapar texto variable con `escapeText` o asignar `textContent`.
 - `loading.js` arranca antes de los datos y permite reintentar. `states.js` gestiona mensajes, búsqueda, orden, filtros y sustitución de medios. `interactions.js` prepara formularios, tarjetas, imágenes y la vista de error. Mantener el orden de scripts de cada HTML. No agregar una clase skeleton persistente después de cargar.
 - `campus.js` controla portada, video, entrada de la frase, cambio de color de la cabecera y parallax. `workshop.js` crea secciones cuando se aproximan al área visible. `data/campus.js` define prácticas y temas sugeridos. `data/news.js` reúne avisos de muestra y locales.
 - `data/classes.js` define claves de demostración, categorías y enlaces. Conservar los identificadores porque los usa el progreso. `classrooms.js` gestiona acceso, detalle y panel. `data/slides.js` conserva el repaso. `learning.js` presenta biblioteca, mural, repaso e índice 2027.
 - `tools/import-2027.ps1` se usa únicamente para reconstruir desde el ZIP local. Selecciona rutas precisas, retira la sección docente y su atajo, incrusta imágenes relativas y genera el índice. Sobrescribe copias. Verificar cambios manuales antes de usar. Para otra cohorte revisar patrón, meses, año, número de sesiones, rutas del servidor y pruebas.
 - `assets/` contiene logo, respaldo SVG, ilustraciones, Inter.ttf con licencia OFL, building.webp, students.webp y superate-timelapse.mp4. `Superate.png` es el original de respaldo. `tools/timelapse.cjs` requiere FFmpeg únicamente al regenerar el video. La recreación dura 16 segundos. Evitar vídeos adicionales en la carga inicial.
 - `server.cjs` permite archivos del portal, assets, data y rutas de presentación por nivel. Soporta HEAD y rangos de video. No servir la carpeta completa con un servidor de archivos abierto. `.checks/` es temporal y no forma parte de la aplicación. `.agents/skills/` y `design-system/` son ayudas de desarrollo.
+
+## Pie de página y alineación
+
+El pie común se genera en `campusFooter()` de `app.js` en todas las vistas salvo la entrada automática. Actualizar allí los grupos de enlaces y añadir únicamente contactos confirmados. Contiene el enlace al laboratorio, navegación, aulas, Administración, hora de Panamá y retorno al inicio. El reloj usa `America/Panama` y el año se calcula al abrir la página. La firma tipográfica grande es decorativa. Los estilos del pie están en `states.css`.
+
+En los catálogos, usar columnas compartidas con espacio reservado para fechas, categorías e iconos. El aula alinea títulos, descripciones, estados y fechas por fila con CSS subgrid. Mantener el ajuste natural de textos largos.
 
 ## Sistema visual
 
@@ -109,13 +117,21 @@ El ZIP llama a los grupos Juniors y Freshmen. Las rutas conservan Junior y Fresh
 
 El vidrio se reserva para navegación, selección de aula sobre el video, controles secundarios, diálogo, avisos flotantes, búsqueda, filtros y progreso. Vidrio oscuro sobre video y claro en superficies de lectura. Desenfoque de 18 px y 10 px hasta 768 px. Base sólida si falta soporte. Mantener controles de 44 px como mínimo, foco visible y elevación corta. No aplicar el efecto a toda la página.
 
-El menú se compacta hasta 950 px. El laboratorio y el tablero pasan a una columna hasta 860 px. El hero adapta sus accesos hasta 590 px. Las transiciones nativas duran 240 ms. La preferencia de movimiento reducido anula parallax y animaciones de interfaz. La preferencia de transparencia reducida habilita superficies opacas. El timelapse sigue activo por decisión del propietario.
+Hasta 950 px hay una barra inferior de vidrio con cuatro iconos y etiquetas. El mismo nodo #menu cambia de lugar al variar el ancho. El laboratorio y el tablero pasan a una columna hasta 860 px. El hero adapta sus accesos hasta 590 px. Las transiciones nativas duran 240 ms. La preferencia de movimiento reducido anula parallax y animaciones de interfaz. La preferencia de transparencia reducida habilita superficies opacas. El timelapse sigue activo por decisión del propietario.
 
 ## Datos, límites y trabajo pendiente
 
-- `localStorage` usa el prefijo `superate:` para idioma, materiales, noticias, progreso y mural. `sessionStorage` gestiona acceso por pestaña y borradores temporales al cambiar de idioma. El panel es público. Los datos del panel no actualizan archivos ni aparecen en otros equipos. Las claves están en el frontend y las rutas directas de los HTML son accesibles. No recopilar datos sensibles.
+- `localStorage` usa el prefijo `superate:` para materiales, noticias, progreso y mural. `sessionStorage` gestiona acceso por pestaña. El panel es público. Los datos del panel no actualizan archivos ni aparecen en otros equipos. Las claves están en el frontend y las rutas directas de los HTML son accesibles. No recopilar datos sensibles.
 - Antes de publicar, confirmar con el centro descripción, nombre La Chorrera en las diapositivas, permisos del logo e imágenes, difusión de sesiones, contactos, fechas y entregas. Validar enlaces en la red del centro. El alumno puede necesitar cuentas externas para ciertos recursos.
 - Para uso real faltan autenticación, autorización en servidor también para HTML, persistencia por grupo y usuario, copias de seguridad, moderación y política de privacidad. Acordar si se desea programación automática de aperturas y progreso por sesión.
 - Verificar el portal en móvil físico, Safari, Firefox y lector de pantalla. Revisar el movimiento continuo antes de publicar. Medir rendimiento con una conexión escolar. Confirmar dominio y alojamiento antes de definir direcciones canónicas o un mapa público.
-- Después de cambios probar 375, 390, 768, 1024 y 1440 px, EN/ES, Tab y Escape, acceso a ambos niveles, 18 y 17 resultados, cambio de mes, teclado en presentaciones, errores de scripts e imágenes, guardado, 404, vidrio sin blur y movimiento reducido. Mantener actualizados este contexto, las pruebas y los pendientes.
+- Después de cambios probar 375, 390, 768, 1024 y 1440 px, Tab y Escape, acceso a ambos niveles, 18 y 17 resultados, cambio de mes, teclado en presentaciones, errores de scripts e imágenes, guardado, 404, vidrio sin blur y movimiento reducido. Mantener actualizados este contexto, las pruebas y los pendientes.
 
+## Navegación, pie y presentaciones
+
+- Cada página del campus carga una sola vez `navigation.js` con `defer`. La entrada automática queda sin menú. Editar allí las cuatro rutas de `nav#menu`, el logotipo y el menú táctil. El contenedor es transparente y solo las opciones de navegación llevan vidrio. `app.js` proporciona enlaces y el pie. Cada HTML crea su propia instancia y el navegador reutiliza los archivos en caché.
+- En escritorio el menú activa el efecto de agua durante un intervalo libre. En móvil se usa el recorte curvo con CSS y se evita descargar el efecto WebGL de la barra. El pie importa la seda al acercarse a la pantalla. Los enlaces funcionan aunque estas mejoras fallen. Se omiten al iniciar con movimiento reducido o ahorro de datos compatible. El servidor local comprime JS y CSS y valida sus versiones con ETag.
+- Se adaptaron Waterline de Nimbus UI y Prism Silk Footer, suministrados por el propietario. El pie conserva el contenido en inglés y usa la seda detrás de la firma. La referencia de color reside en `components/footer.tsx`. Mantener la atribución en los fuentes y revisar las licencias de los adjuntos antes de publicar.
+- El directorio `components/ui/` separa los componentes reutilizables de los adaptadores en `components/`. El alias `@/` apunta a la raíz. El proyecto ya incluye TypeScript, React, Lucide, configuración compatible con la estructura de shadcn en `components.json` y utilidades Tailwind sin restablecer los estilos globales. En un proyecto nuevo se puede iniciar la estructura con `npx shadcn@latest init`. En este repositorio basta con `npm ci` y `npm run build` para recompilar los efectos. Conservar los archivos generados en `assets/` y los identificadores actualizados de `app.js` y `navigation.js`. Para abrir la web con `node server.cjs` se incluyen los paquetes ya compilados.
+- `study.css` y `learning.js` definen la cartelera de sesiones. Los colores y las notas se inspiran en las referencias del centro. La foto es `assets/building.webp`. Los HTML de estudiantes permanecen independientes. Tras regenerarlos, ejecutar `node tools/covers.cjs` con Chrome instalado para actualizar las portadas WebP. Nunca capturar el material docente original. Las portadas se presentan en tres columnas, dos hasta 1020 px y una hasta 600 px. La última sesión abierta se recuerda localmente por grupo en `superate:last-session:2027:<nivel>`.
+- Los botones de acción principales usan un borde animado en CSS inspirado en [Liquid Metal Button de johuniq](https://21st.dev/@johuniq/components/liquid-metal-button). El reflejo se activa con puntero o teclado y respeta el movimiento reducido.

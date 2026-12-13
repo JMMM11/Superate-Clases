@@ -2,6 +2,8 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const { gzipSync } = require("node:zlib");
+const compressed = new Map();
 const types = {
   html: "text/html",
   css: "text/css",
@@ -32,7 +34,44 @@ const server = http.createServer((req, res) => {
     res.end(req.method === "HEAD" ? undefined : missing);
     return;
   }
-  const size = fs.statSync(file).size;
+  const stat = fs.statSync(file);
+  const size = stat.size;
+  if (type === "text/javascript" || type === "text/css") {
+    const versioned =
+      /^assets\/(nav-water|footer-silk|campus-react)\.js$/.test(name) &&
+      url.searchParams.has("v");
+    const tag = 'W/"' + size + "-" + stat.mtimeMs + '"';
+    res.setHeader(
+      "Cache-Control",
+      versioned ? "public, max-age=31536000, immutable" : "no-cache",
+    );
+    res.setHeader("ETag", tag);
+    res.setHeader("Vary", "Accept-Encoding");
+    if (req.headers["if-none-match"] === tag) {
+      res.writeHead(304);
+      res.end();
+      return;
+    }
+    if (
+      req.method === "GET" &&
+      !req.headers.range &&
+      /\bgzip\b/.test(req.headers["accept-encoding"] || "")
+    ) {
+      if (compressed.get(name)?.tag !== tag)
+        compressed.set(name, {
+          tag,
+          bytes: gzipSync(fs.readFileSync(file), { level: 5 }),
+        });
+      const { bytes } = compressed.get(name);
+      res.writeHead(200, {
+        "Content-Type": type + "; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Content-Length": bytes.length,
+      });
+      res.end(bytes);
+      return;
+    }
+  }
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
   const start = range ? Number(range[1]) : 0;
   const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;

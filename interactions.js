@@ -32,10 +32,7 @@ function persist(form, key, value) {
   } catch {
     feedback(
       form,
-      t(
-        "Couldn't save in this browser. Check available storage and try again.",
-        "No se pudo guardar en este navegador. Revisa el espacio disponible e inténtalo otra vez.",
-      ),
+      "Couldn't save in this browser. Check available storage and try again.",
       form.querySelector("button[type=submit],button.btn"),
     );
     return false;
@@ -64,10 +61,10 @@ function prepareForm(form, index) {
     form.setAttribute("aria-busy", "true");
     submit.textContent =
       page === "classes"
-        ? t("Checking…", "Comprobando…")
+        ? "Checking…"
         : form.id === "edit"
-          ? t("Saving…", "Guardando…")
-          : t("Publishing…", "Publicando…");
+          ? "Saving…"
+          : "Publishing…";
     try {
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
@@ -75,14 +72,7 @@ function prepareForm(form, index) {
       if (!form.closest("dialog") || form.closest("dialog").open)
         await action.call(form, event);
     } catch {
-      feedback(
-        form,
-        t(
-          "Could not finish. Please try again.",
-          "No se pudo completar la acción. Inténtalo de nuevo.",
-        ),
-        submit,
-      );
+      feedback(form, "Could not finish. Please try again.", submit);
     } finally {
       submit.disabled = false;
       submit.innerHTML = original;
@@ -113,11 +103,8 @@ function prepareForm(form, index) {
       feedback(
         form,
         label
-          ? t(
-              "Please complete the field “" + label + "”.",
-              "Completa el campo «" + label + "».",
-            )
-          : t("Complete this field.", "Completa este campo."),
+          ? "Please complete the field “" + label + "”."
+          : "Complete this field.",
         field,
       );
     },
@@ -189,16 +176,10 @@ document.addEventListener("DOMContentLoaded", () => {
   revealCards();
 });
 if (page === "404") {
-  $("#missing-title").textContent = t(
-    "This page could not be found.",
-    "No encontramos esta página.",
-  );
-  $("#missing-description").textContent = t(
-    "The link may have changed. Choose a section to keep learning.",
-    "Es posible que el enlace haya cambiado. Elige una sección para seguir aprendiendo.",
-  );
-  $("#return-home").innerHTML =
-    glyph("back") + t("Back to Home", "Volver al inicio");
-  $("#return-classes").textContent = t("Go to Classes", "Ir a clases");
+  $("#missing-title").textContent = "This page could not be found.";
+  $("#missing-description").textContent =
+    "The link may have changed. Choose a section to keep learning.";
+  $("#return-home").innerHTML = glyph("back") + "Back to Home";
+  $("#return-classes").textContent = "Go to Classes";
   $("#routes").innerHTML = ["resources", "about"].map(link).join("");
 }

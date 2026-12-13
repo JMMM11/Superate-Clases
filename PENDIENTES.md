@@ -3,7 +3,7 @@
 ## Fundación y contactos
 
 - [ ] Confirmar el texto institucional y los permisos de publicación del logo, foto y video.
-- [ ] Correo de IT, contacto de pagos y otros contactos del centro.
+- [ ] Correo de IT.
 
 ## Contenido docente
 
@@ -17,7 +17,6 @@
 
 ## Producción
 
-- [ ] Implementar cuentas, permisos por rol y protección de materiales en servidor.
 - [ ] Sincronizar anuncios, mural y configuración entre dispositivos.
 - [ ] Automatizar las aperturas según el calendario aprobado.
 - [ ] Acordar moderación y tratamiento de datos antes de utilizar respuestas reales.

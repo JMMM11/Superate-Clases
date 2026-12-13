@@ -1,4 +1,4 @@
-const retryLabel = t("Try again", "Reintentar");
+const retryLabel = "Try again";
 function notice(title, description, action, href, symbol = "book") {
   const cta = href
     ? `<a class="btn" href="${escapeText(href)}">${action}</a>`
@@ -7,11 +7,8 @@ function notice(title, description, action, href, symbol = "book") {
 }
 function retryNotice(target, handler) {
   target.innerHTML = notice(
-    t("Content unavailable", "Contenido no disponible"),
-    t(
-      "Check your connection and try again.",
-      "Comprueba tu conexión e inténtalo de nuevo.",
-    ),
+    "Content unavailable",
+    "Check your connection and try again.",
     retryLabel,
     null,
     "info",
@@ -35,15 +32,9 @@ function savePreference(key, value) {
     save(key, value);
     return true;
   } catch {
-    showWarning(
-      t(
-        "Changes could not be saved. Check browser storage.",
-        "No se pudieron guardar los cambios. Revisa el almacenamiento del navegador.",
-      ),
-      () => {
-        if (savePreference(key, value)) location.reload();
-      },
-    );
+    showWarning("Changes could not be saved. Check browser storage.", () => {
+      if (savePreference(key, value)) location.reload();
+    });
     return false;
   }
 }
@@ -66,14 +57,8 @@ function watchMedia(media) {
     else media.src = "assets/editor.svg";
     warning = showWarning(
       isVideo
-        ? t(
-            "Video unavailable. Showing the campus photo.",
-            "Video no disponible. Mostramos la foto del campus.",
-          )
-        : t(
-            "An image could not load. Check your connection.",
-            "Una imagen no se cargó. Comprueba tu conexión.",
-          ),
+        ? "Video unavailable. Showing the campus photo."
+        : "An image could not load. Check your connection.",
       () => {
         alternate = false;
         media.style.visibility = "";
@@ -96,12 +81,7 @@ function watchMedia(media) {
 }
 document.addEventListener("DOMContentLoaded", () => {
   if (storageIssues.size)
-    showWarning(
-      t(
-        "Saved data could not be read. Check browser storage.",
-        "No pudimos leer los datos guardados. Revisa el almacenamiento del navegador.",
-      ),
-    );
+    showWarning("Saved data could not be read. Check browser storage.");
   document.querySelectorAll("img,video").forEach(watchMedia);
   const modal = $("dialog");
   if (modal) {
@@ -138,9 +118,7 @@ function catalog({
     filter = $("#" + filterId),
     grid = $(".grid");
   field.placeholder =
-    page === "resources"
-      ? t("Search resources", "Buscar recursos")
-      : t("Search materials", "Buscar materiales");
+    page === "resources" ? "Search resources" : "Search materials";
   const normalize = (value) =>
     String(value)
       .normalize("NFD")
@@ -155,19 +133,19 @@ function catalog({
   shell.append(field);
   shell.insertAdjacentHTML(
     "beforeend",
-    `<button type="button" aria-label="${t("Clear search", "Limpiar búsqueda")}">${glyph("close")}</button>`,
+    `<button type="button" aria-label="Clear search">${glyph("close")}</button>`,
   );
   const clear = shell.querySelector("button");
   toolbar.insertAdjacentHTML(
     "afterend",
-    `<div class="summary"><span role="status" aria-live="polite"></span><select aria-label="${t("Sort by", "Ordenar por")}">${options(
+    `<div class="summary"><span role="status" aria-live="polite"></span><select aria-label="Sort by">${options(
       [
-        ["rank", t("Relevance", "Relevancia")],
+        ["rank", "Relevance"],
         ["name", "A – Z"],
         ...(dates
           ? [
-              ["recent", t("Newest first", "Más recientes")],
-              ["old", t("Oldest first", "Más antiguos")],
+              ["recent", "Newest first"],
+              ["old", "Oldest first"],
             ]
           : []),
       ],
@@ -221,36 +199,29 @@ function catalog({
               (sort.value === "recent" ? -1 : 1),
       );
       count.textContent =
-        list.length +
-        " " +
-        (list.length === 1
-          ? t("result", "resultado")
-          : t("results", "resultados"));
+        list.length + " " + (list.length === 1 ? "result" : "results");
       grid.innerHTML = list.length
         ? list.map((row) => draw(row.data)).join("")
         : !rows.length
           ? emptyContent
           : notice(
-              t("No results found", "Sin resultados"),
-              t(
-                "Try another word or remove the filters.",
-                "Prueba con otra palabra o quita los filtros.",
-              ),
-              t("Clear filters", "Limpiar filtros"),
+              "No results found",
+              "Try another word or remove the filters.",
+              "Clear filters",
               null,
               "book",
             );
       const button = grid.querySelector("[data-action]");
       if (button) button.onclick = reset;
     } catch {
-      count.textContent = t("Search failed", "Error de búsqueda");
+      count.textContent = "Search failed";
       retryNotice(grid, update);
     }
     grid.removeAttribute("aria-busy");
   }
   field.oninput = () => {
     clear.hidden = !field.value;
-    count.textContent = t("Searching…", "Buscando…");
+    count.textContent = "Searching…";
     grid.setAttribute("aria-busy", "true");
     clearTimeout(timer);
     timer = setTimeout(update, 140);
