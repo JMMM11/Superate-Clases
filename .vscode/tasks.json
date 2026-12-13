@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Verificar Supérate Classes",
+      "type": "process",
+      "command": "node",
+      "args": ["--test", "tests/portal.test.cjs"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

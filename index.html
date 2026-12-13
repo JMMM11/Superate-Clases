@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Welcome · Supérate Classes</title>
+    <meta
+      name="description"
+      content="Welcome | Supérate Classes, a bilingual hub for web programming and AI at ¡Supérate! Fundación Alberto Motta, Panama."
+    />
+    <link rel="icon" href="assets/superate-logo.webp" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/Inter.ttf"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="states.css" />
+  </head>
+  <body data-page="index">
+    <main>
+      <img
+        class="campus"
+        src="assets/building.webp"
+        decoding="async"
+        loading="eager"
+        fetchpriority="high"
+        alt="¡Supérate!"
+      />
+      <header>
+        <a href="home.html"
+          ><img
+            decoding="async"
+            class="logo"
+            width="1597"
+            height="873"
+            src="assets/superate-logo.webp"
+            alt="¡Supérate! Fundación Alberto Motta"
+        /></a>
+      </header>
+      <section class="welcome">
+        <div class="kicker"><b>&lt;/&gt;</b> <span id="label"></span></div>
+        <h1>Supérate<br /><span>Classes</span><i></i></h1>
+        <p id="invitation"></p>
+      </section>
+    </main>
+    <noscript>Please enable JavaScript. Activa JavaScript.</noscript>
+    <div class="boot" role="status">
+      <img src="assets/superate-logo.webp" alt="¡Supérate!" /><i></i
+      ><span>Loading your learning space…</span>
+    </div>
+    <script src="loading.js"></script>
+    <script src="app.js"></script>
+    <script src="states.js"></script>
+    <script src="interactions.js"></script>
+    <script src="campus.js"></script>
+  </body>
+</html>

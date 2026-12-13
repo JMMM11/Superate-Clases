@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Abrir Supérate Classes",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.cjs",
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "(http://127[.]0[.]0[.]1:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
