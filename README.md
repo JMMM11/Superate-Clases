@@ -10,7 +10,7 @@ Ejecuta `node --test tests/portal.test.cjs` para revisar páginas, archivos, dat
 
 ## Campus y clases 2027
 
-El [contexto del proyecto](CONTEXTO-WEB.md) reúne las rutas, colores, reglas de contenido y pendientes. La [auditoría](AUDIT-REPORT.md) registra el diagnóstico y las pruebas.
+El [contexto del proyecto](docs/CONTEXTO-WEB.md) reúne las rutas, colores, reglas de contenido y pendientes. La [auditoría](docs/AUDIT-REPORT.md) registra el diagnóstico y las pruebas.
 
 Desde Inicio elige Junior o Freshmen, abre el aula y entra en Presentaciones. Hay 18 clases de Junior y 17 de Freshmen en español. Busca por tema o filtra por mes. Cada HTML abre en una pestaña nueva. La presentación breve en inglés es un repaso aparte. También puedes entrar en Practicar sin clave.
 

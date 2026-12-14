@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path -Parent $PSScriptRoot
-$zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $root '2027.zip'))
+$zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $root 'fuentes/2027.zip'))
 $utf8 = [Text.UTF8Encoding]::new($false)
 try {
   $rows = foreach ($entry in $zip.Entries) {

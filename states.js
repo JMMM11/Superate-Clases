@@ -53,7 +53,7 @@ function watchMedia(media) {
       media.hidden = true;
       media.parentElement.classList.add("still");
     } else if (media.classList.contains("logo")) media.src = "assets/mark.svg";
-    else if (media.classList.contains("campus")) media.src = "Superate.png";
+    else if (media.classList.contains("campus")) media.src = "assets/Superate.png";
     else media.src = "assets/editor.svg";
     warning = showWarning(
       isVideo

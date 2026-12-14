@@ -1,7 +1,7 @@
 // Render local de un ciclo solar acelerado. Requiere FFmpeg en PATH.
 const { spawn, execFileSync } = require("node:child_process");
 const { once } = require("node:events");
-const photo = "¡Supérate! Foundation Building Facade.png";
+const photo = "fuentes/¡Supérate! Foundation Building Facade.png";
 // H.264 4:2:0 necesita dimensiones pares. Se omite solo la última fila.
 const w = 1620,
   h = 970,
