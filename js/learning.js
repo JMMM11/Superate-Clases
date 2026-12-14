@@ -16,7 +16,8 @@ if (
       pages.resources,
       "Find tools, tutorials and documentation for your next project.",
     ) +
-    `<a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+    `<a class="return" href="${location.pathname + location.search}#glossary">${glyph("book")} Glossary</a> <a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+  if (typeof glossary !== "undefined") showGlossary();
   if (typeof shortLessons !== "undefined") showShorts();
   if (Object.hasOwn(topics, params.get("topic")))
     $("#topic").value = params.get("topic");
@@ -322,4 +323,36 @@ function showShorts() {
     `<section id="shorts"><div class="kicker">${glyph("play")} Video library</div><h2>Watch, then test</h2>
  ${shortLessons.map(([title, source, category, url, art, task]) => `<a class="clip" href="${url}" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="assets/${art}.svg"><span><small>${glyph("play")} ${tr(category)} by ${source}</small><strong lang="en">${title}</strong>${tr(task)}</span>${arrow}</a>`).join("")}</section>`,
   );
+}
+function showGlossary() {
+  main.insertAdjacentHTML(
+    "beforeend",
+    `<section id="glossary"><div class="kicker">${glyph("book")} Dictionary</div><h2>Words we use in class</h2>
+ <input type="search" id="glossary-search" aria-label="Search the glossary" placeholder="CRUD, etiqueta, variable...">
+ <p role="status"></p>
+ ${glossary.map(([topic, terms], i) => `<details ${i ? "" : "open"}><summary>${tr(topic)} <span lang="es">${topic[1]}</span></summary><dl>${terms.map(([term, en, es]) => `<div><dt>${escapeText(term)}</dt><dd>${escapeText(en)}</dd><dd lang="es">${escapeText(es)}</dd></div>`).join("")}</dl></details>`).join("")}</section>`,
+  );
+  const section = $("#glossary");
+  const plain = (text) =>
+    text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  $("#glossary-search").oninput = (event) => {
+    const query = plain(event.target.value.trim());
+    let found = 0;
+    section.querySelectorAll("details").forEach((group, i) => {
+      const inTopic = plain(group.firstChild.textContent).includes(query);
+      let shown = 0;
+      group.querySelectorAll("dl > div").forEach((row) => {
+        row.hidden = !inTopic && !plain(row.textContent).includes(query);
+        if (!row.hidden) shown++;
+      });
+      group.hidden = !shown;
+      group.open = query ? shown > 0 : i === 0;
+      found += shown;
+    });
+    section.querySelector("[role=status]").textContent = query
+      ? found
+        ? `${found} ${found === 1 ? "word" : "words"} found`
+        : "No words found. Try another one."
+      : "";
+  };
 }

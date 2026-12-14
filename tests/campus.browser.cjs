@@ -113,6 +113,10 @@ async function run() {
     assert.equal(await p.locator(".session").count(), 9);
     await p.emulateMedia({ reducedMotion: "reduce" });
     await go("pages/resources.html");
+    await p.fill("#glossary-search", "funcion");
+    assert(await p.getByText("Function (función)").isVisible());
+    assert(await p.locator("#glossary dt", { hasText: "FODA" }).isHidden());
+    await p.fill("#glossary-search", "");
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await p.waitForSelector("footer time");
     assert.equal(await p.locator("canvas").count(), 0);
