@@ -1,15 +1,15 @@
 // El documento conserva la barra y el pie. Cada vista principal se monta una vez.
 const routes = {
-  home: ["campus", "data/news", "data/campus", "data/resources", "workshop"],
-  classes: ["data/news", "data/classes", "classrooms"],
-  resources: ["data/resources", "learning"],
-  about: ["campus"],
+  home: ["js/campus", "data/news", "data/campus", "data/resources", "js/workshop"],
+  classes: ["data/news", "data/classes", "js/classrooms"],
+  resources: ["data/resources", "js/learning"],
+  about: ["js/campus"],
 };
 
 function loadScript(name) {
   const src = name + ".js";
   if (document.querySelector(`script[src="${src}"]`)) {
-    if (name === "campus") mountCampus();
+    if (name === "js/campus") mountCampus();
     return;
   }
   return new Promise((resolve, reject) => {
@@ -45,7 +45,7 @@ export function startDock(menu, phone) {
 
   function mark(target) {
     for (const a of document.querySelectorAll("#menu a, .footer-columns a")) {
-      if (a.getAttribute("href") === target + ".html")
+      if (a.getAttribute("href") === "pages/" + target + ".html")
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
@@ -61,7 +61,7 @@ export function startDock(menu, phone) {
   async function navigate(target, back = false) {
     if (busy) return;
     busy = true;
-    const url = target + ".html";
+    const url = "pages/" + target + ".html";
     const old = main;
     const scroll = back ? history.state?.dockScroll || 0 : 0;
     mark(target);
@@ -117,7 +117,7 @@ export function startDock(menu, phone) {
     const link = event.target.closest("a");
     if (!link || !phone.matches || menu.dataset.enhanced || event.defaultPrevented ||
         event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = link.getAttribute("href").split(".")[0];
+    const target = link.getAttribute("href").split("/").pop().split(".")[0];
     if (!Object.hasOwn(routes, target)) return;
     event.preventDefault();
     if (target !== page) navigate(target);

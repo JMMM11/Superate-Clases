@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="../" />
     <style>@view-transition { navigation: auto; }</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exit tickets | Supérate Classes</title>
+    <title>Presentation | Supérate Classes</title>
     <meta
       name="description"
-      content="Exit tickets | Supérate Classes, a learning hub for web programming and AI at ¡Supérate! Fundación Alberto Motta, Panama."
+      content="Presentation | Supérate Classes, a learning hub for web programming and AI at ¡Supérate! Fundación Alberto Motta, Panama."
     />
-    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="assets/fav-icon.png" />
     <link
       rel="preload"
@@ -20,9 +20,10 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="states.css" />
-    <script defer src="navigation.js"></script>
+    <link rel="stylesheet" href="study.css" />
+    <script defer src="js/navigation.js"></script>
   </head>
-  <body data-page="exit-ticket">
+  <body data-page="presentation">
     <main class="wrap">
       <div class="skeleton" role="status" aria-label="Loading">
         <div class="skeleton-lines"></div>
@@ -30,10 +31,13 @@
       </div>
     </main>
     <noscript>Please enable JavaScript.</noscript>
-    <script src="loading.js"></script>
-    <script src="app.js"></script>
-    <script src="states.js"></script>
-    <script src="interactions.js"></script>
-    <script src="learning.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/states.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="data/presentations.js"></script>
+    <script src="data/session-titles.js"></script>
+    <script src="data/slides.js"></script>
+    <script src="js/learning.js"></script>
   </body>
 </html>

@@ -18,10 +18,10 @@ test("Páginas y archivos locales", async () => {
   const paths = new Set([
     "assets/building.webp",
     "assets/mark.svg",
-    "loading.js",
-    "states.js",
+    "js/loading.js",
+    "js/states.js",
     "states.css",
-    "interactions.js",
+    "js/interactions.js",
     "assets/students.webp",
     "assets/Inter.ttf",
     "assets/books.svg",
@@ -31,12 +31,13 @@ test("Páginas y archivos locales", async () => {
     "assets/terminal.svg",
   ]);
   for (const name of pages) {
-    const result = await fetch(base + name + ".html");
+    const result = await fetch(base + (name === "index" ? "" : "pages/") + name + ".html");
     assert.equal(result.status, 200, name);
     const html = await result.text();
+    assert.equal(html.includes('<base href="../"'), name !== "index", name);
     assert.ok(html.includes('data-page="' + name + '"'));
-    assert.ok(html.includes('src="loading.js"'));
-    assert.ok(html.includes('src="states.js"'));
+    assert.ok(html.includes('src="js/loading.js"'));
+    assert.ok(html.includes('src="js/states.js"'));
     if (name === "home") {
       assert.match(html, /poster="assets\/building.webp"/);
       assert.doesNotMatch(html, /film-control/);
@@ -44,7 +45,7 @@ test("Páginas y archivos locales", async () => {
     if (name !== "index" && name !== "home")
       assert.match(html, /class="skeleton"/);
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g))
-      if (!url.startsWith("https:")) paths.add(url);
+      if (!url.startsWith("https:") && url !== "../") paths.add(url);
   }
   for (const file of paths) {
     const result = await fetch(base + file, { method: "HEAD" });
@@ -160,13 +161,14 @@ test("Presentaciones de estudiantes 2027 por nivel sin materiales docentes", asy
 });
 
 test("Cabecera compartida y efectos con carga diferida", async () => {
-  const files = fs
-    .readdirSync(path.join(__dirname, ".."))
-    .filter((f) => f.endsWith(".html"));
+  const files = ["index.html", "404.html"].concat(
+    fs.readdirSync(path.join(__dirname, "../pages")).map((f) => "pages/" + f),
+  );
+  assert.equal(files.length, 10);
   for (const file of files) {
     const html = await (await fetch(base + file)).text();
     assert.equal(
-      (html.match(/<script defer src="navigation.js"/g) || []).length,
+      (html.match(/<script defer src="js\/navigation.js"/g) || []).length,
       file === "index.html" ? 0 : 1,
       file,
     );
@@ -175,14 +177,14 @@ test("Cabecera compartida y efectos con carga diferida", async () => {
       /<nav\b|<script[^>]*src="assets\/(nav-water|campus-react|footer-silk)/,
     );
   }
-  const nav = await fetch(base + "navigation.js");
+  const nav = await fetch(base + "js/navigation.js");
   const js = await nav.text();
   assert.equal((js.match(/<nav id="menu"/g) || []).length, 1);
-  const cached = await fetch(base + "navigation.js", {
+  const cached = await fetch(base + "js/navigation.js", {
     headers: { "If-None-Match": nav.headers.get("etag") },
   });
   assert.equal(cached.status, 304);
-  for (const entry of ["navigation.js", "app.js"]) {
+  for (const entry of ["js/navigation.js", "js/app.js"]) {
     const code = await (await fetch(base + entry)).text();
     const asset = code.match(/assets\/[\w-]+\.js\?v=[\da-f]+/)[0];
     const response = await fetch(base + asset, {

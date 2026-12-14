@@ -16,7 +16,7 @@ if (
       pages.resources,
       "Find tools, tutorials and documentation for your next project.",
     ) +
-    `<a class="return" href="#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
+    `<a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
   if (typeof shortLessons !== "undefined") showShorts();
   if (Object.hasOwn(topics, params.get("topic")))
     $("#topic").value = params.get("topic");
@@ -43,7 +43,7 @@ if (
       "No resources yet",
       "Check the classroom for teacher recommendations.",
       pages.classes,
-      "classes.html",
+      "pages/classes.html",
     ),
   });
 }
@@ -58,8 +58,8 @@ if (
 } else if (page === "presentation" && typeof decks !== "undefined") {
   const id = params.get("deck") || "web";
   const back = params.has("level")
-    ? "classroom.html?level=" + level
-    : "classes.html";
+    ? "pages/classroom.html?level=" + level
+    : "pages/classes.html";
   const deck = Object.hasOwn(decks, id) ? decks[id] : null;
   const count = deck?.slides?.length;
   if (!deck && params.has("deck")) location.replace("404.html");
@@ -86,7 +86,7 @@ if (
  <div class="row"><button id="full">${glyph("full")} Full screen</button><button id="print">${glyph("print")} Print / PDF</button></div></section>`;
     main.insertAdjacentHTML(
       "beforeend",
-      `<a class="return practice-link" href="home.html#links">${glyph("code")} Try the button exercise</a>`,
+      `<a class="return practice-link" href="pages/home.html#links">${glyph("code")} Try the button exercise</a>`,
     );
     const slides = $("#slides");
     function slideHTML(i) {
@@ -253,10 +253,10 @@ function showSessions() {
     allowed = sessionStorage.getItem("access:" + level) === "yes";
   } catch {}
   if (!allowed || params.get("level") !== level) {
-    location.replace("classes.html?level=" + level);
+    location.replace("pages/classes.html?level=" + level);
     return;
   }
-  const back = "classroom.html?level=" + level;
+  const back = "pages/classroom.html?level=" + level;
   const state = read("materials:" + level, {}).slides?.state;
   if (state && state !== "open") {
     location.replace(back);
@@ -285,7 +285,7 @@ function showSessions() {
         ["04", "April"],
       ],
     )}</select></div><div class="grid sessions"></div>
- <a class="return review" href="presentation.html?level=${level}&amp;deck=web">${glyph("slides")} Explore the anatomy of a website</a>`;
+ <a class="return review" href="pages/presentation.html?level=${level}&amp;deck=web">${glyph("slides")} Explore the anatomy of a website</a>`;
   const recentKey = "last-session:2027:" + level;
   const recent = rows.find((row) => row.id === read(recentKey, ""));
   if (recent)

@@ -6,10 +6,10 @@ function startWorkshop(host) {
  <div class="lab-keyboard" aria-label="Keyboard illustration"><div class="keyboard-mount"></div><span>Explore the keys, then try the exercises below.</span></div></div>
  <div class="lesson-picker" role="group" aria-label="Choose a topic">${lessons.map((l) => `<button type="button" data-lesson="${l.id}">${name(l)}</button>`).join("")}</div>
  <div class="bench"><div id="instruction"></div><div id="preview"></div></div>
- <div class="lab-foot"><a href="presentation.html">${glyph("slides")} Review the web basics slides</a>
+ <div class="lab-foot"><a href="pages/presentation.html">${glyph("slides")} Review the web basics slides</a>
  <button id="reset-lab">Reset exercise</button></div>`;
   const keyboard = host.querySelector(".keyboard-mount");
-  import("./assets/lab-keyboard.js?v=1f70a6d7b686")
+  import("../assets/lab-keyboard.js?v=1f70a6d7b686")
     .then(({ mountKeyboard }) => mountKeyboard(keyboard))
     .catch(() => { host.querySelector(".lab-keyboard").hidden = true; });
   const tabs = [...host.querySelectorAll("[data-lesson]")];
@@ -121,7 +121,7 @@ function showBoard(host) {
       `<small>${item?.[2] && levelNews(name).length > 1 ? escapeText(item[2]) : "Sample announcement"}</small>
  <p>${escapeText(message || "No announcements yet.")}</p>
  <small>Suggested next topic</small><p>${tr(upcomingTopics[name])}</p>
- <a href="classes.html?level=${name}">${signedIn ? "Return to " : "Enter "}${levelLabel(name)} ${arrow}</a>
+ <a href="pages/classes.html?level=${name}">${signedIn ? "Return to " : "Enter "}${levelLabel(name)} ${arrow}</a>
  ${progress && signedIn ? `<small>${progress} completed</small>` : ""}`;
   }
   buttons.forEach(
@@ -146,7 +146,7 @@ function showPicks(host) {
        `<a class="pick" href="${link}" target="_blank" rel="noopener noreferrer"><strong>${glyph(symbol)} ${title}</strong><span>${en}</span>${arrow}</a>`,
    )
    .join("")}
- <a class="return" href="resources.html#shorts">${glyph("play")} Watch short lessons</a>`;
+ <a class="return" href="pages/resources.html#shorts">${glyph("play")} Watch short lessons</a>`;
 }
 
 function mountSection(element, render) {

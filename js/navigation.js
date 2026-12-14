@@ -6,7 +6,7 @@
     "beforebegin",
     `
  <header class="site-header">
-   <a class="brand" href="home.html"><img decoding="async" class="logo" width="1597" height="873" src="assets/superate-logo.webp" alt="¡Supérate! Fundación Alberto Motta"></a>
+   <a class="brand" href="pages/home.html"><img decoding="async" class="logo" width="1597" height="873" src="assets/superate-logo.webp" alt="¡Supérate! Fundación Alberto Motta"></a>
    <nav id="menu" aria-label="Main navigation">
 <div class="nav-slot">${["home", "classes", "resources", "about"].map((id, i) => link(id, glyph(["home", "school", "book", "info"][i]))).join("")}</div>
    </nav>
@@ -59,7 +59,7 @@
     )
       return;
     requested = true;
-    import("./assets/nav-water.js?v=65b10f096b40")
+    import("../assets/nav-water.js?v=65b10f096b40")
       .then((module) => module.enhanceNavigation(menu))
       .catch(() => {
         // La barra inicial conserva todas sus acciones si la mejora opcional falla.

@@ -20,7 +20,7 @@ async function run() {
     await p.addInitScript(() =>
       localStorage.setItem("superate:language", JSON.stringify("es")),
     );
-    await go("home.html");
+    await go("pages/home.html");
     assert.equal(await p.locator("html").getAttribute("lang"), "en");
     assert.equal(await p.locator("#language,.tools").count(), 0);
     assert.deepEqual(await p.locator("#menu a").allTextContents(), [
@@ -48,11 +48,11 @@ async function run() {
       assert(width >= 44 && height >= 44);
     }
     for (const route of ["resources", "about", "home"]) {
-      await p.locator(`#menu a[href="${route}.html"]`).tap();
+      await p.locator(`#menu a[href="pages/${route}.html"]`).tap();
       await p.waitForSelector(`body[data-page="${route}"] main h1`);
       assert(await dock.evaluate((node) => node === document.querySelector("#menu")));
     }
-    await p.locator('#menu a[href="classes.html"]').tap();
+    await p.locator('#menu a[href="pages/classes.html"]').tap();
     await p.waitForSelector(".class-card");
     const password = p.locator("#class-password");
     for (const card of await p.locator(".class-card").all()) {
@@ -73,10 +73,10 @@ async function run() {
     }
     assert.equal(
       await p.locator("#menu [aria-current]").getAttribute("href"),
-      "classes.html",
+      "pages/classes.html",
     );
     await p.evaluate(() => sessionStorage.setItem("access:Freshman", "yes"));
-    await go("presentation.html?level=Freshmen");
+    await go("pages/presentation.html?level=Freshmen");
     await p.waitForSelector(".session-cover img");
     assert.equal(await p.locator(".session").count(), 17);
     for (const [width, columns] of [
@@ -101,7 +101,7 @@ async function run() {
       );
       if (width === 1440) await p.waitForSelector("#menu .nimbus-nav");
     }
-    assert.equal(await p.locator("figcaption").first().textContent(), "¡Supérate! Panama");
+    assert.equal(await p.locator("figcaption").first().textContent(), "Our technology classroom");
     const month = p.locator("#month");
     if (await p.evaluate(() => CSS.supports("appearance", "base-select"))) {
       await month.tap();
@@ -112,7 +112,7 @@ async function run() {
     } else await p.selectOption("#month", "04");
     assert.equal(await p.locator(".session").count(), 9);
     await p.emulateMedia({ reducedMotion: "reduce" });
-    await go("resources.html");
+    await go("pages/resources.html");
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await p.waitForSelector("footer time");
     assert.equal(await p.locator("canvas").count(), 0);

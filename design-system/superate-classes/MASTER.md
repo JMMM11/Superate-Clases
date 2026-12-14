@@ -13,7 +13,7 @@ Portal bilingüe de programación e inteligencia artificial para estudiantes de 
 | Fondo y tarjetas | --paper, #f7fafc y --surface, #ffffff |
 | Texto secundario | --muted, #46627a |
 | Foco | --ring, #007399 |
-| Iconos | SVG de app.js con currentColor |
+| Iconos | SVG de js/app.js con currentColor |
 | Ritmo | Separaciones de 4, 8, 12, 16 y 24 px |
 
 ## Patrones

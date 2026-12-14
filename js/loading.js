@@ -29,7 +29,7 @@
     loader?.remove();
     const main = document.querySelector("main");
     main.className = "wrap load-error";
-    main.innerHTML = `<section class="notice" role="alert"><h1>Content unavailable</h1><p>Check your connection and try loading this page again.</p><button class="btn">Try again</button><a href="home.html">Home</a></section>`;
+    main.innerHTML = `<section class="notice" role="alert"><h1>Content unavailable</h1><p>Check your connection and try loading this page again.</p><button class="btn">Try again</button><a href="pages/home.html">Home</a></section>`;
     main.querySelector("button").onclick = () => location.reload();
   }
   window.addEventListener(

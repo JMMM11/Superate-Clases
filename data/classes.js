@@ -8,7 +8,7 @@ const materials = [
       "Interactive class sessions in March and April 2027",
       "Clases interactivas en marzo y abril de 2027",
     ],
-    url: "presentation.html",
+    url: "pages/presentation.html",
   },
   {
     id: "extras",
@@ -18,7 +18,7 @@ const materials = [
       "Practice paragraph spacing with the CSS guide.",
       "Practica el espaciado de un párrafo con la guía de CSS.",
     ],
-    url: "resources.html?topic=web",
+    url: "pages/resources.html?topic=web",
   },
   {
     id: "lab",
@@ -34,7 +34,7 @@ const materials = [
     icon: "chat",
     title: ["Questions", "Preguntas"],
     text: ["Ask about a topic or a bug.", "Pregunta sobre un tema o un error."],
-    url: "exit-ticket.html?category=question",
+    url: "pages/exit-ticket.html?category=question",
   },
   {
     id: "exit",
@@ -44,7 +44,7 @@ const materials = [
       "Write one thing you learned today.",
       "Escribe algo que aprendiste hoy.",
     ],
-    url: "exit-ticket.html",
+    url: "pages/exit-ticket.html",
   },
   {
     id: "test",
@@ -82,7 +82,7 @@ const materials = [
       "Documentation and guided courses",
       "Documentación y cursos guiados",
     ],
-    url: "resources.html",
+    url: "pages/resources.html",
   },
   {
     id: "videos",
@@ -90,7 +90,7 @@ const materials = [
     title: ["Videos", "Videos"],
     text: ["Web development tutorials", "Tutoriales de desarrollo web"],
     state: "locked",
-    url: "resources.html#shorts",
+    url: "pages/resources.html#shorts",
   },
   {
     id: "code",
@@ -100,7 +100,7 @@ const materials = [
       "Practice JavaScript with interactive lessons.",
       "Practica JavaScript con lecciones interactivas.",
     ],
-    url: "resources.html?topic=code",
+    url: "pages/resources.html?topic=code",
   },
   {
     id: "ai",
@@ -110,7 +110,7 @@ const materials = [
       "Compare two answers and verify their sources.",
       "Compara dos respuestas y verifica sus fuentes.",
     ],
-    url: "resources.html?topic=ai",
+    url: "pages/resources.html?topic=ai",
     state: "locked",
   },
 ];

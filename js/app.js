@@ -88,7 +88,7 @@ const mainSections = {
 };
 let activeSection = mainSections[page] || page;
 const link = (id, symbol = "") =>
-  `<a href="${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${typeof symbol === "string" ? symbol : ""}${pages[id]}</a>`;
+  `<a href="pages/${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${typeof symbol === "string" ? symbol : ""}${pages[id]}</a>`;
 
 if (page !== "index") {
   if (page !== "home") main.className = "wrap";
@@ -131,16 +131,16 @@ function campusFooter() {
     [
       "Learn",
       [
-        ["home.html#links", "Practice lab"],
-        ["presentation.html", "Web basics"],
-        ["resources.html#shorts", "Short videos"],
-        ["exit-ticket.html", pages["exit-ticket"]],
+        ["pages/home.html#links", "Practice lab"],
+        ["pages/presentation.html", "Web basics"],
+        ["pages/resources.html#shorts", "Short videos"],
+        ["pages/exit-ticket.html", pages["exit-ticket"]],
       ].map(([href, label]) => `<a href="${href}">${label}</a>`),
     ],
     [
       "Classrooms",
       ["Junior", "Freshman"]
-        .map((id) => `<a href="classes.html?level=${id}">${levelLabel(id)}</a>`)
+        .map((id) => `<a href="pages/classes.html?level=${id}">${levelLabel(id)}</a>`)
         .concat(link("admin")),
     ],
   ];
@@ -148,7 +148,7 @@ function campusFooter() {
     "afterend",
     `<footer class="campus-footer"><div class="footer-silk" aria-hidden="true"></div><div class="footer-inner">
  <div class="footer-label">${glyph("code")} Supérate Classes</div>
- <a class="footer-invite" href="home.html#links"><span>Let’s write <em>some code.</em></span> ${arrow}</a>
+ <a class="footer-invite" href="pages/home.html#links"><span>Let’s write <em>some code.</em></span> ${arrow}</a>
  <div class="footer-columns">
  ${groups.map(([heading, links]) => `<section aria-label="${heading}"><h2>${heading}</h2>${links.join("")}</section>`).join("")}
  <div><h2>Local time</h2><time></time><p>Panama (UTC−5)</p></div>
@@ -171,7 +171,7 @@ function campusFooter() {
           !window.ResizeObserver
         )
           return;
-        import("./assets/footer-silk.js?v=33759a0d7c26")
+        import("../assets/footer-silk.js?v=33759a0d7c26")
           .then((m) => m.enhanceFooter(footer.querySelector(".footer-silk")))
           .catch(() => {
             /* El degradado CSS conserva la firma. */

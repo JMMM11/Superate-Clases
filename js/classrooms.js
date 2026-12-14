@@ -19,7 +19,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
     ...m,
     ...config[m.id],
   }));
-  const url = "classroom.html?level=" + level;
+  const url = "pages/classroom.html?level=" + level;
   const picker = () =>
     `<select id="level" aria-label="Level">${options(levels.map((l) => [l, levelLabel(l)]))}</select>`;
   function chooseLevel() {
@@ -34,7 +34,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         "No announcements yet",
         "New messages will appear here.",
         pages.classes,
-        "classes.html",
+        "pages/classes.html",
         "news",
       );
     return feed
@@ -132,7 +132,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       access = sessionStorage.getItem("access:" + level) === "yes";
     } catch {}
     if (!access || params.get("level") !== level)
-      location.replace("classes.html");
+      location.replace("pages/classes.html");
     else {
       const labels = {
         ...states,
@@ -153,7 +153,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
             : "Explore AI and build your EXPO-LOGROS project.",
         ) +
         `<p class="progress-note">Progress is saved in this browser. Sample dates do not unlock materials.</p><div class="course-progress"><label for="completion"></label><progress id="completion" max="${items.length || 1}"></progress></div>
- <div class="row toolbar">${search()}<select id="filter" aria-label="Status">${options([["", "All materials"], ...Object.entries(labels)])}</select><a href="classes.html">Switch class</a></div>
+ <div class="row toolbar">${search()}<select id="filter" aria-label="Status">${options([["", "All materials"], ...Object.entries(labels)])}</select><a href="pages/classes.html">Switch class</a></div>
  <section id="detail"></section><div class="grid"></div>`;
       function refresh() {
         $("#completion").value = done();
@@ -166,7 +166,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
             (m.url.startsWith("https") || m.url.includes("#")
               ? ""
               : (m.url.includes("?") ? "&" : "?") + "level=" + level)
-          : "#" + m.id;
+          : location.pathname + location.search + "#" + m.id;
         const state = status(m),
           available = m.state === "open";
         const detail = available
@@ -203,7 +203,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
           "No materials available yet",
           "Your teacher will add lessons here. Explore the open library while you wait.",
           pages.resources,
-          "resources.html",
+          "pages/resources.html",
         ),
       });
       function mark(id, value) {
@@ -291,7 +291,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
           "No materials yet",
           "Add a lesson in data/classes.js.",
           pages.classes,
-          "classes.html",
+          "pages/classes.html",
         );
         return;
       }

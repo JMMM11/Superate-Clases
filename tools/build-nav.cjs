@@ -46,10 +46,10 @@ for (const file of outputFiles.filter((f) => f.path.endsWith(".css")))
   fs.writeFileSync(file.path, file.contents);
 fs.writeFileSync(vendor.path, vendor.contents);
 for (const [name, source] of [
-  ["nav-water", "navigation.js"],
-  ["footer-silk", "app.js"],
-  ["lab-keyboard", "workshop.js"],
-  ["not-found", "not-found.js"],
+  ["nav-water", "js/navigation.js"],
+  ["footer-silk", "js/app.js"],
+  ["lab-keyboard", "js/workshop.js"],
+  ["not-found", "js/not-found.js"],
 ]) {
   const bundle = outputFiles.find(
     (f) => path.basename(f.path) === name + ".js",
