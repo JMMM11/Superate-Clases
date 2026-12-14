@@ -229,11 +229,14 @@ if (page === "exit-ticket") {
 }
 // El mural identifica el nivel sin modificar los HTML de las clases.
 function studyBoard(label, heading, description, note) {
+  const photo = level === "Junior"
+    ? { src: "assets/extra-mile-mural.webp", caption: "Walk the Extra Mile", width: 1200, height: 401 }
+    : { src: "assets/classroom-lab.webp", caption: "Our technology classroom", width: 960, height: 540 };
   return `<section class="study-board">
  <div class="board-copy"><div class="kicker">${glyph("school")} ${escapeText(label)}</div>
  <h1>${escapeText(heading)}</h1><p>${escapeText(description)}</p></div>
  <div class="board-art" aria-hidden="true">
- <figure><img src="assets/building.webp" alt="" width="480" height="270" decoding="async"><figcaption>¡Supérate! Panama</figcaption></figure>
+ <figure><img src="${photo.src}" alt="" width="${photo.width}" height="${photo.height}" decoding="async"><figcaption>${photo.caption}</figcaption></figure>
  <div class="board-paper">${glyph("code")}<span>${escapeText(note)}</span></div>
  </div></section>`;
 }

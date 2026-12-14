@@ -2,11 +2,16 @@
 function startWorkshop(host) {
   const state = { label: "Explore", radius: 12, clicks: 0 };
   const name = (l) => (Array.isArray(l.name) ? tr(l.name) : l.name);
-  host.innerHTML = `<div class="lab-intro"><div class="kicker">${glyph("code")} Practice lab</div><h2>One button, five lessons.</h2></div>
+  host.innerHTML = `<div class="lab-heading"><div class="lab-intro"><div class="kicker">${glyph("code")} Practice lab</div><h2>One button, five lessons.</h2></div>
+ <div class="lab-keyboard" aria-label="Keyboard illustration"><div class="keyboard-mount"></div><span>Explore the keys, then try the exercises below.</span></div></div>
  <div class="lesson-picker" role="group" aria-label="Choose a topic">${lessons.map((l) => `<button type="button" data-lesson="${l.id}">${name(l)}</button>`).join("")}</div>
  <div class="bench"><div id="instruction"></div><div id="preview"></div></div>
  <div class="lab-foot"><a href="presentation.html">${glyph("slides")} Review the web basics slides</a>
  <button id="reset-lab">Reset exercise</button></div>`;
+  const keyboard = host.querySelector(".keyboard-mount");
+  import("./assets/lab-keyboard.js?v=1f70a6d7b686")
+    .then(({ mountKeyboard }) => mountKeyboard(keyboard))
+    .catch(() => { host.querySelector(".lab-keyboard").hidden = true; });
   const tabs = [...host.querySelectorAll("[data-lesson]")];
   let active;
   function select(id) {

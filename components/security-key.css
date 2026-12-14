@@ -1,0 +1,24 @@
+.fig-security-key {
+  --ik-panel: #f4f8fc;
+  --ik-top: #fff;
+  --ik-front: #eef5fa;
+  --ik-side: #dcecf5;
+  --ik-line: #03588c;
+  --ik-detail: #8ba7bf;
+  --ik-live: #03588c;
+  --ik-ink: #2f3273;
+  --ik-ink-hi: #2f3273;
+  --ik-screen: #2f3273;
+  --ik-screen-ink: #fff;
+  --ik-border: #dbe6ef;
+}
+.sk-avatar, .sk-lock { fill: none; stroke: var(--ik-screen-ink); stroke-width: 1; }
+.sk-disc { --ik-top: #f2b705; --ik-front: #dba608; --ik-side: #bd8d04; }
+.sk-from { opacity: 0; animation: security-key-on 1ms var(--sk-arrive) forwards; }
+.sk-until { animation: security-key-off 1ms var(--sk-arrive) forwards; }
+@keyframes security-key-off { to { opacity: 0; } }
+@keyframes security-key-on { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sk-from { opacity: 1; animation: none; }
+  .sk-until { display: none; }
+}

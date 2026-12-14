@@ -555,8 +555,8 @@ export function LiquidNavbar({
         </filter>
       </svg>
       <span className="nimbus-glass" aria-hidden="true" />
-      <canvas className="nimbus-water" ref={canvasRef} aria-hidden="true" />
-      <span className="nimbus-drop" ref={dropRef} aria-hidden="true" />
+      <canvas className="nimbus-water" ref={canvasRef} aria-hidden="true" style={{ visibility: cursor < 0 ? "hidden" : undefined }} />
+      <span className="nimbus-drop" ref={dropRef} aria-hidden="true" style={{ visibility: cursor < 0 ? "hidden" : undefined }} />
       {items.map((it, i) => {
         const kind = it.fx ?? "pop"
         const playing = fx.i === i && kind !== "none"

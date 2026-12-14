@@ -6,9 +6,11 @@
     "test": "node --test tests/portal.test.cjs"
   },
   "dependencies": {
+    "@lucasmarkes/hairline": "^0.5.1",
     "lucide-react": "^1.79.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-isokit": "^0.6.0"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

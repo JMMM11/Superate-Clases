@@ -230,7 +230,7 @@ function mountAbout() {
       "A shared space for <span>curious minds.</span>",
       "This learning hub supports students of ¡Supérate! Fundación Alberto Motta in Panama. Alongside English, leadership and academic skills, students practice technology as they prepare for university and work.",
     ) +
-    `<div class="class-photo"><img loading="lazy" decoding="async" alt="Illustration of students building a website together" src="assets/students.webp"></div><div class="guide">${card("classes.html", "school", pages.classes, "Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.")}
+    `<div class="class-photo"><img loading="lazy" decoding="async" alt="Illustration of students building a website together" width="1781" height="883" src="assets/students-natural-reserve.webp"></div><div class="guide">${card("classes.html", "school", pages.classes, "Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.")}
  ${card("resources.html", "book", pages.resources, "Find presentations, mini workshops and resources by topic.")}
  ${card("exit-ticket.html", "chat", pages["exit-ticket"], "Share questions and reflections. Submit assignments on the platform your teacher selects.")}</div>`;
 }
@@ -292,6 +292,6 @@ function mountCampus() {
   }
   if (page === "about") {
     mountAbout();
-    parallax($(".class-photo img"), $(".class-photo"));
+
   }
 }

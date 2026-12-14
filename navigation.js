@@ -55,12 +55,11 @@
       matchMedia("(prefers-reduced-transparency:reduce)").matches ||
       navigator.connection?.saveData ||
       !window.ResizeObserver ||
-      !window.IntersectionObserver ||
-      !menu.querySelector("[aria-current]")
+      !window.IntersectionObserver
     )
       return;
     requested = true;
-    import("./assets/nav-water.js?v=e774bcab7bcd")
+    import("./assets/nav-water.js?v=65b10f096b40")
       .then((module) => module.enhanceNavigation(menu))
       .catch(() => {
         // La barra inicial conserva todas sus acciones si la mejora opcional falla.

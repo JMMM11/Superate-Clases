@@ -1741,3 +1741,42 @@ body select:disabled {
 }
 @keyframes phone-arrive { from { opacity: 0; translate: 0 8px; } }
 @keyframes dock-wait { to { filter: brightness(1.22); } }
+
+/* Material del centro compartido por todo el campus digital. */
+:root {
+  --campus-plaster: #faf9f6;
+  --campus-trim: #f4f0e6;
+}
+body:not([data-page="index"]):not([data-page="home"]) {
+  background-color: var(--campus-plaster);
+}
+.campus-footer::before {
+  content: "";
+  display: block;
+  position: relative;
+  z-index: 2;
+  height: clamp(34px, 3.6vw, 52px);
+  background: #826544 var(--campus-stone) center / 840px auto repeat-x;
+  border-top: 5px solid var(--campus-trim);
+  border-bottom: 2px solid #342719;
+  box-shadow: inset 0 4px 7px #291c1020;
+  pointer-events: none;
+}
+[data-page="home"] .culture {
+  position: relative;
+  padding-bottom: calc(clamp(46px, 6vw, 100px) + 34px);
+}
+[data-page="home"] .culture::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  background: #826544 var(--campus-stone) center / 840px auto repeat-x;
+  border-top: 4px solid var(--campus-trim);
+  box-shadow: inset 0 4px 7px #291c1020;
+  pointer-events: none;
+}
+@media print {
+  .campus-footer::before,
+  [data-page="home"] .culture::after { display: none; }
+}

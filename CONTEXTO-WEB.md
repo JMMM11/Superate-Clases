@@ -143,3 +143,18 @@ En home.html, .tech-strip aparece antes de #links. Los PNG originales están en 
 ### Calls to action
 El título de inicio alterna las frases de `typeHeadlines` en campus.js. Con movimiento reducido muestra Supérate Classes. Los accesos a las aulas están en Classes. Las ilustraciones SVG de los tres valores se dibujan al entrar en pantalla.
 En home.html, #calls-to-action sigue a la práctica. Las tres tarjetas de texto presentan los llamados de [¡Supérate!](https://superate.org/?page_id=4920) con descripciones propias en inglés. Ver .culture-grid en styles.css.
+`nLa cabecera de Presentations usa foto y nota en filas separadas dentro de .board-art. Mantener los elementos en flujo normal, sin rotaciones ni posición absoluta. Los metadatos y filtros permiten ajuste de línea en pantallas estrechas. Los archivos HTML originales de las clases se conservan.
+
+### Teclado Hairline
+El componente solicitado está en components/ui/hairline-keyboard.tsx. La demo independiente es components/keyboard-demo.tsx y components/keyboard.tsx monta la ilustración junto a Practice lab. Se instala @lucasmarkes/hairline y se conserva su atribución MIT. No requiere imágenes ni proveedores. La carga de assets/lab-keyboard.js es diferida desde workshop.js. npm run build recompila las tres entradas React y actualiza sus versiones. Tailwind reside en components/navigation.css y el estilo del teclado en styles.css bajo .lab-keyboard. Las líneas usan la paleta oficial. El teclado es una ilustración interactiva, sin entrada de texto ni captura de contraseñas.
+
+### Página 404 interactiva
+404.html usa un número grande, enlaces de regreso e ilustración SecurityKey en components/ui/security-key.tsx. La entrada components/not-found.tsx genera assets/not-found.js y assets/not-found.css. not-found.js carga la ilustración y mantiene la recuperación HTML si falla. Los mensajes son ilustrativos y no realizan autenticación. El sonido está desactivado. Estilos de distribución en not-found.css. El componente usa react-isokit. La textura del usuario Warm Stacked Stone Wall Texture.png está optimizada en assets/campus-stone.webp. Se usa como un remate de 34–38 px en Presentations y 404, separado del texto por espacio reservado y un borde claro. Mantener estos guiños al centro discretos.
+
+### Identidad arquitectónica compartida
+La piedra original se aplica desde states.css al borde superior del footer común, por lo que aparece en todas las páginas del campus que lo contienen. Home añade un remate bajo Calls to action y About bajo la fotografía. Presentations y 404 conservan sus detalles propios. Los interiores usan --campus-plaster, un blanco cálido. --campus-stone referencia la copia WebP sin recolorear la imagen. Fondo a 840px auto para mantener proporción y escala. No colocar texto sobre la textura ni extenderla a fondos completos. El hero mantiene la fachada. El acabado es estático y no sigue al cursor.
+
+About utiliza assets/students-natural-reserve.webp, optimizada desde Students Coding Natural Reserve Website.png. La piedra está integrada en esa imagen. No superponer otra franja ni aplicar parallax a la foto, para conservar la composición completa y su proporción 1781/883.
+
+### Presentation header photographs
+Freshmen uses `assets/classroom-lab.webp`, optimized from `Modern Microsoft Office Training Classroom.png`. Junior uses `assets/extra-mile-mural.webp`, optimized from `Walk the Extra Mile Mural.png`. The shared `studyBoard` in `learning.js` selects the image by level. `study.css` preserves the full image proportions on desktop and mobile, including the mural lettering. Original PNG files are retained.

@@ -17,11 +17,13 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="states.css" />
+    <link rel="stylesheet" href="assets/not-found.css" />
+    <link rel="stylesheet" href="not-found.css" />
     <script defer src="navigation.js"></script>
   </head>
   <body data-page="404">
     <main>
-      <img class="lost" src="assets/terminal.svg" alt="" decoding="async" />
+      <div class="error-copy">
       <div class="missing-code" aria-hidden="true">404</div>
       <h1 id="missing-title">This page could not be found.</h1>
       <p id="missing-description">
@@ -35,11 +37,14 @@
         <a href="classes.html">Classes</a><a href="resources.html">Resources</a
         ><a href="about.html">About</a>
       </div>
+      </div>
+      <div id="error-figure"></div>
     </main>
     <noscript>Please enable JavaScript.</noscript>
     <script src="loading.js"></script>
     <script src="app.js"></script>
     <script src="states.js"></script>
     <script src="interactions.js"></script>
+    <script src="not-found.js"></script>
   </body>
 </html>

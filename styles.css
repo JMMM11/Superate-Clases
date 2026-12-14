@@ -11,6 +11,7 @@
   --lime: #97BF04;
   --gold: #F2B705;
   --white: #FFFFFF;
+  --campus-stone: url("assets/campus-stone.webp");
   --pad: clamp(22px, 6vw, 118px);
   color: var(--ink);
   color-scheme: light;
@@ -1624,4 +1625,49 @@ img.ready {
   .guide .card {
     grid-template-columns: 48px 1fr;
   }
+}
+
+.lab-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 480px);
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 20px;
+}
+.lab-keyboard {
+  --hairline-plate: #f7fafc;
+  --hairline-hi: #03588C;
+  --hairline-edge: #03588C;
+  --hairline-mid: #2F3273;
+  --hairline-lo: #04B2D9;
+  background: #f7fafc;
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 0 0 16px;
+  min-width: 0;
+}
+.lab-keyboard[hidden] { display: none; }
+.keyboard-mount { width: 100%; aspect-ratio: 5/4; }
+.lab-keyboard > span { display: block; text-align: center; font-size: 12px; line-height: 1.5; }
+.keyboard-mount svg { width: 100%; height: 100%; }
+@media (max-width: 680px) {
+  .lab-heading { grid-template-columns: 1fr; gap: 4px; }
+  .lab-keyboard { width: min(100%, 480px); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-mount { pointer-events: none; }
+}
+
+/* La foto unificada ya incluye el revestimiento del centro. */
+[data-page="about"] .class-photo {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1781 / 883;
+}
+[data-page="about"] .class-photo img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }

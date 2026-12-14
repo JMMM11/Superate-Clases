@@ -15,7 +15,6 @@ export function enhanceNavigation(menu: HTMLElement) {
   const links = Array.from(menu.querySelectorAll("a"));
   if (links.length !== icons.length || menu.dataset.enhanced) return;
   const active = links.findIndex((a) => a.hasAttribute("aria-current"));
-  if (active < 0) return;
   const items = links.map((link, index) => {
     const Icon = icons[index];
     return {
@@ -43,7 +42,7 @@ export function enhanceNavigation(menu: HTMLElement) {
           active={active}
           items={items}
           currentType={
-            links[active].getAttribute("aria-current") === "page"
+            links[active]?.getAttribute("aria-current") === "page"
               ? "page"
               : "location"
           }

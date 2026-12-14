@@ -6,10 +6,11 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(290px, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
   align-items: center;
   gap: 20px;
   padding: clamp(26px, 3.5vw, 58px);
+  padding-bottom: calc(clamp(26px, 3.5vw, 58px) + 34px);
   color: white;
   background:
     radial-gradient(circle at 82% 24%, #16668588, transparent 48%), var(--ink);
@@ -19,6 +20,16 @@
   box-shadow:
     inset 0 -5px var(--gold),
     0 8px 24px #2F327312;
+}
+.study-board::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  background: #826544 var(--campus-stone) center / 840px auto repeat-x;
+  border-top: 3px solid #f4f0e6;
+  box-shadow: 0 -2px 0 #ffffff75, inset 0 6px 9px #291c1026;
+  pointer-events: none;
 }
 .study-board::before {
   content: "";
@@ -36,7 +47,7 @@ main.wrap .study-board h1 {
   font-size: clamp(36px, 4.8vw, 72px);
   line-height: 1.06;
   margin-block: 18px;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 .study-board p {
   max-width: 45ch;
@@ -46,26 +57,21 @@ main.wrap .study-board h1 {
 }
 .board-art {
   position: relative;
-  display: flex;
-  justify-content: end;
+  display: grid;
+  gap: 16px;
+  justify-items: stretch;
   align-items: center;
-  min-height: 194px;
-  margin-right: 6%;
-}
-.board-art figure,
-.board-paper {
-  position: relative;
+  min-height: 0;
   margin: 0;
-  box-shadow:
-    0 10px 22px #02162650,
-    0 2px 3px #041d2f44;
-  background: #fffdf7;
-  color: var(--ink);
 }
 .board-art figure {
-  width: min(78%, 310px);
+  position: relative;
+  margin: 0;
+  width: 100%;
   padding: 10px 10px 0;
-  transform: rotate(4deg);
+  background: #fffdf7;
+  color: var(--ink);
+  box-shadow: 0 6px 16px #02162630;
 }
 .board-art img {
   display: block;
@@ -73,30 +79,24 @@ main.wrap .study-board h1 {
   height: auto;
   aspect-ratio: 1.9;
   object-fit: cover;
-  object-position: 50% 70%;
+  object-position: center 70%;
 }
 .board-art figcaption {
   text-align: center;
   padding-block: 9px;
-  font:
-    italic 16px/1.3 Georgia,
-    serif;
+  font: italic 16px/1.3 Georgia, serif;
 }
 .board-paper {
-  position: absolute;
-  bottom: 18%;
-  left: 2%;
-  width: 44%;
-  max-width: 184px;
-  display: grid;
-  gap: 10px;
-  transform: rotate(-7deg);
-  padding: 20px 16px;
-  background:
-    repeating-linear-gradient(transparent 0 21px, #467a941f 21px 22px), #e7f9cd;
-  font:
-    600 clamp(13px, 1.1vw, 17px)/1.38 Consolas,
-    monospace;
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #e7f9cd;
+  color: var(--ink);
+  font: 600 14px/1.5 Consolas, monospace;
+  overflow-wrap: anywhere;
 }
 .board-paper svg {
   color: var(--blue);
@@ -160,7 +160,7 @@ main.wrap .study-board h1 {
 }
 @media (max-width: 930px) {
   .study-board {
-    grid-template-columns: minmax(0, 1.25fr) minmax(235px, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr);
     gap: 12px;
   }
   main.wrap .study-board h1 {
@@ -169,45 +169,19 @@ main.wrap .study-board h1 {
   .board-art {
     margin: 0;
   }
-  .board-paper {
-    padding: 14px 10px;
-    width: 48%;
-    bottom: 24%;
-  }
+
 }
 @media (max-width: 700px) {
   .study-board {
     grid-template-columns: 100%;
     gap: 18px;
     padding: 24px;
+    padding-bottom: 58px;
   }
-  .board-art {
-    min-height: 134px;
-    align-items: end;
-    width: min(100%, 310px);
-    justify-self: center;
-    margin-bottom: 8px;
-  }
-  .board-art figure {
-    width: 66%;
-    padding: 6px 6px 0;
-  }
-  .board-art figcaption {
-    font-size: 12px;
-    text-align: right;
-    padding-block: 6px;
-  }
-  .board-paper {
-    width: 46%;
-    left: 0;
-    bottom: 20px;
-    padding: 12px;
-    gap: 4px;
-  }
-  .board-paper svg {
-    width: 21px;
-    height: 21px;
-  }
+  .board-art { width: 100%; min-height: 0; gap: 16px; }
+  .board-art figure { width: 100%; padding: 8px 8px 0; }
+  .board-art img { aspect-ratio: 2.5; }
+  .board-art figcaption { font-size: 14px; text-align: center; }
   main.wrap .study-board h1 {
     font-size: clamp(28px, 7.9vw, 42px);
     margin: 12px 0;
@@ -230,6 +204,7 @@ main.wrap .study-board h1 {
     color: var(--ink);
     background: white;
   }
+  .study-board::after { display: none; }
 }
 /* Portadas reales a 16:9 y títulos alineados por fila. */
 main.wrap .grid.sessions {
@@ -341,3 +316,23 @@ main.wrap .sessions .session:focus-visible {
     transform: none;
   }
 }
+
+.board-copy, .board-art, .board-paper span { min-width: 0; }
+.board-paper svg { flex: none; }
+.session-meta { flex-wrap: wrap; row-gap: 8px; }
+.session-meta svg, .session strong svg { flex-shrink: 0; }
+[data-page="presentation"] .toolbar { flex-wrap: wrap; gap: 12px; }
+[data-page="presentation"] .toolbar .query { flex: 1 1 240px; min-width: 0; }
+[data-page="presentation"] .toolbar select { flex: 0 1 180px; }
+[data-page="presentation"] .summary { gap: 12px; flex-wrap: wrap; }
+#slides article { min-width: 0; overflow-wrap: anywhere; }
+#slides pre { max-width: 100%; overflow-x: auto; }
+#deck .row { flex-wrap: wrap; row-gap: 12px; }
+@media (max-width: 460px) {
+  .study-board { padding: 22px 18px 58px; }
+  [data-page="presentation"] .toolbar select { flex: 1 1 100%; }
+  #deck .row { justify-content: center; }
+}
+
+/* Keep the complete classroom and mural photos visible at every size. */
+.board-art img { aspect-ratio: auto; object-fit: contain; object-position: center; }

@@ -9,6 +9,7 @@ const { outputFiles } = buildSync({
   entryPoints: {
     "nav-water": "components/navigation.tsx",
     "footer-silk": "components/footer.tsx",
+    "lab-keyboard": "components/keyboard.tsx",
   },
   bundle: true,
   minify: true,
@@ -29,14 +30,26 @@ const { outputFiles } = buildSync({
     js: "/* Supérate Classes · Nimbus UI Waterline by guglielmogiannattasio.it · Prism Silk Footer */",
   },
 });
+// La 404 se carga de forma independiente y no altera los módulos compartidos del campus.
+const errorBuild = buildSync({
+  entryPoints: { "not-found": "components/not-found.tsx" },
+  bundle: true, minify: true, format: "esm", target: "es2020",
+  outdir: "assets", write: false, legalComments: "eof",
+  define: { "process.env.NODE_ENV": '"production"' },
+});
+outputFiles.push(...errorBuild.outputFiles);
 const vendor = outputFiles.find(
   (f) => path.basename(f.path) === "campus-react.js",
 );
 const version = hash(vendor.contents);
+for (const file of outputFiles.filter((f) => f.path.endsWith(".css")))
+  fs.writeFileSync(file.path, file.contents);
 fs.writeFileSync(vendor.path, vendor.contents);
 for (const [name, source] of [
   ["nav-water", "navigation.js"],
   ["footer-silk", "app.js"],
+  ["lab-keyboard", "workshop.js"],
+  ["not-found", "not-found.js"],
 ]) {
   const bundle = outputFiles.find(
     (f) => path.basename(f.path) === name + ".js",
