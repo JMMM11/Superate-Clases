@@ -169,13 +169,14 @@ function prepareImage(image) {
     if (image.complete) finish();
   });
 }
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", prepareInteractions);
+function prepareInteractions() {
   document.querySelectorAll("form").forEach(prepareForm);
   document
     .querySelectorAll(".art,.class-photo img,.campus")
     .forEach(prepareImage);
   revealCards();
-});
+}
 if (page === "404") {
   $("#missing-title").textContent = "This page could not be found.";
   $("#missing-description").textContent =

@@ -1,6 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
-const main = $("main");
-const page = document.body.dataset.page;
+let main = $("main");
+let page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
 // Conservar las claves de acceso, datos guardados y enlaces anteriores.
 const levelLabel = (id) => (id === "Freshman" ? "Freshmen" : id);
@@ -86,7 +86,7 @@ const mainSections = {
   presentation: "classes",
   "exit-ticket": "classes",
 };
-const activeSection = mainSections[page] || page;
+let activeSection = mainSections[page] || page;
 const link = (id, symbol = "") =>
   `<a href="${id}.html" ${activeSection === id ? 'aria-current="' + (page === id ? "page" : "location") + '"' : ""}>${typeof symbol === "string" ? symbol : ""}${pages[id]}</a>`;
 

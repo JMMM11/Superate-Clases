@@ -48,11 +48,11 @@ if (page === "index") {
   );
   window.addEventListener("pageshow", () => main.classList.remove("entering"));
 }
-if (page === "home") {
+function mountHome() {
   const video = $("video");
   video.setAttribute("aria-label", "Simulated day at the ¡Supérate! campus");
   function resumeVideo() {
-    if (!document.hidden && !video.error && video.paused)
+    if (video.isConnected && !document.hidden && !video.error && video.paused)
       video.play().catch(() => {
         /* El navegador puede restringir la reproducción automática. */
       });
@@ -223,7 +223,7 @@ function reveal(p) {
   );
 }
 
-if (page === "about") {
+function mountAbout() {
   main.innerHTML =
     intro(
       "Supérate Classes",
@@ -283,6 +283,15 @@ if (page !== "index") {
   window.addEventListener("scroll", requestScene, { passive: true });
   window.addEventListener("resize", requestScene);
   reduced.addEventListener("change", requestScene);
-  if (page === "home") parallax($("video"), $(".hero"));
-  if (page === "about") parallax($(".class-photo img"), $(".class-photo"));
+  mountCampus();
+}
+function mountCampus() {
+  if (page === "home") {
+    mountHome();
+    parallax($("video"), $(".hero"));
+  }
+  if (page === "about") {
+    mountAbout();
+    parallax($(".class-photo img"), $(".class-photo"));
+  }
 }

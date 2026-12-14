@@ -80,9 +80,13 @@ function watchMedia(media) {
   if (isVideo ? media.error : media.complete && !media.naturalWidth) fail();
 }
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("img.logo").forEach(watchMedia);
+  preparePageState();
+});
+function preparePageState() {
   if (storageIssues.size)
     showWarning("Saved data could not be read. Check browser storage.");
-  document.querySelectorAll("img,video").forEach(watchMedia);
+  main.querySelectorAll("img:not(.logo),video").forEach(watchMedia);
   const modal = $("dialog");
   if (modal) {
     let opener;
@@ -104,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     modal.addEventListener("close", () => opener?.focus());
   }
-});
+}
 // Búsqueda común con filtros, recuento, orden y recuperación del foco.
 function catalog({
   rows,

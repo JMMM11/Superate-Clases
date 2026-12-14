@@ -40,6 +40,18 @@ async function run() {
       "fixed",
     );
     assert(!files.some((url) => url.includes("nav-water.js")));
+    await p.waitForSelector('#menu[data-dock="ready"]');
+    const dock = await p.locator("#menu").elementHandle();
+    for (const link of await p.locator("#menu a").all()) {
+      assert(await link.getAttribute("aria-label"));
+      const { width, height } = await link.boundingBox();
+      assert(width >= 44 && height >= 44);
+    }
+    for (const route of ["resources", "about", "home"]) {
+      await p.locator(`#menu a[href="${route}.html"]`).tap();
+      await p.waitForSelector(`body[data-page="${route}"] main h1`);
+      assert(await dock.evaluate((node) => node === document.querySelector("#menu")));
+    }
     await p.locator('#menu a[href="classes.html"]').tap();
     await p.waitForSelector(".class-card");
     const password = p.locator("#class-password");

@@ -23,6 +23,17 @@
   };
   document.body.prepend(jump);
   const menu = $("#menu");
+  for (const anchor of menu.querySelectorAll("a"))
+    anchor.setAttribute("aria-label", anchor.textContent.trim());
+  const phone = matchMedia("(max-width: 680px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)");
+  let dock;
+  function connectDock() {
+    if (!phone.matches || dock) return;
+    dock = import("./phone-dock.js").then(({ startDock }) => startDock(menu, phone))
+      .catch(() => { dock = null; });
+  }
+  phone.addEventListener("change", connectDock);
+  connectDock();
   const header = $(".site-header");
   const desktop = matchMedia("(min-width:951px)");
   function positionMenu() {

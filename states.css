@@ -1632,3 +1632,112 @@ body select:disabled {
     from { translate: 0 -4px; }
   }
 }
+
+/* Teléfonos en vertical y horizontal. Las tabletas conservan su navegación. */
+@media screen and (max-width: 680px), screen and (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  body[data-page] #menu {
+    --dock-ink: var(--ink);
+    --dock-active: white;
+    --dock-accent: var(--blue);
+    --dock-base: #edf6ff;
+    --dock-pane: linear-gradient(150deg, #ffffffae, #c8e7f885 55%, #edf6ffd1);
+    view-transition-name: phone-dock;
+    width: min(318px, calc(100% - 36px));
+    height: 66px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+    border: 1px solid #ffffffce;
+    border-radius: 99px;
+    background: var(--dock-base);
+    filter: none;
+    box-shadow: inset 0 1px 0 #ffffffbf, inset 0 -1px 2px #03588c20,
+      0 10px 26px #1720462b, 0 2px 6px #17204614;
+  }
+  body[data-page] #menu.over-dark {
+    --dock-ink: white;
+    --dock-active: #191e49;
+    --dock-accent: var(--lime);
+    --dock-base: var(--ink);
+    --dock-pane: linear-gradient(150deg, #ffffff40, #142b5b80 54%, #ffffff28), #152a5366;
+    border-color: #ffffff70;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    body[data-page] #menu {
+      background: var(--dock-pane);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      backdrop-filter: blur(26px) saturate(135%);
+    }
+  }
+  body[data-page] #menu::before {
+    content: "";
+    position: absolute;
+    inset: 6px auto 6px 7px;
+    width: calc((100% - 14px) / 4);
+    border: 0;
+    border-radius: 40px;
+    background: linear-gradient(155deg, #ffffff38, transparent 55%), var(--dock-accent);
+    box-shadow: inset 0 1px 2px #ffffffbd, inset 0 -2px 4px #00154426, 0 3px 9px #092d4b30;
+    mask-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+    transform: translateX(calc(var(--slot, 0) * 100%));
+    opacity: 0;
+  }
+  body[data-page] #menu:has(a[aria-current])::before { opacity: 1; }
+  #menu:has(a:nth-of-type(2)[aria-current]) { --slot: 1; }
+  #menu:has(a:nth-of-type(3)[aria-current]) { --slot: 2; }
+  #menu:has(a:nth-of-type(4)[aria-current]) { --slot: 3; }
+  body[data-page] #menu .nav-slot a,
+  body[data-page] #menu .nav-slot a[aria-current] {
+    font-size: 0;
+    line-height: 0;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 52px;
+    min-width: 44px;
+    padding: 0;
+    color: var(--dock-ink);
+    background: transparent;
+    border-radius: 50px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    outline-color: currentColor;
+  }
+  body[data-page] #menu .nav-slot a[aria-current] { color: var(--dock-active); }
+  #menu .nimbus-label, #menu .nav-slot a[aria-current]::after { display: none; }
+  #menu .nav-slot a svg, #menu .nav-slot a[aria-current] svg {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    animation: none;
+  }
+  #menu .nav-slot a[aria-current] svg { transform: scale(1.1); }
+  #menu .nav-slot a:active svg { transform: scale(.92); }
+  @media (hover: hover) {
+    body[data-page] #menu .nav-slot a:hover { background: #ffffff22; translate: 0 -1px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-page] #menu { animation: phone-arrive 260ms ease-out; }
+    body[data-page] #menu::before {
+      transition: transform 420ms cubic-bezier(.22,1.26,.36,1), background-color 200ms, opacity 160ms;
+    }
+    #menu .nav-slot a svg { transition: transform 260ms cubic-bezier(.18,1.46,.36,1); }
+    #menu .nav-slot a { transition: color 170ms ease-out, translate 180ms ease-out; }
+    #menu.waiting::before { animation: dock-wait 850ms ease-in-out infinite alternate; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    body[data-page] #menu { background: var(--dock-base); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+}
+@keyframes phone-arrive { from { opacity: 0; translate: 0 8px; } }
+@keyframes dock-wait { to { filter: brightness(1.22); } }
