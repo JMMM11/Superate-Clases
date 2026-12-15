@@ -1659,18 +1659,20 @@ img.ready {
   .keyboard-mount { pointer-events: none; }
 }
 
-/* La foto unificada ya incluye el revestimiento del centro. */
+/* Foto principal de About: el logo del centro sobre la piedra. */
 [data-page="about"] .class-photo {
   height: auto;
   min-height: 0;
-  aspect-ratio: 1781 / 883;
+  aspect-ratio: 1;
+  max-width: 720px;
 }
 [data-page="about"] .class-photo img {
   position: static;
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
 }
 /* Glosario */
 #glossary-search {
@@ -1725,4 +1727,211 @@ img.ready {
 }
 .return + .return {
   margin-left: 20px;
+}
+/* Biblioteca del centro en Resources. */
+.library-photo {
+  margin: 32px 0;
+}
+.library-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 8;
+  object-fit: cover;
+  border-radius: 24px;
+}
+/* Foto principal de About con una cita. */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  margin: 36px 0;
+}
+[data-page="about"] .about-hero .class-photo {
+  margin: 0;
+  max-width: none;
+}
+.about-hero .hero-quote {
+  margin: 0;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 4px solid var(--gold);
+}
+.about-hero blockquote {
+  margin: 0;
+}
+.about-hero blockquote p {
+  margin: 0 0 18px;
+  font: italic 400 clamp(26px, 3vw, 46px) / 1.25 Georgia, serif;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.about-hero figcaption {
+  color: var(--muted);
+}
+.about-hero cite {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9em;
+}
+@media (max-width: 680px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+}
+/* Fotos del centro (About): aparecen y se desplazan al bajar. */
+.space {
+  margin: 72px 0;
+}
+.space > p {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(150px, 17vw, 250px);
+  grid-template-areas:
+    "h h r r r r"
+    "h h l l l l"
+    "m m m m c c"
+    "k k k k c c";
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: 32px;
+}
+.gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--paper);
+}
+.gallery figure:nth-child(1) { grid-area: h; }
+.gallery figure:nth-child(2) { grid-area: r; }
+.gallery figure:nth-child(3) { grid-area: l; }
+.gallery figure:nth-child(4) { grid-area: m; }
+.gallery figure:nth-child(5) { grid-area: k; }
+.gallery figure:nth-child(6) { grid-area: c; }
+.gallery img {
+  display: block;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+}
+.gallery figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 20px 16px;
+  color: white;
+  font-style: italic;
+  background: linear-gradient(transparent, #0008);
+}
+.wink {
+  margin: 14px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent, var(--cyan));
+  color: var(--muted);
+  font-size: 0.92em;
+  font-style: italic;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gallery figure,
+    [data-page="about"] .class-photo {
+      animation: photo-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .gallery img {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+}
+@keyframes photo-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12%);
+  }
+}
+.smart-board {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+}
+.smart-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+/* El aviso se ve dentro de la pantalla de la foto. */
+.smart-board #news-item {
+  position: absolute;
+  left: 6.5%;
+  top: 19%;
+  width: 67%;
+  height: 70%;
+  overflow: auto;
+  padding: 3cqi 3.5cqi;
+  color: white;
+  font-size: clamp(12px, 2.3cqi, 17px);
+  line-height: 1.4;
+}
+.smart-board #news-item p {
+  color: inherit;
+  margin: 2px 0 10px;
+}
+.smart-board #news-item small {
+  color: #9fdcf0;
+}
+.smart-board #news-item a {
+  color: var(--gold);
+  font-weight: 600;
+}
+#error-figure img {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 18px;
+  box-shadow: var(--lift);
+}
+@media (max-width: 680px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    grid-auto-rows: 64vw;
+  }
+  .gallery figure:nth-child(n) {
+    grid-area: auto;
+  }
+  .gallery figure:first-child {
+    grid-row: span 2;
+  }
+  .smart-board #news-item {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 16px;
+    padding: 0;
+    color: var(--ink);
+    font-size: inherit;
+  }
+  .smart-board #news-item small {
+    color: var(--blue);
+  }
+  .smart-board #news-item a {
+    color: var(--blue);
+  }
 }

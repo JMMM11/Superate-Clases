@@ -230,9 +230,18 @@ function mountAbout() {
       "A shared space for <span>curious minds.</span>",
       "This learning hub supports students of ¡Supérate! Fundación Alberto Motta in Panama. Alongside English, leadership and academic skills, students practice technology as they prepare for university and work.",
     ) +
-    `<div class="class-photo"><img loading="lazy" decoding="async" alt="Illustration of students building a website together" width="1781" height="883" src="assets/students-natural-reserve.webp"></div><div class="guide">${card("pages/classes.html", "school", pages.classes, "Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.")}
+    `<div class="about-hero"><div class="class-photo"><img loading="lazy" decoding="async" alt="¡Supérate! Fundación Alberto Motta logo on the stone wall of the center" width="933" height="1400" src="assets/photo-superate-sign.webp"></div><figure class="hero-quote"><blockquote><p>“The most damaging phrase in the language is: ‘We’ve always done it this way.’”</p></blockquote><figcaption>Grace Hopper, computer programming pioneer. <cite>Interview in Information Week, 1987.</cite></figcaption></figure></div><div class="guide">${card("pages/classes.html", "school", pages.classes, "Choose your level. Your teacher opens activities, assessments and announcements as the course progresses.")}
  ${card("pages/resources.html", "book", pages.resources, "Find presentations, mini workshops and resources by topic.")}
- ${card("pages/exit-ticket.html", "chat", pages["exit-ticket"], "Share questions and reflections. Submit assignments on the platform your teacher selects.")}</div>`;
+ ${card("pages/exit-ticket.html", "chat", pages["exit-ticket"], "Share questions and reflections. Submit assignments on the platform your teacher selects.")}</div>
+ <section class="space"><h2>Our learning space</h2><p>Bright hallways, stone walls and classrooms named after pioneers of computing. Every corner is made for studying, talking and trying new ideas.</p>
+ <div class="gallery">${[
+   ["hallway", "Main hallway of the ¡Supérate! center", 820, 1400],
+   ["reading-corner", "Classroom wall with words like imagine, read and friends, next to a reading corner", 1600, 900, "Room to imagine, read and create."],
+   ["library", "Library with full bookshelves and a round table", 1600, 900],
+   ["world-map", "Computer room with a world map on the wall", 1600, 901],
+   ["classroom", "Technology classroom with desks and laptops", 960, 540],
+   ["hallway-corner", "Hallway with a painting and student cubbies", 1001, 1200],
+ ].map(([name, alt, w, h, caption]) => `<figure><img loading="lazy" decoding="async" src="assets/${name === "classroom" ? "classroom-lab" : "photo-" + name}.webp" alt="${alt}" width="${w}" height="${h}">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`).join("")}</div></section>`;
 }
 
 // Una sola actualización por fotograma para todas las escenas visibles.

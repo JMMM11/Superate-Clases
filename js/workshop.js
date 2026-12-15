@@ -95,9 +95,8 @@ function showBoard(host) {
   const names = Object.keys(upcomingTopics);
   host.innerHTML = `<div class="bulletins"><div class="kicker">${glyph("news")} Campus notes</div>
  <h2>Coming up in class</h2>
- <div class="levels">${names.map((name) => `<button data-course="${name}">${levelLabel(name)}</button>`).join("")}</div>
- <div id="news-item" aria-live="polite"></div></div>
- <figure class="class-photo"><img loading="lazy" decoding="async" src="assets/students.webp" alt="Illustration of two students testing a website"></figure>`;
+ <div class="levels">${names.map((name) => `<button data-course="${name}">${levelLabel(name)}</button>`).join("")}</div></div>
+ <figure class="smart-board"><img loading="lazy" decoding="async" src="assets/photo-smart-board.webp" alt="" width="1600" height="900"><div id="news-item" aria-live="polite"></div></figure>`;
   const buttons = [...host.querySelectorAll("[data-course]")];
   function display(name) {
     buttons.forEach((button) =>
@@ -128,10 +127,7 @@ function showBoard(host) {
     (button) => (button.onclick = () => display(button.dataset.course)),
   );
   display(names[0]);
-  const image = host.querySelector("img");
-  watchMedia(image);
-  prepareImage(image);
-  parallax(image, image.parentElement);
+  prepareImage(host.querySelector("img"));
 }
 
 function showPicks(host) {

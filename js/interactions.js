@@ -178,9 +178,9 @@ function prepareInteractions() {
   revealCards();
 }
 if (page === "404") {
-  $("#missing-title").textContent = "This page could not be found.";
+  $("#missing-title").textContent = "Wrong classroom.";
   $("#missing-description").textContent =
-    "The link may have changed. Choose a section to keep learning.";
+    "This page is not here. The link may have changed. Choose a section to keep learning.";
   $("#return-home").innerHTML = glyph("back") + "Back to Home";
   $("#return-classes").textContent = "Go to Classes";
   $("#routes").innerHTML = ["resources", "about"].map(link).join("");

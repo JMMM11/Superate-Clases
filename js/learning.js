@@ -16,6 +16,7 @@ if (
       pages.resources,
       "Find tools, tutorials and documentation for your next project.",
     ) +
+    `<figure class="library-photo"><img decoding="async" src="assets/photo-library.webp" alt="Library of the center with full bookshelves and a round table" width="1600" height="900"></figure>` +
     `<a class="return" href="${location.pathname + location.search}#glossary">${glyph("book")} Glossary</a> <a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
   if (typeof glossary !== "undefined") showGlossary();
   if (typeof shortLessons !== "undefined") showShorts();

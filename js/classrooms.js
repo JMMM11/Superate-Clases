@@ -251,7 +251,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
                 url,
                 "info",
               )
-            : `<article><a href="${url}">${glyph("back")} ${pages.classroom}</a><h2>${escapeText(tr(m.title))}</h2><p>${escapeText(tr(m.text))}</p>${m.id === "news" ? news() : ""}</article>`;
+            : `<article><a href="${url}">${glyph("back")} ${pages.classroom}</a><h2>${escapeText(tr(m.title))}</h2><p>${escapeText(tr(m.text))}</p>${m.id === "news" ? news() : ""}${m.id === "activity" ? `<p class="wink">Learn together: encourage each other &amp; build each other up.</p>` : ""}</article>`;
         $("#detail").scrollIntoView();
       }
       window.addEventListener("pageshow", (e) => {
