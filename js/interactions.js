@@ -170,6 +170,27 @@ function prepareImage(image) {
   });
 }
 document.addEventListener("DOMContentLoaded", prepareInteractions);
+// Las fotos se inclinan hacia el cursor para dar profundidad. Solo con ratón y sin movimiento reducido.
+const tiltable =
+  ".class-photo, .smart-board, .library-photo, .board-art figure, #error-figure img, .clip img, main.wrap .sessions .session";
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let tilted = null;
+  const settle = () => {
+    if (tilted) tilted.style.transform = "";
+    tilted = null;
+  };
+  document.addEventListener("pointermove", (event) => {
+    const target = event.target.closest?.(tiltable);
+    if (target !== tilted) settle();
+    if (!target || reduced.matches) return;
+    tilted = target;
+    const box = target.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    target.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+  });
+  document.documentElement.addEventListener("pointerleave", settle);
+}
 function prepareInteractions() {
   document.querySelectorAll("form").forEach(prepareForm);
   document

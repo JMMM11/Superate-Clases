@@ -241,6 +241,11 @@ function mountAbout() {
    ["world-map", "Computer room with a world map on the wall", 1600, 901],
    ["classroom", "Technology classroom with desks and laptops", 960, 540],
    ["hallway-corner", "Hallway with a painting and student cubbies", 1001, 1200],
+   ["main-hallway", "Bright main hallway leading to the main hall", 1600, 900],
+   ["values-tree", "Values tree mural: excellence, solidarity, integrity, leadership and self-improvement", 1600, 900],
+   ["history-hallway", "Hallway with framed photos of the center's history", 1600, 900],
+   ["memorial-wall", "Wall of historic portraits and photos", 1600, 900],
+   ["sunshine-mural", "Mural: Wherever you go, no matter what the weather, always bring your own sunshine", 1600, 900],
  ].map(([name, alt, w, h, caption]) => `<figure><img loading="lazy" decoding="async" src="assets/${name === "classroom" ? "classroom-lab" : "photo-" + name}.webp" alt="${alt}" width="${w}" height="${h}">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`).join("")}</div></section>`;
 }
 
@@ -301,6 +306,13 @@ function mountCampus() {
   }
   if (page === "about") {
     mountAbout();
+    // La galería HTML queda como respaldo si no hay WebGL2.
+    import("./ribbon.js")
+      .then(({ mountRibbon }) => {
+        const unmount = mountRibbon($(".gallery"));
+        window.addEventListener("pagehide", unmount, { once: true });
+      })
+      .catch(() => {});
 
   }
 }
