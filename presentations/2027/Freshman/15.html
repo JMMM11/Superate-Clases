@@ -503,7 +503,7 @@ function fitSlide(s){if(s.matches('.cover,.divider,.final')||s.dataset.nofit!==u
  const fi=w.firstChild;fi.style.zoom=1;fi.style.width='100%';const H=w.clientHeight,W=w.clientWidth;let h=fi.scrollHeight;if(!h)return;
  let z=h>H?H/h:Math.min(1.25,H*0.92/h);for(let k=0;k<6;k++){fi.style.zoom=z;fi.style.width=(W/z)+'px';const hh=fi.scrollHeight*z,ww=fi.scrollWidth;if(hh<=H+1&&ww<=fi.clientWidth+1)break;z*=Math.min(hh>H?H/hh:1,ww>fi.clientWidth?fi.clientWidth/ww:1)*0.98;}}
 function shrink(s){s.querySelectorAll('pre.code').forEach(c=>{let f=parseFloat(getComputedStyle(c).fontSize);while(c.scrollWidth>c.clientWidth+1&&f>15){f-=1;c.style.fontSize=f+'px'}});
- s.querySelectorAll('.tl>div').forEach(d=>{const b=d.querySelector('b');if(!b)return;b.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>d.clientWidth-30&&f>16){f-=1;b.style.fontSize=f+'px'}if(b.scrollWidth>d.clientWidth-30)b.style.whiteSpace='normal';});}
+ s.querySelectorAll('.tl>div').forEach(d=>{const b=d.querySelector('b');if(!b)return;b.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&f>16){f-=1;b.style.fontSize=f+'px'}if(b.scrollWidth>b.clientWidth+1)b.style.whiteSpace='normal';});}
 let __fitting=false;function fitAll(){if(__fitting)return;__fitting=true;try{const A=document.querySelectorAll('.slide');A.forEach(shrink);A.forEach(fitSlide);A.forEach(shrink)}finally{__fitting=false}}
 document.fonts.ready.then(fitAll);window.addEventListener('load',fitAll);
 function typeIn(sl){const els=[...sl.querySelectorAll('[data-type]')];let t=600;els.forEach(e=>{e.textContent='';e.classList.remove('caret')});

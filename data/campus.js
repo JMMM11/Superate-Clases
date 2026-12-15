@@ -47,12 +47,12 @@ const lessons = [
   },
 ];
 const upcomingTopics = {
-  Junior: [
-    "Build a personal profile with semantic HTML and flexible layouts.",
-    "Crea un perfil personal con HTML semántico y un diseño adaptable.",
-  ],
   Freshman: [
     "Connect a keyboard-accessible control to a JavaScript event.",
     "Conecta un control accesible por teclado con un evento de JavaScript.",
+  ],
+  Junior: [
+    "Build a personal profile with semantic HTML and flexible layouts.",
+    "Crea un perfil personal con HTML semántico y un diseño adaptable.",
   ],
 };

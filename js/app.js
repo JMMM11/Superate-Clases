@@ -5,9 +5,9 @@ const params = new URLSearchParams(location.search);
 // Conservar las claves de acceso, datos guardados y enlaces anteriores.
 const levelLabel = (id) => (id === "Freshman" ? "Freshmen" : id);
 if (params.get("level") === "Freshmen") params.set("level", "Freshman");
-const level = ["Junior", "Freshman"].includes(params.get("level"))
+const level = ["Freshman", "Junior"].includes(params.get("level"))
   ? params.get("level")
-  : "Junior";
+  : "Freshman";
 const storageIssues = new Set();
 function read(key, fallback) {
   try {
@@ -139,7 +139,7 @@ function campusFooter() {
     ],
     [
       "Classrooms",
-      ["Junior", "Freshman"]
+      ["Freshman", "Junior"]
         .map((id) => `<a href="pages/classes.html?level=${id}">${levelLabel(id)}</a>`)
         .concat(link("admin")),
     ],

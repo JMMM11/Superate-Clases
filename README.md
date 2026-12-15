@@ -12,14 +12,14 @@ Ejecuta `node --test tests/portal.test.cjs` para revisar páginas, archivos, dat
 
 El [contexto del proyecto](docs/CONTEXTO-WEB.md) reúne las rutas, colores, reglas de contenido y pendientes. La [auditoría](docs/AUDIT-REPORT.md) registra el diagnóstico y las pruebas.
 
-Desde Inicio elige Junior o Freshmen, abre el aula y entra en Presentaciones. Hay 18 clases de Junior y 17 de Freshmen en español. Busca por tema o filtra por mes. Cada HTML abre en una pestaña nueva. La presentación breve en inglés es un repaso aparte. También puedes entrar en Practicar sin clave.
+Desde Inicio elige Freshmen o Junior, abre el aula y entra en Presentaciones. Hay 17 clases de Freshmen y 18 de Junior en español. Busca por tema o filtra por mes. Cada HTML abre en una pestaña nueva. La presentación breve en inglés es un repaso aparte. También puedes entrar en Practicar sin clave.
 
-El portal funciona sin el ZIP. Para regenerar las copias desde el original local ejecuta en PowerShell ./tools/import-2027.ps1 desde la raíz. El proceso reemplaza las copias generadas y data/presentations.js. Guarda cualquier edición manual antes de regenerar. Nunca publiques el ZIP, los planning, los sitios de ejemplo ni el material oculto para docentes. Para alojar el proyecto utiliza una lista explícita de archivos públicos. No expongas la raíz del repositorio con un servidor de archivos genérico.
+El portal funciona sin el ZIP. El importador del ZIP fue retirado para proteger las correcciones de las presentaciones. Mantén las copias actuales y actualiza data/presentations.js cuando agregues materiales. Nunca publiques el ZIP, los planning, los sitios de ejemplo ni el material oculto para docentes. Para alojar el proyecto utiliza una lista explícita de archivos públicos. No expongas la raíz del repositorio con un servidor de archivos genérico.
 
 ## Recorrido
 
 - La portada avanza automáticamente. El logo lleva al inicio. Solo se muestran el logo y un menú de cuatro opciones en inglés.
-- Classes permite entrar en Junior con `junior2026` y Freshmen con `freshman2026`. Son claves de demostración editables en `data/classes.js`.
+- Classes permite entrar en Freshmen con `freshmen2027` y Junior con `junior2027`. Son claves de demostración editables en `data/classes.js`.
 - El aula filtra por estado, título, fecha y tema. Abrir un recurso inicia su progreso. Completar y Deshacer permiten cambiarlo manualmente. La última diapositiva del repaso en inglés y la publicación en el mural del aula marcan la actividad correspondiente como completada.
 - Usa las flechas del teclado en las presentaciones. En el repaso en inglés Imprimir permite exportar a PDF. El mural general es independiente de los de Junior y Freshmen.
 - En Administración elige el nivel, edita textos y fechas, cambia el estado y publica anuncios. La fecha prevista informa al estudiante. El docente habilita el material a mano. Recarga las otras pestañas para ver los cambios.

@@ -1,4 +1,4 @@
-const passwords = { Junior: "junior2026", Freshman: "freshman2026" };
+const passwords = { Freshman: "freshmen2027", Junior: "junior2027" };
 const materials = [
   {
     id: "slides",
