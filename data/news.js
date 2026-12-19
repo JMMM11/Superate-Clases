@@ -1,4 +1,8 @@
 const announcements = {
+  Senior: [
+    "Your teacher will share Senior announcements here.",
+    "Tu docente compartirá aquí los anuncios de Senior.",
+  ],
   Junior: [
     "Welcome! Start with the HTML slides, then build a profile card.",
     "¡Te damos la bienvenida! Revisa las diapositivas de HTML y crea una tarjeta personal.",

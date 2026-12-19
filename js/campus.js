@@ -21,7 +21,7 @@ if (page === "index") {
     photo.style.setProperty("--x", innerWidth / 2 - x + "px");
     photo.style.setProperty("--y", innerHeight / 2 - y + "px");
     main.classList.add("entering");
-    setTimeout(() => location.replace("pages/home.html"), reduced.matches ? 0 : 850);
+    setTimeout(() => location.replace(siteURL("pages/home.html")), reduced.matches ? 0 : 850);
   }
   window.addEventListener(
     "wheel",

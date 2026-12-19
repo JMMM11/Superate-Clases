@@ -16,6 +16,7 @@ if (
       pages.resources,
       "Find tools, tutorials and documentation for your next project.",
     ) +
+    `<a class="typing-callout" href="pages/typing.html">${glyph("keyboard")}<span><strong>Supérate Typing Lab</strong><small>Open typing lessons, live speed and accuracy, and quick games. No account needed.</small></span><span class="typing-callout-action">Start practicing ${arrow}</span></a>` +
     `<figure class="library-photo"><img decoding="async" src="assets/photo-library.webp" alt="Library of the center with full bookshelves and a round table" width="1600" height="900"></figure>` +
     `<a class="return" href="${location.pathname + location.search}#glossary">${glyph("book")} Glossary</a> <a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
   if (typeof glossary !== "undefined") showGlossary();
@@ -64,7 +65,7 @@ if (
     : "pages/classes.html";
   const deck = Object.hasOwn(decks, id) ? decks[id] : null;
   const count = deck?.slides?.length;
-  if (!deck && params.has("deck")) location.replace("404.html");
+  if (!deck && params.has("deck")) location.replace(siteURL("404.html"));
   else if (!count)
     main.innerHTML = notice(
       "No slides yet",
@@ -255,13 +256,13 @@ function showSessions() {
     allowed = sessionStorage.getItem("access:" + level) === "yes";
   } catch {}
   if (!allowed || params.get("level") !== level) {
-    location.replace("pages/classes.html?level=" + level);
+    location.replace(siteURL("pages/classes.html?level=" + level));
     return;
   }
   const back = "pages/classroom.html?level=" + level;
   const state = read("materials:" + level, {}).slides?.state;
   if (state && state !== "open") {
-    location.replace(back);
+    location.replace(siteURL(back));
     return;
   }
   const rows = sessions2027

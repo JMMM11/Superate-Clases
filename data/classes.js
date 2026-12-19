@@ -1,5 +1,17 @@
-const passwords = { Freshman: "freshmen2027", Junior: "junior2027" };
+const passwords = {
+  Freshman: "freshmen2027",
+  Junior: "junior2027",
+  Senior: "senior2027",
+};
 const materials = [
+  {
+    id: "typing",
+    icon: "keyboard",
+    title: ["Typing Lab", "Laboratorio de mecanografía"],
+    text: ["Build typing speed and accuracy with open lessons and short games. No account needed.", "Practica velocidad y precisión con lecciones abiertas y juegos cortos. Sin cuenta."],
+    url: "pages/typing.html",
+    date: "",
+  },
   {
     id: "slides",
     icon: "slides",

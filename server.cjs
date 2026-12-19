@@ -8,6 +8,7 @@ const types = {
   html: "text/html",
   css: "text/css",
   js: "text/javascript",
+  json: "application/json",
   svg: "image/svg+xml",
   png: "image/png",
   webp: "image/webp",
@@ -21,7 +22,8 @@ const server = http.createServer((req, res) => {
   const file = path.join(__dirname, name);
   if (
     !type ||
-    (!/^presentations\/2027\/(?:Junior|Freshman)\/\d{2}\.html$/.test(name) &&
+    (type === "application/json" && name !== "data/typing-curriculum.json") ||
+    (!/^presentations\/2027\/(?:Junior|Freshman|Senior)\/\d{2}\.html$/.test(name) &&
       !/^(?:(?:assets|data|js|pages)\/)?[\w-]+\.\w+$/.test(name)) ||
     !fs.existsSync(file)
   ) {

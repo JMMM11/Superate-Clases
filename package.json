@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && tailwindcss -i components/navigation.css -o assets/nav-utilities.css --minify && node tools/build-nav.cjs",
-    "test": "node --test tests/portal.test.cjs"
+    "test": "node --test tests/portal.test.cjs tests/typing.test.cjs"
   },
   "dependencies": {
     "@lucasmarkes/hairline": "^0.5.1",

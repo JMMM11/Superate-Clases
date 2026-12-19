@@ -2,7 +2,13 @@
 <html lang="en">
   <head>
     <style>@view-transition { navigation: auto; }</style>
-    <base href="/" />
+    <base id="site-base" href="/Superate-Clases/" />
+    <script>
+      // GitHub Pages sirve este documento también desde rutas anidadas inexistentes.
+      if (!location.hostname.endsWith(".github.io")) {
+        document.getElementById("site-base").href = "/";
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>404 | Supérate Classes</title>

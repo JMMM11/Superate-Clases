@@ -1,5 +1,6 @@
 // English catalog labels, indexed by the original session number in each group.
 const sessionTitles = {
+  Senior: [],
   Freshman: [
     "Introduction to Claude",
     "EXPO-LOGROS kickoff",

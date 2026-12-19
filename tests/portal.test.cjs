@@ -4,6 +4,36 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const server = require("../server.cjs");
+test("Typing curriculum is public without exposing configuration JSON", async () => {
+  const response = await fetch(base + "data/typing-curriculum.json");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /application\/json/);
+  assert.equal((await response.json()).lessons.length, 94);
+  for (const file of ["package.json", "tsconfig.json", "components.json"]) {
+    assert.equal((await fetch(base + file)).status, 404);
+  }
+});
+test("404 paths retain the GitHub Pages project directory", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../404.html"), "utf8");
+  const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [address, expected] of [
+    ["http://127.0.0.1/curso/no-existe", "/"],
+    ["https://jmmm11.github.io/Superate-Clases/curso/no-existe", "/Superate-Clases/"],
+    ["https://jmmm11.github.io/Superate-Clases/404.html", "/Superate-Clases/"],
+  ]) {
+    const location = new URL(address);
+    const baseElement = { href: html.match(/<base[^>]+href="([^"]+)"/)[1] };
+    vm.runInNewContext(inline, {
+      location,
+      document: { getElementById: () => baseElement },
+    });
+    const root = new URL(baseElement.href, location);
+    assert.equal(root.pathname, expected);
+    for (const file of ["styles.css", "js/app.js", "assets/photo-babbage-door.webp", "pages/home.html"]) {
+      assert.equal(new URL(file, root).pathname, expected + file);
+    }
+  }
+});
 let base;
 before(async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -12,7 +42,7 @@ before(async () => {
 after(() => server.close());
 test("Páginas y archivos locales", async () => {
   const pages =
-    "index home classes classroom resources about exit-ticket presentation admin".split(
+    "index home classes classroom resources about exit-ticket presentation admin typing".split(
       " ",
     );
   const paths = new Set([
@@ -42,7 +72,7 @@ test("Páginas y archivos locales", async () => {
       assert.match(html, /poster="assets\/building.webp"/);
       assert.doesNotMatch(html, /film-control/);
     }
-    if (name !== "index" && name !== "home")
+    if (name !== "index" && name !== "home" && name !== "typing")
       assert.match(html, /class="skeleton"/);
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g))
       if (!url.startsWith("https:") && url !== "../") paths.add(url);
@@ -115,7 +145,7 @@ test("Las rutas inexistentes devuelven la página 404 del portal", async () => {
     if (method === "HEAD") assert.equal(body, "");
     else {
       assert.match(body, /data-page="404"/);
-      assert.ok(body.includes('<base href="/"'));
+      assert.match(body, /<base id="site-base" href="\/Superate-Clases\/"/);
     }
   }
 });
@@ -164,7 +194,7 @@ test("Cabecera compartida y efectos con carga diferida", async () => {
   const files = ["index.html", "404.html"].concat(
     fs.readdirSync(path.join(__dirname, "../pages")).map((f) => "pages/" + f),
   );
-  assert.equal(files.length, 10);
+  assert.equal(files.length, 11);
   for (const file of files) {
     const html = await (await fetch(base + file)).text();
     assert.equal(

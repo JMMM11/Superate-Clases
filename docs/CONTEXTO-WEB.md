@@ -1,5 +1,7 @@
 # Supérate Classes · Contexto para continuar el proyecto
 
+Actualización: el campus incluye **Typing Lab**, tutor web anónimo en `pages/typing.html`, enlazado desde Recursos, el footer y las tres aulas. Tiene 94 lecciones abiertas y teclado US predeterminado. La última decisión del propietario descarta cuentas, recompensas persistentes y bloqueos por nivel. Los resultados y ajustes del tutor solo duran en el documento abierto. Antes de modificar este módulo, consultar [TYPING-LAB.md](TYPING-LAB.md), que documenta archivos, currículo, métricas, pruebas y límites. Senior y la corrección de rutas de GitHub Pages se describen en [SENIOR-Y-RUTAS.md](SENIOR-Y-RUTAS.md).
+
 **Estado del 13 de diciembre de 2026.** Este archivo sirve de punto de entrada para otra IA o persona desarrolladora. Antes de editar, compara esta descripción con los archivos actuales y revisa los cambios locales. La auditoría inicial y sus resultados están en [AUDIT-REPORT.md](AUDIT-REPORT.md). Las instrucciones operativas están en [README.md](../README.md) y la lista de publicación en [PENDIENTES.md](PENDIENTES.md).
 
 ## Objetivo y reglas del propietario

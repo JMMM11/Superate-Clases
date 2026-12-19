@@ -45,20 +45,25 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       .join("");
   }
   if (page === "classes") {
+    const classrooms = {
+      Freshman: { symbol: "{ }", description: "Practice, challenges and building with confidence." },
+      Junior: { symbol: "&lt;/&gt;", description: "Foundations, experiments and first projects." },
+      Senior: { symbol: "( )", description: "Your space for projects, resources and the next challenge." },
+    };
     main.innerHTML =
       intro(
         "Your learning path",
         "Choose your <span>classroom.</span>",
         "Each space has its own presentations, activities, announcements, evaluations and exit tickets.",
       ) +
-      `<div class="grid two">${["Freshman", "Junior"]
+      `<div class="grid classroom-picker">${levels
         .map(
           (
             l,
             i,
           ) => `<button class="class-card" data-level="${l}"><small>0${i + 1} / ${states.open}</small>
- <strong aria-hidden="true">${l === "Freshman" ? " { } " : "&lt;/&gt;"}</strong>
- <h2>${levelLabel(l)}</h2>${l === "Freshman" ? "Practice, challenges and building with confidence." : "Foundations, experiments and first projects."}
+ <strong aria-hidden="true">${classrooms[l].symbol}</strong>
+ <h2>${levelLabel(l)}</h2><p>${classrooms[l].description}</p>
  <span>Enter ${arrow}</span></button>`,
         )
         .join("")}</div>
@@ -98,7 +103,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         try {
           granted = sessionStorage.getItem("access:" + level) === "yes";
         } catch {}
-        if (granted) location.replace(url);
+        if (granted) location.replace(siteURL(url));
         else {
           const button = document.querySelector(
             '.class-card[data-level="' + level + '"]',
@@ -121,8 +126,8 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         return;
       }
       feedback(e.target, "Opening classroom…");
-      if (params.has("level")) location.replace(url.replace(level, name));
-      else location.href = url.replace(level, name);
+      if (params.has("level")) location.replace(siteURL(url.replace(level, name)));
+      else location.href = siteURL(url.replace(level, name));
     };
     $(".close").onclick = () => dialog.close();
   }
@@ -132,7 +137,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       access = sessionStorage.getItem("access:" + level) === "yes";
     } catch {}
     if (!access || params.get("level") !== level)
-      location.replace("pages/classes.html");
+      location.replace(siteURL("pages/classes.html"));
     else {
       const labels = {
         ...states,
@@ -148,7 +153,9 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
         intro(
           pages.classes,
           levelLabel(level) + " Classroom",
-          level === "Junior"
+          level === "Senior"
+            ? "Find your class resources here. Your teacher will add Senior materials as the course progresses."
+            : level === "Junior"
             ? "Start with web development, then explore HTML, CSS and JavaScript."
             : "Explore AI and build your EXPO-LOGROS project.",
         ) +
@@ -239,7 +246,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
           return;
         }
         if (!m) {
-          location.replace("404.html");
+          location.replace(siteURL("404.html"));
           return;
         }
         $("#detail").innerHTML =

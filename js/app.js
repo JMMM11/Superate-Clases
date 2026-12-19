@@ -2,10 +2,14 @@ const $ = (selector) => document.querySelector(selector);
 let main = $("main");
 let page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
+// Resolver las redirecciones desde el archivo compartido, también en GitHub Pages.
+const siteRoot = new URL("../", document.currentScript.src);
+const siteURL = (path) => new URL(path, siteRoot).href;
+const classroomLevels = ["Freshman", "Junior", "Senior"];
 // Conservar las claves de acceso, datos guardados y enlaces anteriores.
 const levelLabel = (id) => (id === "Freshman" ? "Freshmen" : id);
 if (params.get("level") === "Freshmen") params.set("level", "Freshman");
-const level = ["Freshman", "Junior"].includes(params.get("level"))
+const level = classroomLevels.includes(params.get("level"))
   ? params.get("level")
   : "Freshman";
 const storageIssues = new Set();
@@ -37,6 +41,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const icon = (path) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const paths = {
+  keyboard: "M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h2M5 12h1m3 0h1m3 0h1m3 0h2M7 16h10",
   calendar:
     "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2",
   external:
@@ -77,13 +82,15 @@ const pages = {
   admin: "Administration",
   classroom: "Classroom",
   presentation: "Presentation",
+  typing: "Typing Lab",
   "exit-ticket": "Exit tickets",
 };
-document.documentElement.lang = "en";
+document.documentElement.lang = page === "typing" ? "es" : "en";
 document.title = (pages[page] ? pages[page] + " | " : "") + "Supérate Classes";
 const mainSections = {
   classroom: "classes",
   presentation: "classes",
+  typing: "resources",
   "exit-ticket": "classes",
 };
 let activeSection = mainSections[page] || page;
@@ -132,6 +139,7 @@ function campusFooter() {
       "Learn",
       [
         ["pages/home.html#links", "Practice lab"],
+        ["pages/typing.html", "Typing Lab"],
         ["pages/presentation.html", "Web basics"],
         ["pages/resources.html#shorts", "Short videos"],
         ["pages/exit-ticket.html", pages["exit-ticket"]],
@@ -139,7 +147,7 @@ function campusFooter() {
     ],
     [
       "Classrooms",
-      ["Freshman", "Junior"]
+      classroomLevels
         .map((id) => `<a href="pages/classes.html?level=${id}">${levelLabel(id)}</a>`)
         .concat(link("admin")),
     ],

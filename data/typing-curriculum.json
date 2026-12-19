@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "title": "Supérate Typing Lab",
+  "interfaceLanguage": "es",
+  "defaultLayout": "us",
+  "sections": [
+    {
+      "id": "home",
+      "title": "01 / Encuentra tu punto de partida",
+      "description": "Fila guía. Los índices vuelven siempre a F y J.",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "upper",
+      "title": "02 / Abre nuevas posibilidades",
+      "description": "Fila superior. Sube un dedo y vuelve a tu base.",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "lower",
+      "title": "03 / Completa el recorrido",
+      "description": "Fila inferior. Precisión antes que velocidad.",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "basics",
+      "title": "04 / Aprende a mantener el ritmo",
+      "description": "Meta de 21 PPM con movimientos cómodos.",
+      "targetWpm": 21,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift",
+      "title": "05 / Dale forma a tus ideas",
+      "description": "Shift y mayúsculas. Usa la mano contraria.",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "patterns",
+      "title": "06 / Patrones que se repiten",
+      "description": "Entrena palabras y secuencias frecuentes.",
+      "targetWpm": 26,
+      "minAccuracy": 93
+    },
+    {
+      "id": "culture",
+      "title": "07 / Historias del mundo cercano",
+      "description": "Textos originales. Meta de 30 PPM.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers",
+      "title": "08 / Números con sentido",
+      "description": "Coordina ambas manos en la fila numérica.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols",
+      "title": "09 / El lenguaje del código",
+      "description": "Símbolos y combinaciones del teclado US.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish",
+      "title": "10 / El español también tiene su ritmo",
+      "description": "Opcional: configura US-International en el sistema para tildes y ñ.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "advanced",
+      "title": "11 / Tu siguiente versión",
+      "description": "Nueve retos de velocidad. La precisión sigue primero.",
+      "targetWpm": 45,
+      "minAccuracy": 95
+    },
+    {
+      "id": "finish",
+      "title": "12 / Sigue escribiendo tu camino",
+      "description": "El aprendizaje continúa después de la última lección.",
+      "targetWpm": 45,
+      "minAccuracy": 95
+    }
+  ],
+  "lessons": [
+    {
+      "id": "welcome",
+      "section": "home",
+      "type": "intro",
+      "title": "Tus manos ya tienen un lugar",
+      "keys": "asdfghjkl;",
+      "text": "Apoya ambos pies y relaja los hombros. Coloca la mano izquierda en A S D F y la derecha en J K L ;. Busca las marcas de F y J sin mirar. Pulsa el espacio con un pulgar. Este curso utiliza teclado US en inglés.",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-fj",
+      "section": "home",
+      "type": "keys",
+      "title": "Teclas F y J",
+      "keys": "fj",
+      "text": "ff jj fj jf fjj jff ff jj fj jf fjj jff ff jj fj jf fjj jff",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-space",
+      "section": "home",
+      "type": "keys",
+      "title": "Un espacio para respirar",
+      "keys": "fj ",
+      "text": "f j f j fj jf ff jj f j f j fj jf ff jj f j f j fj jf ff jj",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-dk",
+      "section": "home",
+      "type": "keys",
+      "title": "Teclas D y K",
+      "keys": "dfjk ",
+      "text": "dd kk dk kd fd jk df kj dd kk dk kd fd jk df kj dd kk dk kd fd jk df kj",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-sl",
+      "section": "home",
+      "type": "keys",
+      "title": "Teclas S y L",
+      "keys": "sdfjkl ",
+      "text": "ss ll sl ls sdd lkk jsl fdl ss ll sl ls sdd lkk jsl fdl ss ll sl ls sdd lkk jsl fdl",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-a-semicolon",
+      "section": "home",
+      "type": "keys",
+      "title": "Teclas A y punto y coma",
+      "keys": "asdfjkl; ",
+      "text": "aa ;; a; ;a salad; flask; ask; aa ;; a; ;a salad; flask; ask; aa ;; a; ;a salad; flask; ask;",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-gh",
+      "section": "home",
+      "type": "keys",
+      "title": "Teclas G y H",
+      "keys": "asdfghjkl; ",
+      "text": "gg hh gh hg flag hall glad dash gg hh gh hg flag hall glad dash gg hh gh hg flag hall glad dash",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-left",
+      "section": "home",
+      "type": "review",
+      "title": "Repaso de la mano izquierda",
+      "keys": "asdfg ",
+      "text": "as sad add fad gas gag dad as sad add fad gas gag dad as sad add fad gas gag dad",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-right",
+      "section": "home",
+      "type": "review",
+      "title": "Repaso de la mano derecha",
+      "keys": "hjkl; ",
+      "text": "jk kl hj ll hh j; k; l; jk kl hj ll hh j; k; l; jk kl hj ll hh j; k; l;",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-words",
+      "section": "home",
+      "type": "practice",
+      "title": "Palabras desde la fila guía",
+      "keys": "asdfghjkl; ",
+      "text": "a glad lad adds a dash; a flask has a flag; ask dad; a hall has glass;",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "home-game",
+      "section": "home",
+      "type": "game",
+      "title": "Despega con F y J",
+      "keys": "asdfghjkl; ",
+      "text": "flag hall glad salad flask dash flag hall glad salad flask dash flag hall glad salad flask dash",
+      "targetWpm": 12,
+      "minAccuracy": 85,
+      "game": "balloons"
+    },
+    {
+      "id": "home-dynamic",
+      "section": "home",
+      "type": "dynamic",
+      "title": "Tu repaso a medida",
+      "keys": "asdfghjkl; ",
+      "text": "fj jf dk sl a; gh",
+      "targetWpm": 12,
+      "minAccuracy": 85
+    },
+    {
+      "id": "upper-intro",
+      "section": "upper",
+      "type": "intro",
+      "title": "Un movimiento, una vuelta",
+      "keys": "qwertyuiop",
+      "text": "Mantén las manos cerca de la fila guía. Mueve solo el dedo que necesitas. Después de pulsar, regresa a su posición. La velocidad llega con movimientos cómodos y repetibles.",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-ru",
+      "section": "upper",
+      "type": "keys",
+      "title": "Teclas R y U",
+      "keys": "rufj ",
+      "text": "rr uu ru ur fur jar rug jug rr uu ru ur fur jar rug jug rr uu ru ur fur jar rug jug",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-ei",
+      "section": "upper",
+      "type": "keys",
+      "title": "Teclas E e I",
+      "keys": "erui ",
+      "text": "ee ii ei ie ride fire idea rule ee ii ei ie ride fire idea rule ee ii ei ie ride fire idea rule",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-wo",
+      "section": "upper",
+      "type": "keys",
+      "title": "Teclas W y O",
+      "keys": "weori ",
+      "text": "ww oo wo ow wood work flow word ww oo wo ow wood work flow word ww oo wo ow wood work flow word",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-qy",
+      "section": "upper",
+      "type": "keys",
+      "title": "Teclas Q e Y",
+      "keys": "qwyu ",
+      "text": "qq yy qy yq query your daily qq yy qy yq query your daily qq yy qy yq query your daily",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-pt",
+      "section": "upper",
+      "type": "keys",
+      "title": "Teclas P y T",
+      "keys": "ptyu ",
+      "text": "pp tt pt tp type part path paper pp tt pt tp type part path paper pp tt pt tp type part path paper",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-posture",
+      "section": "upper",
+      "type": "intro",
+      "title": "Tu postura también cuenta",
+      "keys": "",
+      "text": "Deja los hombros sueltos. Mantén las muñecas en una posición cómoda. Acerca la pantalla a una distancia que puedas leer sin inclinarte. Si notas dolor, detén la práctica y avisa a tu docente.",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-left",
+      "section": "upper",
+      "type": "review",
+      "title": "La ruta izquierda",
+      "keys": "qwertasdfg ",
+      "text": "we read a great quest; a tree grew we read a great quest; a tree grew we read a great quest; a tree grew",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-right",
+      "section": "upper",
+      "type": "review",
+      "title": "La ruta derecha",
+      "keys": "yuiophjkl; ",
+      "text": "you look up; joy; july; pull up you look up; joy; july; pull up you look up; joy; july; pull up",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-words",
+      "section": "upper",
+      "type": "practice",
+      "title": "De las teclas a las ideas",
+      "keys": "qwertyuiopasdfghjkl; ",
+      "text": "we share ideas; your work has purpose; a quiet place helps; write your first story;",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "upper-game",
+      "section": "upper",
+      "type": "game",
+      "title": "Ideas en el aire",
+      "keys": "qwertyuiopasdfghjkl; ",
+      "text": "write read story quiet share write read story quiet share write read story quiet share",
+      "targetWpm": 16,
+      "minAccuracy": 88,
+      "game": "balloons"
+    },
+    {
+      "id": "upper-dynamic",
+      "section": "upper",
+      "type": "dynamic",
+      "title": "Repaso de la fila superior",
+      "keys": "qwertyuiopasdfghjkl; ",
+      "text": "read type write share",
+      "targetWpm": 16,
+      "minAccuracy": 88
+    },
+    {
+      "id": "lower-vm",
+      "section": "lower",
+      "type": "keys",
+      "title": "Teclas V y M",
+      "keys": "vm ",
+      "text": "vv mm vm mv move vivid make river vv mm vm mv move vivid make river vv mm vm mv move vivid make river",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-c-comma",
+      "section": "lower",
+      "type": "keys",
+      "title": "Tecla C y coma",
+      "keys": "c, ",
+      "text": "cc ,, c, ,c code, care, clear, cc ,, c, ,c code, care, clear, cc ,, c, ,c code, care, clear,",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-x-period",
+      "section": "lower",
+      "type": "keys",
+      "title": "Tecla X y punto",
+      "keys": "x. ",
+      "text": "xx .. x. .x mix. next. text. xx .. x. .x mix. next. text. xx .. x. .x mix. next. text.",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-z-dash",
+      "section": "lower",
+      "type": "keys",
+      "title": "Tecla Z y guion",
+      "keys": "z- ",
+      "text": "zz -- z- -z zero-size next-step zz -- z- -z zero-size next-step zz -- z- -z zero-size next-step",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-bn",
+      "section": "lower",
+      "type": "keys",
+      "title": "Teclas B y N",
+      "keys": "bn ",
+      "text": "bb nn bn nb build begin new born bb nn bn nb build begin new born bb nn bn nb build begin new born",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "travel-index-left",
+      "section": "lower",
+      "type": "review",
+      "title": "Recorrido del índice izquierdo",
+      "keys": "rtfgvb ",
+      "text": "rfv tgb frf gtg vbv bgb rfv tgb frf gtg vbv bgb rfv tgb frf gtg vbv bgb",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "travel-index-right",
+      "section": "lower",
+      "type": "review",
+      "title": "Recorrido del índice derecho",
+      "keys": "yuhjnm ",
+      "text": "yhn ujm hjh juj mnm nyn yhn ujm hjh juj mnm nyn yhn ujm hjh juj mnm nyn",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "travel-middle",
+      "section": "lower",
+      "type": "review",
+      "title": "Recorrido de los dedos medios",
+      "keys": "edcik, ",
+      "text": "edc cde ik, ,ki dcd k,k edc cde ik, ,ki dcd k,k edc cde ik, ,ki dcd k,k",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "travel-ring",
+      "section": "lower",
+      "type": "review",
+      "title": "Recorrido de los anulares",
+      "keys": "wsxol. ",
+      "text": "wsx xsw ol. .lo sxs l.l wsx xsw ol. .lo sxs l.l wsx xsw ol. .lo sxs l.l",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "travel-pinky",
+      "section": "lower",
+      "type": "review",
+      "title": "Recorrido de los meñiques",
+      "keys": "qazp;/- ",
+      "text": "qaz zaq p;/ /;p a-a ;/; qaz zaq p;/ /;p a-a ;/; qaz zaq p;/ /;p a-a ;/;",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-tab",
+      "section": "lower",
+      "type": "keys",
+      "title": "Tab dentro de un ejercicio",
+      "keys": "\t",
+      "text": "name\tidea\nteam\tproject\ncode\tlearn",
+      "targetWpm": 21,
+      "minAccuracy": 90,
+      "hint": "Aquí Tab escribe una tabulación solo cuando es el siguiente carácter esperado. Escape pausa y libera la navegación."
+    },
+    {
+      "id": "lower-review",
+      "section": "lower",
+      "type": "practice",
+      "title": "Todo el teclado, una idea",
+      "keys": "abcdefghijklmnopqrstuvwxyz., ",
+      "text": "we can build a better web. each new project begins with one small idea, a curious mind and a little practice.",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "lower-game",
+      "section": "lower",
+      "type": "game",
+      "title": "Carrera de palabras",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "build learn create next code explore build learn create next code explore build learn create next code explore",
+      "targetWpm": 21,
+      "minAccuracy": 90,
+      "game": "sprint"
+    },
+    {
+      "id": "lower-dynamic",
+      "section": "lower",
+      "type": "dynamic",
+      "title": "El recorrido que necesitas",
+      "keys": "abcdefghijklmnopqrstuvwxyz;,. ",
+      "text": "build learn explore",
+      "targetWpm": 21,
+      "minAccuracy": 90
+    },
+    {
+      "id": "basics-break",
+      "section": "basics",
+      "type": "intro",
+      "title": "Una pausa también es progreso",
+      "keys": "",
+      "text": "Cada cierto tiempo, mira un punto lejano, relaja las manos y mueve suavemente los hombros. No necesitas practicar con tensión. La constancia vale más que una sesión demasiado larga.",
+      "targetWpm": 21,
+      "minAccuracy": 92
+    },
+    {
+      "id": "basics-look",
+      "section": "basics",
+      "type": "practice",
+      "title": "Mira el texto, no las teclas",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "find the small marks on f and j. keep your eyes on the text. slow and steady practice helps your fingers remember the way.",
+      "targetWpm": 21,
+      "minAccuracy": 92
+    },
+    {
+      "id": "basics-dynamic",
+      "section": "basics",
+      "type": "dynamic",
+      "title": "Un ritmo a tu medida",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "steady practice",
+      "targetWpm": 21,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-intro",
+      "section": "shift",
+      "type": "intro",
+      "title": "Mayúsculas con las dos manos",
+      "keys": "Shift",
+      "text": "Para escribir una mayúscula, mantén Shift con el meñique de la mano contraria a la letra. No necesitas activar Bloq Mayús. El teclado guía te mostrará la combinación.",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-fj",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas F y J",
+      "keys": "FJ",
+      "text": "FJ JF fj FJ JF fj FJ JF fj",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-dk",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas D y K",
+      "keys": "DK",
+      "text": "DK KD dk DK KD dk DK KD dk",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-sl",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas S y L",
+      "keys": "SL",
+      "text": "SL LS sl SL LS sl SL LS sl",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-ar",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas A y R",
+      "keys": "AR",
+      "text": "AR RA ar AR RA ar AR RA ar",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-eu",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas E y U",
+      "keys": "EU",
+      "text": "EU UE eu EU UE eu EU UE eu",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-vm",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas V y M",
+      "keys": "VM",
+      "text": "VM MV vm VM MV vm VM MV vm",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-zn",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas Z y N",
+      "keys": "ZN",
+      "text": "ZN NZ zn ZN NZ zn ZN NZ zn",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-xb",
+      "section": "shift",
+      "type": "keys",
+      "title": "Mayúsculas X y B",
+      "keys": "XB",
+      "text": "XB BX xb XB BX xb XB BX xb",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-text",
+      "section": "shift",
+      "type": "practice",
+      "title": "Una historia bien escrita",
+      "keys": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz. ",
+      "text": "Your next idea matters. A small step can open a new path. Learn together. Build something useful.",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "shift-dynamic",
+      "section": "shift",
+      "type": "dynamic",
+      "title": "Tu repaso con Shift",
+      "keys": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ",
+      "text": "Learn Build Share",
+      "targetWpm": 24,
+      "minAccuracy": 92
+    },
+    {
+      "id": "patterns-common",
+      "section": "patterns",
+      "type": "practice",
+      "title": "Conecta las palabras",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "the and with from learn build create share the and with from learn build create share the and with from learn build create share",
+      "targetWpm": 26,
+      "minAccuracy": 93
+    },
+    {
+      "id": "patterns-endings",
+      "section": "patterns",
+      "type": "practice",
+      "title": "Terminaciones frecuentes",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "learning coding building helping finding thinking learning coding building helping finding thinking learning coding building helping finding thinking",
+      "targetWpm": 26,
+      "minAccuracy": 93
+    },
+    {
+      "id": "patterns-dynamic",
+      "section": "patterns",
+      "type": "dynamic",
+      "title": "Patrones a tu medida",
+      "keys": "abcdefghijklmnopqrstuvwxyz ",
+      "text": "learning coding",
+      "targetWpm": 26,
+      "minAccuracy": 93
+    },
+    {
+      "id": "culture-panama",
+      "section": "culture",
+      "type": "practice",
+      "title": "Panamá conecta",
+      "keys": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ., ",
+      "text": "Panama connects two oceans and many stories. In a classroom, students connect ideas in a similar way. A question becomes a sketch, a sketch becomes code, and code becomes a tool that helps someone.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "culture-science",
+      "section": "culture",
+      "type": "practice",
+      "title": "Preguntar para descubrir",
+      "keys": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ., ",
+      "text": "Science often begins with a careful question. We observe, compare and try again. A small notebook can hold the first step toward understanding something new about the world around us.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "culture-dynamic",
+      "section": "culture",
+      "type": "dynamic",
+      "title": "Tu recorrido de precisión",
+      "keys": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ",
+      "text": "observe compare create",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-47",
+      "section": "numbers",
+      "type": "keys",
+      "title": "Números 4 y 7",
+      "keys": "47",
+      "text": "47 74 444 777 47 74 444 777 47 74 444 777",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-38",
+      "section": "numbers",
+      "type": "keys",
+      "title": "Números 3 y 8",
+      "keys": "38",
+      "text": "38 83 333 888 38 83 333 888 38 83 333 888",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-29",
+      "section": "numbers",
+      "type": "keys",
+      "title": "Números 2 y 9",
+      "keys": "29",
+      "text": "29 92 222 999 29 92 222 999 29 92 222 999",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-10",
+      "section": "numbers",
+      "type": "keys",
+      "title": "Números 1 y 0",
+      "keys": "10",
+      "text": "10 01 111 000 10 01 111 000 10 01 111 000",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-56",
+      "section": "numbers",
+      "type": "keys",
+      "title": "Números 5 y 6",
+      "keys": "56",
+      "text": "56 65 555 666 56 65 555 666 56 65 555 666",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-all",
+      "section": "numbers",
+      "type": "practice",
+      "title": "Un proyecto en cifras",
+      "keys": "0123456789 ",
+      "text": "2027 123 456 789 101 250 360 480 512 640 720 1024 2048",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "numbers-dynamic",
+      "section": "numbers",
+      "type": "dynamic",
+      "title": "Tus números por reforzar",
+      "keys": "0123456789 ",
+      "text": "123 456 789",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-dollar",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos $&",
+      "keys": "$&",
+      "text": "$ & $& $ & $& $ & $&",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-hash",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos #*",
+      "keys": "#*",
+      "text": "# * #* # * #* # * #*",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-at",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos @(",
+      "keys": "@(",
+      "text": "@ ( @( @ ( @( @ ( @(",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-bang",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos !)",
+      "keys": "!)",
+      "text": "! ) !) ! ) !) ! ) !)",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-percent",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos %^",
+      "keys": "%^",
+      "text": "% ^ %^ % ^ %^ % ^ %^",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-quotes",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos '\"",
+      "keys": "'\"",
+      "text": "' \" '\" ' \" '\" ' \" '\"",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-brackets",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos []{}",
+      "keys": "[]{}",
+      "text": "[ ] { } []{} [ ] { } []{} [ ] { } []{}",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-slash",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos \\|",
+      "keys": "\\|",
+      "text": "\\ | \\| \\ | \\| \\ | \\|",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-compare",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos <>",
+      "keys": "<>",
+      "text": "< > <> < > <> < > <>",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-math",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos -= _+",
+      "keys": "-= _+",
+      "text": "- =   _ + -= _+ - =   _ + -= _+ - =   _ + -= _+",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-tilde",
+      "section": "symbols",
+      "type": "keys",
+      "title": "Símbolos ~`",
+      "keys": "~`",
+      "text": "~ ` ~` ~ ` ~` ~ ` ~`",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-code",
+      "section": "symbols",
+      "type": "practice",
+      "title": "Una función pequeña",
+      "keys": "abcdefghijklmnopqrstuvwxyz(){}[]<>=;0123456789 ",
+      "text": "function add(a, b) { return a + b; } const total = add(4, 7);",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "symbols-dynamic",
+      "section": "symbols",
+      "type": "dynamic",
+      "title": "Tu práctica de símbolos",
+      "keys": "!@#$%^&*()[]{}-_=+;:",
+      "text": "! @ # $ %",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish-intro",
+      "section": "spanish",
+      "type": "intro",
+      "title": "Del teclado US al español",
+      "keys": "",
+      "text": "La distribución US no escribe tildes ni ñ con una sola tecla. Para estas lecciones, selecciona US-International tanto en el sistema del equipo como en los ajustes de esta práctica. La web muestra una guía, pero no cambia la configuración de Windows.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish-accents",
+      "section": "spanish",
+      "type": "keys",
+      "title": "Tildes, diéresis y eñe",
+      "keys": "áéíóúüñ",
+      "text": "á é í ó ú ü ñ café país canción pingüino mañana acción tecnología",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish-pairs",
+      "section": "spanish",
+      "type": "practice",
+      "title": "Palabras que se parecen",
+      "keys": "",
+      "text": "Hay una idea ahí. Hoy he hecho una prueba. Vamos a ver el resultado. Tuvo una buena idea. La valla está junto al jardín.",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish-why",
+      "section": "spanish",
+      "type": "practice",
+      "title": "Cada palabra en su lugar",
+      "keys": "",
+      "text": "Quiero saber por qué funciona. Aprendo porque tengo curiosidad. Explicar el porqué también ayuda a aprender. ¡Comparte tu idea! ¿Qué quieres crear?",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "spanish-dynamic",
+      "section": "spanish",
+      "type": "dynamic",
+      "title": "Precisión en español",
+      "keys": "áéíóúüñabcdefghijklmnopqrstuvwxyz ",
+      "text": "canción mañana",
+      "targetWpm": 30,
+      "minAccuracy": 94
+    },
+    {
+      "id": "advanced-45",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 1 / 45 PPM",
+      "keys": "",
+      "text": "Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work.",
+      "targetWpm": 45,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-50",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 2 / 50 PPM",
+      "keys": "",
+      "text": "When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring.",
+      "targetWpm": 50,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-55",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 3 / 55 PPM",
+      "keys": "",
+      "text": "Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step.",
+      "targetWpm": 55,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-60",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 4 / 60 PPM",
+      "keys": "",
+      "text": "Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work. When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring.",
+      "targetWpm": 60,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-63",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 5 / 63 PPM",
+      "keys": "",
+      "text": "When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring. Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step.",
+      "targetWpm": 63,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-66",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 6 / 66 PPM",
+      "keys": "",
+      "text": "Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step. Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work.",
+      "targetWpm": 66,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-69",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 7 / 69 PPM",
+      "keys": "",
+      "text": "Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work. When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring. Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step.",
+      "targetWpm": 69,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-72",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 8 / 72 PPM",
+      "keys": "",
+      "text": "When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring. Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step. Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work.",
+      "targetWpm": 72,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-75",
+      "section": "advanced",
+      "type": "practice",
+      "title": "Reto 9 / 75 PPM",
+      "keys": "",
+      "text": "Working with a team means making your ideas understandable. Name your files clearly, explain your choices and share what you discover. A mistake becomes useful when it helps the whole group take a better next step. Every useful project begins with a person and a need. Before writing code, listen carefully. Ask what is difficult, what takes too long and what could be clearer. A thoughtful question can save many hours of work. When a page works with a mouse, test it with a keyboard. Move through each control and check that the focus is visible. A simple interface should welcome different ways of learning, moving and exploring.",
+      "targetWpm": 75,
+      "minAccuracy": 95
+    },
+    {
+      "id": "advanced-dynamic",
+      "section": "advanced",
+      "type": "dynamic",
+      "title": "Tu último ajuste",
+      "keys": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ., ",
+      "text": "Learn create share",
+      "targetWpm": 45,
+      "minAccuracy": 95
+    },
+    {
+      "id": "final-project",
+      "section": "finish",
+      "type": "practice",
+      "title": "Tu próxima idea empieza aquí",
+      "keys": "",
+      "text": "Your hands know the path. Your mind can focus on the idea. Keep asking questions, help someone who is learning and build something that makes a small part of the world better. Every new skill opens another door.",
+      "targetWpm": 45,
+      "minAccuracy": 95
+    }
+  ]
+}

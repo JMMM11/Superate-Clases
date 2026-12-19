@@ -10,6 +10,8 @@ Ejecuta `node --test tests/portal.test.cjs` para revisar páginas, archivos, dat
 
 ## Campus y clases 2027
 
+El laboratorio de mecanografía está en `pages/typing.html`, con acceso desde Recursos, el footer y las tres aulas. Incluye 94 lecciones abiertas, teclado US, minijuegos y resultados de la sesión, sin cuentas. Consulta [la documentación de Typing Lab](docs/TYPING-LAB.md) para editar el currículo y conocer los límites del estado anónimo. `npm test` comprueba el portal y el motor de mecanografía.
+
 El [contexto del proyecto](docs/CONTEXTO-WEB.md) reúne las rutas, colores, reglas de contenido y pendientes. La [auditoría](docs/AUDIT-REPORT.md) registra el diagnóstico y las pruebas.
 
 Desde Inicio elige Freshmen o Junior, abre el aula y entra en Presentaciones. Hay 17 clases de Freshmen y 18 de Junior en español. Busca por tema o filtra por mes. Cada HTML abre en una pestaña nueva. La presentación breve en inglés es un repaso aparte. También puedes entrar en Practicar sin clave.
@@ -19,7 +21,7 @@ El portal funciona sin el ZIP. El importador del ZIP fue retirado para proteger 
 ## Recorrido
 
 - La portada avanza automáticamente. El logo lleva al inicio. Solo se muestran el logo y un menú de cuatro opciones en inglés.
-- Classes permite entrar en Freshmen con `freshmen2027` y Junior con `junior2027`. Son claves de demostración editables en `data/classes.js`.
+- Classes permite entrar en Freshmen con `freshmen2027`, Junior con `junior2027` y Senior con `senior2027`. Son claves de demostración editables en `data/classes.js`. Senior tiene aula y catálogo propio; sus presentaciones aparecerán cuando se añadan a `data/presentations.js` y sus títulos a `data/session-titles.js`.
 - El aula filtra por estado, título, fecha y tema. Abrir un recurso inicia su progreso. Completar y Deshacer permiten cambiarlo manualmente. La última diapositiva del repaso en inglés y la publicación en el mural del aula marcan la actividad correspondiente como completada.
 - Usa las flechas del teclado en las presentaciones. En el repaso en inglés Imprimir permite exportar a PDF. El mural general es independiente de los de Junior y Freshmen.
 - En Administración elige el nivel, edita textos y fechas, cambia el estado y publica anuncios. La fecha prevista informa al estudiante. El docente habilita el material a mano. Recarga las otras pestañas para ver los cambios.
@@ -42,6 +44,8 @@ Los datos permanecen en el navegador y puerto utilizados. El panel es público y
 Los tiempos de entrada de las tarjetas están en js/interactions.js. Los estilos de carga, los mensajes y los fundidos están en styles.css. El cambio entre páginas usa View Transitions en navegadores compatibles. Con movimiento reducido se desactivan las animaciones de interfaz. El video del campus conserva su reproducción continua.
 
 El servidor incluido devuelve 404.html para las rutas desconocidas con estado HTTP 404. Para probarlo abre una ruta inexistente como /curso/no-existe. Si publicas el portal en otro servidor, configúralo para servir 404.html desde la raíz del sitio cuando no encuentre una página.
+
+En GitHub Pages el campus está bajo `/Superate-Clases/`. La página `404.html` ajusta su base a esa carpeta antes de cargar imágenes, estilos y navegación. Las redirecciones de JavaScript resuelven desde `js/app.js` para conservar la carpeta del proyecto. Una dirección como `https://jmmm11.github.io/pages/home.html` queda fuera de este repositorio: utiliza `https://jmmm11.github.io/Superate-Clases/pages/home.html`. La 404 personalizada del proyecto cubre las rutas inexistentes dentro de `/Superate-Clases/`; controlar errores en la raíz del dominio requiere el repositorio del sitio de usuario `jmmm11.github.io`.
 
 ## Componentes opcionales
 

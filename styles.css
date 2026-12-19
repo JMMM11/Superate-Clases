@@ -415,6 +415,16 @@ p {
   font-size: 18px;
   margin-bottom: 36px;
 }
+.typing-callout { display: flex; align-items: center; gap: 20px; padding: 26px; margin: 28px 0; background: #eef6f3; border: 1px solid #d7e7e2; border-radius: 16px; }
+.typing-callout > svg { width: 34px; height: 34px; color: var(--blue); }
+.typing-callout > span { display: grid; flex: 1; gap: 6px; }
+.typing-callout strong { font-size: 22px; letter-spacing: -.03em; }
+.typing-callout small { font-size: 13px; }
+.typing-callout .typing-callout-action { display: flex; flex: none; align-items: center; gap: 8px; font-size: 13px; }
+@media (max-width: 680px) {
+  .typing-callout { flex-wrap: wrap; padding: 22px; }
+  .typing-callout .typing-callout-action { width: 100%; padding-top: 10px; }
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -493,6 +503,27 @@ small {
 .class-card[data-level="Freshman"] {
   background: var(--lime);
   color: var(--ink);
+}
+.class-card[data-level="Senior"] {
+  background: var(--ink);
+}
+.classroom-picker {
+  margin: 20px 0;
+}
+.classroom-picker .class-card h2 {
+  font-size: clamp(44px, 4vw, 58px);
+  margin: 8px 0 0;
+}
+.classroom-picker .class-card p {
+  margin: 0;
+}
+.classroom-picker .class-card span {
+  margin-top: auto;
+}
+@media (min-width: 681px) and (max-width: 950px) {
+  .classroom-picker > :last-child {
+    grid-column: 1 / -1;
+  }
 }
 .class-card strong {
   font:
