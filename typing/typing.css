@@ -1051,6 +1051,8 @@
 .tl-keyboard-keys { position: relative; }
 .tl-keyboard.has-hand-guide .tl-keyboard-keys { margin-bottom: var(--tl-hands-extra, 90px); }
 .tl-hands-overlay {
+  --tl-hand-line: #80868c;
+  --tl-hand-accent: #04b2d9;
   position: absolute;
   inset: 0 auto auto 0;
   width: 100%;
@@ -1058,15 +1060,23 @@
   pointer-events: none;
   overflow: visible;
   z-index: 2;
+  /* Las muñecas se desvanecen al salir por debajo del teclado. */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--tl-hands-extra, 90px) * .55), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--tl-hands-extra, 90px) * .55), transparent);
 }
-/* La opacidad va en el grupo: borde y piel se ven como una sola silueta translúcida. */
-.tl-hand-shape { opacity: .42; }
-.tl-hand-edge path { fill: var(--tl-ink); stroke: var(--tl-ink); stroke-width: 2.4; stroke-linejoin: round; }
-.tl-hand-skin path { fill: var(--tl-surface); }
-.tl-hand-active { fill: var(--finger-color); fill-opacity: .42; stroke: var(--finger-color); stroke-width: 2; stroke-linejoin: round; }
-.tl-hand-dot { stroke: var(--tl-surface); stroke-width: 1.5; }
+/* Solo líneas: el interior queda 100 % transparente para leer las teclas debajo. */
+.tl-hand-line {
+  fill: none;
+  stroke: var(--tl-hand-line);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 120ms ease-out, stroke-width 120ms ease-out;
+}
+.tl-hand-line.is-active { stroke: var(--tl-hand-accent); stroke-width: 3.5px; }
+@media (prefers-reduced-motion: reduce) { .tl-hand-line { transition: none; } }
 .tl-hands-overlay.is-compact { position: static; display: block; width: min(100%, 460px); height: auto; margin: 14px auto 0; }
-.tl-hands-overlay.is-compact .tl-hand-shape { opacity: .7; }
 .tl-keyboard.has-target kbd[data-key]:not(.tl-key-next) { opacity: .74; }
 .tl-keyboard kbd.tl-key-next { animation: tl-key-pulse 1.3s ease-in-out infinite; }
 @keyframes tl-key-pulse { 50% { box-shadow: 0 0 0 5px #04b2d940; } }

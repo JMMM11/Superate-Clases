@@ -699,6 +699,17 @@ const english = {
   "Cada palabra en su lugar": "Every word in its place",
   "Precisión en español": "Accuracy in Spanish",
   "Tu último ajuste": "Your final tune-up",
+  "Ajustes de práctica": "Practice settings",
+  "Cada intento cuenta.": "Every attempt counts.",
+  "¡Completaste el recorrido!": "You completed the path!",
+  "¡Meta alcanzada! Prueba otra ronda o cambia de habilidad.": "Goal reached! Try another round or switch skills.",
+  "Una práctica sin errores": "A practice with no errors",
+  "Sigue buscando un movimiento cómodo y constante.": "Keep looking for a comfortable, steady movement.",
+  "Elegir otro minijuego": "Choose another mini game",
+  "Elegir otra lección": "Choose another lesson",
+  "Tu práctica a medida": "Your custom practice",
+  "Completa al menos una práctica antes de descargar el reporte.": "Complete at least one practice before downloading the report.",
+  "Reporte descargado. No contiene nombres ni el texto de los ejercicios.": "Report downloaded. It contains no names or exercise text.",
 };
 const englishFingers = { izquierda: "left", derecha: "right", izquierdo: "left", derecho: "right" };
 const englishUnits = {
@@ -707,10 +718,21 @@ const englishUnits = {
   "módulo completado": "module completed", "módulos completados": "modules completed",
   "estación alcanzada": "station reached", "estaciones alcanzadas": "stations reached",
   "palabras correctas": "correct words", "palabra correcta": "correct word",
+  "líneas correctas": "correct lines", "línea correcta": "correct line",
   errores: "errors", error: "error",
 };
 const keyNames = { coma: "comma", punto: "period", guion: "hyphen", "punto y coma": "semicolon" };
 const englishPatterns = [
+  [/^La meta de esta práctica es (\d+)% de precisión\. Baja el ritmo y vuelve a intentarlo\.$/, (m) => `The goal for this practice is ${m[1]}% accuracy. Slow down and try again.`],
+  [/^La meta era (.+) con (\d+)% de precisión\. Sigue practicando: cada ronda te ayuda a ganar soltura\.$/, (m, t) => `The goal was ${t(m[1])} with ${m[2]}% accuracy. Keep practicing: every round builds fluency.`],
+  [/^Puedes empezar por «(.+)»\. Es una orientación: todos los niveles siguen abiertos\.$/, (m, t) => `You can start with “${t(m[1])}”. It's only a suggestion: every level stays open.`],
+  [/^Tu ronda de (.+)$/, (m, t) => "Your round of " + t(m[1])],
+  [/^de una meta de (\d+)\. (.+)\.$/, (m, t) => `of a goal of ${m[1]}. ${t(m[2])}.`],
+  [/^(.+)\. Mejor racha: (\d+) palabras\.$/, (m, t) => `${t(m[1])}. Best streak: ${m[2]} words.`],
+  [/^Mejor racha: (\d+) (\S+) (?:seguida|seguidas)\. Solo se cuentan unidades completas; los errores corregidos siguen contando en la precisión\.$/, (m) => `Best streak: ${m[1]} ${englishUnits[m[2]] || m[2]} in a row. Only complete units count; corrected errors still count toward accuracy.`],
+  [/^Velocidad en las últimas (\d+) prácticas$/, (m) => `Speed over the last ${m[1]} practices`],
+  [/^(\d+) PPM, ([\d.]+)% de precisión$/, (m) => `${m[1]} WPM, ${m[2]}% accuracy`],
+  [/^(.+) \(carácter acentuado\)$/, (m, t) => t(m[1]) + " (accented character)"],
   [/^(\d+) min de práctica$/, (m) => m[1] + " min of practice"],
   [/^(\d+) \/ (\d+) exploradas en esta sesión$/, (m) => `${m[1]} / ${m[2]} explored this session`],
   [/^(\d+) de (\d+) exploradas \/ meta (\d+) PPM$/, (m) => `${m[1]} of ${m[2]} explored / goal ${m[3]} WPM`],
