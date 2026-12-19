@@ -10,7 +10,7 @@ Ejecuta `node --test tests/portal.test.cjs` para revisar páginas, archivos, dat
 
 ## Campus y clases 2027
 
-El laboratorio de mecanografía está en `pages/typing.html`, con acceso desde Recursos, el footer y las tres aulas. Incluye 94 lecciones abiertas, teclado US, minijuegos y resultados de la sesión, sin cuentas. Consulta [la documentación de Typing Lab](docs/TYPING-LAB.md) para editar el currículo y conocer los límites del estado anónimo. `npm test` comprueba el portal y el motor de mecanografía.
+El laboratorio de mecanografía está en `typing/` (una página por sección; empieza en `typing/index.html`), con acceso desde Recursos, el footer y las tres aulas. Incluye 94 lecciones abiertas, teclado US, minijuegos y resultados de la sesión, sin cuentas. Consulta [la documentación de Typing Lab](docs/TYPING-LAB.md) para editar el currículo y conocer los límites del estado anónimo. `npm test` comprueba el portal y el motor de mecanografía.
 
 El [contexto del proyecto](docs/CONTEXTO-WEB.md) reúne las rutas, colores, reglas de contenido y pendientes. La [auditoría](docs/AUDIT-REPORT.md) registra el diagnóstico y las pruebas.
 

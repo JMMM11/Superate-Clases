@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 395" role="img" aria-labelledby="title description">
+  <title id="title">Posición inicial de ambas manos en un teclado US</title>
+  <desc id="description">Vista superior. Meñique, anular, medio e índice izquierdos sobre A, S, D y F. Índice, medio, anular y meñique derechos sobre J, K, L y punto y coma. Ambos pulgares descansan cerca de la barra espaciadora.</desc>
+  <defs>
+    <style>
+      .key{fill:#fff;stroke:#cedfe7;stroke-width:1.3}.guide{fill:#e6f4f8;stroke:#03588c;stroke-width:1.5}
+      .letter{font:500 15px Arial,sans-serif;fill:#2f3273;text-anchor:middle;dominant-baseline:middle}
+      .small{font:11px Arial,sans-serif;fill:#526a7c;text-anchor:middle}
+      .hand{fill:#e6c6ae;fill-opacity:.46;stroke:#8c6d56;stroke-width:1.8;stroke-linejoin:round}
+      .mark{fill:#03588c}.dot{fill:#04b2d9;stroke:#03588c;stroke-width:1}
+    </style>
+    <g id="hand">
+      <path class="hand" d="M143 326C132 292 121 251 125 220L119 132C118 119 135 116 139 129L147 211L160 125C162 110 179 111 179 127L178 208L207 119C211 105 228 111 225 126L210 214L255 127C263 112 279 121 273 137L243 231L288 223C304 218 310 236 297 246L258 290L245 326L245 364H155V326Z"/>
+    </g>
+  </defs>
+  <rect width="760" height="395" rx="16" fill="#fff"/>
+  <rect x="24" y="18" width="712" height="232" rx="16" fill="#eef5f8" stroke="#dce6eb"/>
+  <g class="key">
+    <rect x="32" y="40" width="50" height="44" rx="6"/><rect x="90" y="40" width="44" height="44" rx="6"/><rect x="138" y="40" width="44" height="44" rx="6"/><rect x="186" y="40" width="44" height="44" rx="6"/><rect x="234" y="40" width="44" height="44" rx="6"/><rect x="282" y="40" width="44" height="44" rx="6"/><rect x="330" y="40" width="44" height="44" rx="6"/><rect x="378" y="40" width="44" height="44" rx="6"/><rect x="426" y="40" width="44" height="44" rx="6"/><rect x="474" y="40" width="44" height="44" rx="6"/><rect x="522" y="40" width="44" height="44" rx="6"/><rect x="570" y="40" width="44" height="44" rx="6"/><rect x="618" y="40" width="44" height="44" rx="6"/><rect x="666" y="40" width="44" height="44" rx="6"/>
+    <rect x="32" y="100" width="61" height="44" rx="6"/><rect x="294" y="100" width="44" height="44" rx="6"/><rect x="342" y="100" width="44" height="44" rx="6"/><rect x="582" y="100" width="44" height="44" rx="6"/><rect x="634" y="100" width="76" height="44" rx="6"/>
+    <rect x="32" y="156" width="85" height="36" rx="6"/><rect x="126" y="156" width="44" height="36" rx="6"/><rect x="174" y="156" width="44" height="36" rx="6"/><rect x="222" y="156" width="44" height="36" rx="6"/><rect x="270" y="156" width="44" height="36" rx="6"/><rect x="318" y="156" width="44" height="36" rx="6"/><rect x="366" y="156" width="44" height="36" rx="6"/><rect x="414" y="156" width="44" height="36" rx="6"/><rect x="462" y="156" width="44" height="36" rx="6"/><rect x="510" y="156" width="44" height="36" rx="6"/><rect x="558" y="156" width="44" height="36" rx="6"/><rect x="610" y="156" width="100" height="36" rx="6"/>
+  </g>
+  <g class="guide">
+    <rect x="102" y="100" width="44" height="44" rx="6"/><rect x="150" y="100" width="44" height="44" rx="6"/><rect x="198" y="100" width="44" height="44" rx="6"/><rect x="246" y="100" width="44" height="44" rx="6"/>
+    <rect x="390" y="100" width="44" height="44" rx="6"/><rect x="438" y="100" width="44" height="44" rx="6"/><rect x="486" y="100" width="44" height="44" rx="6"/><rect x="534" y="100" width="44" height="44" rx="6"/>
+    <rect x="212" y="202" width="296" height="34" rx="6"/>
+  </g>
+  <use href="#hand"/><use href="#hand" transform="translate(680 0) scale(-1 1)"/>
+  <g class="letter">
+    <text x="57" y="63" font-size="11">Tab</text><text x="112" y="63">Q</text><text x="160" y="63">W</text><text x="208" y="63">E</text><text x="256" y="63">R</text><text x="304" y="63">T</text><text x="352" y="63">Y</text><text x="400" y="63">U</text><text x="448" y="63">I</text><text x="496" y="63">O</text><text x="544" y="63">P</text><text x="592" y="63">[</text><text x="640" y="63">]</text><text x="688" y="63">\</text>
+    <text x="62" y="123" font-size="11">Caps</text><text x="124" y="117">A</text><text x="172" y="117">S</text><text x="220" y="117">D</text><text x="268" y="117">F</text><text x="316" y="123">G</text><text x="364" y="123">H</text><text x="412" y="117">J</text><text x="460" y="117">K</text><text x="508" y="117">L</text><text x="556" y="117">;</text><text x="604" y="123">'</text><text x="672" y="123" font-size="11">Enter</text>
+    <text x="74" y="175" font-size="11">Shift</text><text x="148" y="175">Z</text><text x="196" y="175">X</text><text x="244" y="175">C</text><text x="292" y="175">V</text><text x="340" y="175">B</text><text x="388" y="175">N</text><text x="436" y="175">M</text><text x="484" y="175">,</text><text x="532" y="175">.</text><text x="580" y="175">/</text><text x="660" y="175" font-size="11">Shift</text><text x="360" y="220" font-size="12">Space</text>
+  </g>
+  <g class="mark"><rect x="261" y="135" width="14" height="2" rx="1"/><rect x="405" y="135" width="14" height="2" rx="1"/></g>
+  <g class="dot"><circle cx="124" cy="137" r="3"/><circle cx="172" cy="137" r="3"/><circle cx="220" cy="137" r="3"/><circle cx="268" cy="137" r="3"/><circle cx="412" cy="137" r="3"/><circle cx="460" cy="137" r="3"/><circle cx="508" cy="137" r="3"/><circle cx="556" cy="137" r="3"/></g>
+  <text class="small" x="200" y="386">Mano izquierda</text><text class="small" x="480" y="386">Mano derecha</text>
+</svg>

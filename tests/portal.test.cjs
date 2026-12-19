@@ -42,7 +42,7 @@ before(async () => {
 after(() => server.close());
 test("Páginas y archivos locales", async () => {
   const pages =
-    "index home classes classroom resources about exit-ticket presentation admin typing".split(
+    "index home classes classroom resources about exit-ticket presentation admin typing/index typing/games typing/stats typing/history typing/path typing/settings".split(
       " ",
     );
   const paths = new Set([
@@ -61,18 +61,19 @@ test("Páginas y archivos locales", async () => {
     "assets/terminal.svg",
   ]);
   for (const name of pages) {
-    const result = await fetch(base + (name === "index" ? "" : "pages/") + name + ".html");
+    const typing = name.startsWith("typing/");
+    const result = await fetch(base + (name === "index" || typing ? "" : "pages/") + name + ".html");
     assert.equal(result.status, 200, name);
     const html = await result.text();
     assert.equal(html.includes('<base href="../"'), name !== "index", name);
-    assert.ok(html.includes('data-page="' + name + '"'));
+    assert.ok(html.includes('data-page="' + (typing ? "typing" : name) + '"'), name);
     assert.ok(html.includes('src="js/loading.js"'));
     assert.ok(html.includes('src="js/states.js"'));
     if (name === "home") {
       assert.match(html, /poster="assets\/building.webp"/);
       assert.doesNotMatch(html, /film-control/);
     }
-    if (name !== "index" && name !== "home" && name !== "typing")
+    if (name !== "index" && name !== "home" && !typing)
       assert.match(html, /class="skeleton"/);
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g))
       if (!url.startsWith("https:") && url !== "../") paths.add(url);
@@ -191,10 +192,14 @@ test("Presentaciones de estudiantes 2027 por nivel sin materiales docentes", asy
 });
 
 test("Cabecera compartida y efectos con carga diferida", async () => {
-  const files = ["index.html", "404.html"].concat(
-    fs.readdirSync(path.join(__dirname, "../pages")).map((f) => "pages/" + f),
-  );
-  assert.equal(files.length, 11);
+  // pages/typing.html solo redirige a typing/; las secciones de Typing Lab viven en typing/.
+  const files = ["index.html", "404.html"]
+    .concat(
+      fs.readdirSync(path.join(__dirname, "../pages")).map((f) => "pages/" + f),
+      fs.readdirSync(path.join(__dirname, "../typing")).filter((f) => f.endsWith(".html")).map((f) => "typing/" + f),
+    )
+    .filter((f) => f !== "pages/typing.html");
+  assert.equal(files.length, 16);
   for (const file of files) {
     const html = await (await fetch(base + file)).text();
     assert.equal(

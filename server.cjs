@@ -17,14 +17,14 @@ const types = {
 };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
-  const name = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+  const name = (url.pathname.slice(1) || "index.html").replace(/(^|\/)$/, "$1index.html");
   const type = types[path.extname(name).slice(1)];
   const file = path.join(__dirname, name);
   if (
     !type ||
     (type === "application/json" && name !== "data/typing-curriculum.json") ||
     (!/^presentations\/2027\/(?:Junior|Freshman|Senior)\/\d{2}\.html$/.test(name) &&
-      !/^(?:(?:assets|data|js|pages)\/)?[\w-]+\.\w+$/.test(name)) ||
+      !/^(?:(?:assets|data|js|pages|typing)\/)?[\w-]+\.\w+$/.test(name)) ||
     !fs.existsSync(file)
   ) {
     const missing = fs.readFileSync(path.join(__dirname, "404.html"));

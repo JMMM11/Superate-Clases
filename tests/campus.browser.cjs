@@ -17,12 +17,21 @@ async function run() {
     p.on("request", (request) => files.push(request.url()));
     const go = (file) =>
       p.goto(origin + file, { waitUntil: "domcontentloaded" });
-    await p.addInitScript(() =>
-      localStorage.setItem("superate:language", JSON.stringify("es")),
-    );
     await go("pages/home.html");
     assert.equal(await p.locator("html").getAttribute("lang"), "en");
-    assert.equal(await p.locator("#language,.tools").count(), 0);
+    // EN/ES: español al elegirlo, y de vuelta al inglés.
+    await p.locator('.lang-switch [lang="es"]').tap();
+    await p.waitForFunction(() => document.documentElement.lang === "es");
+    await p.waitForSelector("#copy h1");
+    assert.deepEqual(await p.locator("#menu a").allTextContents(), [
+      "Inicio",
+      "Clases",
+      "Recursos",
+      "Acerca de",
+    ]);
+    assert.equal(await p.locator("#copy h1").textContent(), "Supérate Classes");
+    await p.locator('.lang-switch [lang="en"]').tap();
+    await p.waitForFunction(() => document.documentElement.lang === "en");
     assert.deepEqual(await p.locator("#menu a").allTextContents(), [
       "Home",
       "Classes",

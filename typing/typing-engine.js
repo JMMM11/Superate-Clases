@@ -9,15 +9,14 @@
     String(text).normalize("NFC").replace(/\r\n?/g, "\n");
   const defaults = {
     theme: "campus",
-    appearance: "light",
     font: "mono",
     fontSize: 28,
     keyboard: true,
-    hands: true,
+    hands: "over",
     sound: false,
     contrast: false,
     layout: "us",
-    keyStyle: "classic",
+    keyStyle: "color",
   };
   const themes = [
     { id: "campus", name: "Campus", description: "Luz y azul Supérate" },

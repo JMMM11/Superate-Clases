@@ -226,7 +226,6 @@ const glossary = [
     ["Problem tree (árbol de problemas)", "A drawing with the problem in the trunk, causes in the roots and effects in the branches.", "Dibujo con el problema en el tronco, las causas en las raíces y los efectos en las ramas."],
     ["Survey (encuesta)", "The same questions asked to many people to collect data.", "Las mismas preguntas hechas a muchas personas para reunir datos."],
     ["Bias (sesgo)", "Something that pushes the answers to one side, like a question that suggests the reply.", "Algo que empuja las respuestas hacia un lado, como una pregunta que sugiere qué contestar."],
-    ["Exit ticket", "The short questions you answer on paper before leaving class.", "Las preguntas cortas que respondes en papel antes de salir de clase."],
   ]],
   [["Tools", "Herramientas"], [
     ["Visual Studio Code", "The program where you write your code.", "El programa donde escribes tu código."],

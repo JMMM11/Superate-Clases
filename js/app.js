@@ -30,7 +30,10 @@ function read(key, fallback) {
 }
 const save = (key, data) =>
   localStorage.setItem("superate:" + key, JSON.stringify(data));
-const tr = (pair) => pair[0];
+// Inglés por defecto. El botón EN/ES guarda la elección en este navegador.
+const lang = read("language", "en") === "es" ? "es" : "en";
+const tr = (pair) => pair[lang === "es" ? 1 : 0];
+const locale = lang === "es" ? "es-PA" : "en-US";
 const escapeText = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -83,9 +86,11 @@ const pages = {
   classroom: "Classroom",
   presentation: "Presentation",
   typing: "Typing Lab",
-  "exit-ticket": "Exit tickets",
+  "exit-ticket": "Questions",
 };
-document.documentElement.lang = page === "typing" ? "es" : "en";
+document.documentElement.lang = lang;
+// Typing Lab nace en español: el idioma lo marca la página para poder traducir su interfaz.
+if (page === "typing") main.removeAttribute("lang");
 document.title = (pages[page] ? pages[page] + " | " : "") + "Supérate Classes";
 const mainSections = {
   classroom: "classes",
@@ -123,13 +128,13 @@ const card = (
  <h2>${escapeText(title)}</h2><div>${escapeText(description)}</div><small>${escapeText(tag)}</small></a>`;
 
 function campusFooter() {
-  const clock = new Intl.DateTimeFormat("en-US", {
+  const clock = new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
     timeZone: "America/Panama",
   });
-  const year = new Intl.DateTimeFormat("en-US", {
+  const year = new Intl.DateTimeFormat(locale, {
     year: "numeric",
     timeZone: "America/Panama",
   });
@@ -139,7 +144,6 @@ function campusFooter() {
       "Learn",
       [
         ["pages/home.html#links", "Practice lab"],
-        ["pages/typing.html", "Typing Lab"],
         ["pages/presentation.html", "Web basics"],
         ["pages/resources.html#shorts", "Short videos"],
         ["pages/exit-ticket.html", pages["exit-ticket"]],
@@ -210,4 +214,73 @@ function campusFooter() {
       behavior: reduced.matches ? "instant" : "smooth",
     });
   };
+}
+
+// Traduce los textos fijos con data/i18n.js, también los que se pintan después:
+// al español en todo el sitio y al inglés en Typing Lab, que está escrito en español.
+const [words, wordPatterns] =
+  typeof spanish === "undefined"
+    ? [null, []]
+    : lang === "es"
+      ? [spanish, spanishPatterns]
+      : page === "typing" ? [english, englishPatterns] : [null, []];
+function translateText(text) {
+  const key = text.replace(/\s+/g, " ").trim();
+  if (!key || !words) return text;
+  let done = Object.hasOwn(words, key) ? words[key] : undefined;
+  for (const [pattern, build] of done === undefined ? wordPatterns : []) {
+    const match = key.match(pattern);
+    if (match && (done = build(match, (part) => translateText(part).trim())) !== undefined) break;
+  }
+  if (done === undefined) return text;
+  const [, lead, , tail] = text.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  return lead + done + tail;
+}
+// Código, campos de texto y elementos con su propio idioma quedan como están.
+const untranslated = "script,style,code,pre,kbd,[translate=no],:not(html)[lang],.tl-target,#tl-source-text,.tl-game-word,#tl-game-word";
+const translatable = ["aria-label", "placeholder", "title", "alt"];
+function translateNode(node) {
+  if (node.nodeType === 3) {
+    if (node.parentElement?.closest(untranslated)) return;
+    const done = translateText(node.data);
+    if (done !== node.data) node.data = done;
+    return;
+  }
+  if (node.nodeType !== 1 || node.closest(untranslated)) return;
+  const walker = document.createTreeWalker(node, 5, {
+    acceptNode: (item) => (item.nodeType === 1 && item.matches(untranslated) ? 2 : 1),
+  });
+  for (let item = node; item; item = walker.nextNode()) {
+    if (item.nodeType === 3) {
+      const done = translateText(item.data);
+      if (done !== item.data) item.data = done;
+    } else
+      for (const name of translatable) {
+        const value = item.getAttribute(name);
+        const done = value && translateText(value);
+        if (done && done !== value) item.setAttribute(name, done);
+      }
+  }
+}
+if (words) {
+  const translatePage = () => {
+    translateNode(document.body);
+    document.title = translateText(document.title);
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.content = translateText(meta.content);
+  };
+  translatePage();
+  new MutationObserver((changes) => {
+    for (const change of changes) {
+      if (change.type === "childList") change.addedNodes.forEach(translateNode);
+      else translateNode(change.target);
+    }
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: translatable,
+  });
+  document.addEventListener("DOMContentLoaded", translatePage);
 }

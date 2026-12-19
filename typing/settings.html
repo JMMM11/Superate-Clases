@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <base href="../" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Typing Lab | Supérate Classes</title>
+    <meta
+      name="description"
+      content="Practica mecanografía en Supérate Classes. Lecciones abiertas, teclado US, minijuegos, precisión y velocidad sin crear una cuenta."
+    />
+    <link rel="icon" href="assets/fav-icon.png" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/Inter.ttf"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="states.css" />
+    <link rel="stylesheet" href="typing/typing.css" />
+    <script defer src="js/navigation.js"></script>
+  </head>
+  <body data-page="typing" data-typing-view="settings">
+    <main class="wrap" lang="es">
+      <div id="typing-app" class="tl-app" aria-busy="true">
+        <p class="tl-loading" role="status">
+          Preparando tu espacio de práctica…
+        </p>
+      </div>
+    </main>
+    <noscript
+      >Activa JavaScript para practicar mecanografía. No necesitas crear una
+      cuenta.</noscript
+    >
+    <script src="js/loading.js"></script>
+    <script src="data/i18n.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/states.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="typing/typing-engine.js"></script>
+    <script src="typing/typing-games.js"></script>
+    <script src="typing/typing-hands.js"></script>
+    <script src="typing/typing.js"></script>
+  </body>
+</html>

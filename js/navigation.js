@@ -10,9 +10,19 @@
    <nav id="menu" aria-label="Main navigation">
 <div class="nav-slot">${["home", "classes", "resources", "about"].map((id, i) => link(id, glyph(["home", "school", "book", "info"][i]))).join("")}</div>
    </nav>
+   <div class="lang-switch" role="group" aria-label="Language">${["en", "es"].map((code) => `<button type="button" lang="${code}" aria-pressed="${code === lang}" aria-label="${code === "en" ? "English" : "Español"}">${code.toUpperCase()}</button>`).join("")}</div>
  </header>`,
   );
 
+  // Cambio de idioma suave: la página se desvanece y la nueva entra con la transición de vista.
+  function chooseLanguage(code) {
+    if (code === lang || !savePreference("language", code)) return;
+    document.documentElement.classList.add("lang-leaving");
+    setTimeout(() => location.replace(location.href), reduced.matches ? 0 : 320);
+  }
+  const languages = $(".lang-switch");
+  for (const button of languages.querySelectorAll("button"))
+    button.onclick = () => chooseLanguage(button.lang);
   main.tabIndex = -1;
   const jump = document.createElement("button");
   jump.className = "skip";
@@ -59,8 +69,11 @@
     )
       return;
     requested = true;
-    import("../assets/nav-water.js?v=65b10f096b40")
-      .then((module) => module.enhanceNavigation(menu))
+    import("../assets/nav-water.js?v=111ecb6127d6")
+      .then((module) => {
+        module.enhanceNavigation(menu);
+        module.enhanceLanguage(languages, chooseLanguage);
+      })
       .catch(() => {
         // La barra inicial conserva todas sus acciones si la mejora opcional falla.
         requested = false;

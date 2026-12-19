@@ -16,7 +16,7 @@ if (
       pages.resources,
       "Find tools, tutorials and documentation for your next project.",
     ) +
-    `<a class="typing-callout" href="pages/typing.html">${glyph("keyboard")}<span><strong>Supérate Typing Lab</strong><small>Open typing lessons, live speed and accuracy, and quick games. No account needed.</small></span><span class="typing-callout-action">Start practicing ${arrow}</span></a>` +
+    `<section id="typing-lab" class="typing-callout" aria-labelledby="typing-lab-heading"><div class="typing-callout-copy"><div class="kicker">${glyph("keyboard")} Open practice</div><h2 id="typing-lab-heading">Supérate Typing Lab</h2><p>Build speed and confidence with typing lessons and quick games. Open to everyone, with no account or classroom password.</p></div><a class="btn" href="typing/index.html">${glyph("keyboard")} Start practicing</a></section>` +
     `<figure class="library-photo"><img decoding="async" src="assets/photo-library.webp" alt="Library of the center with full bookshelves and a round table" width="1600" height="900"></figure>` +
     `<a class="return" href="${location.pathname + location.search}#glossary">${glyph("book")} Glossary</a> <a class="return" href="${location.pathname + location.search}#shorts">${glyph("play")} Short lessons</a><div class="row toolbar">${search()}<select id="topic" aria-label="Topic">${options([["", "All topics"], ...Object.entries(topics).map(([id, name]) => [id, tr(name)])])}</select></div><div class="grid"></div>`;
   if (typeof glossary !== "undefined") showGlossary();
@@ -31,14 +31,14 @@ if (
     fields: ([name, url, topic, symbol, en, sp, advanced]) => [
       name,
       topic,
-      tag(topic, advanced) + " " + en,
+      tag(topic, advanced) + " " + tr([en, sp]),
     ],
     draw: ([name, url, topic, symbol, en, sp, advanced]) =>
       card(
         /^https?:\/\//.test(url) ? url : "404.html",
         symbol,
         name,
-        en,
+        tr([en, sp]),
         tag(topic, advanced),
         true,
       ),
@@ -96,7 +96,7 @@ if (
       const row = deck.slides[i];
       if (!Array.isArray(row) || row.length < 6) throw Error();
       const [topic, en, sp, a, b, code, image] = row;
-      return `<article><small>${escapeText(topic)} ${i + 1} / ${count}</small><h2>${escapeText(en)}</h2><p>${escapeText(a)}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(en)}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
+      return `<article><small>${escapeText(topic)} ${i + 1} / ${count}</small><h2>${escapeText(tr([en, sp]))}</h2><p>${escapeText(tr([a, b]))}</p>${image ? `<img decoding="async" src="${escapeText(image)}" alt="${escapeText(tr([en, sp]))}">` : ""}<pre><code>${escapeText(code)}</code></pre></article>`;
     }
     function show(i) {
       index = Math.min(count - 1, Math.max(0, i));
@@ -163,7 +163,7 @@ if (page === "exit-ticket") {
     intro(
       levelLabel(group),
       pages["exit-ticket"],
-      "What did you learn today? Share an idea or a question. This wall is visible only in this browser.",
+      "Ask about a topic or a bug. This wall is visible only in this browser.",
     ) +
     `<form><div class="grid two"><label>Name (optional)<input id="name" maxlength="60"></label>
  <label>Category<select id="category">${options(list)}</select></label></div>
@@ -174,7 +174,7 @@ if (page === "exit-ticket") {
    ["desc", "Newest first"],
    ["asc", "Oldest first"],
  ])}</select></div><div class="grid wall" aria-live="polite"></div>`;
-  if (params.get("category") === "question") $("#category").value = "question";
+  $("#category").value = "question";
   function render() {
     $(".wall").innerHTML =
       posts
@@ -218,9 +218,7 @@ if (page === "exit-ticket") {
     };
     if (!persist(e.target, key, [...posts, post])) return;
     posts.push(post);
-    finishMaterial(
-      params.get("category") === "question" ? "questions" : "exit",
-    );
+    finishMaterial("questions");
     feedback(e.target, "Response added to this wall.");
     $("#response").value = "";
     $("#filter").value = "";
@@ -269,7 +267,7 @@ function showSessions() {
     .filter((item) => item.level === level)
     .map((item) => ({
       ...item,
-      title: sessionTitles[level][Number(item.id) - 1],
+      title: lang === "es" ? item.title : sessionTitles[level][Number(item.id) - 1],
     }));
   main.innerHTML =
     `<a class="return" href="${back}">${glyph("back")} Back to class</a>` +
@@ -300,7 +298,7 @@ function showSessions() {
     const entry = event.target.closest("[data-session]");
     if (entry) savePreference(recentKey, entry.dataset.session);
   });
-  const date = new Intl.DateTimeFormat("en-US", {
+  const date = new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -332,7 +330,7 @@ function showGlossary() {
     `<section id="glossary"><div class="kicker">${glyph("book")} Dictionary</div><h2>Words we use in class</h2>
  <input type="search" id="glossary-search" aria-label="Search the glossary" placeholder="CRUD, etiqueta, variable...">
  <p role="status"></p>
- ${glossary.map(([topic, terms], i) => `<details ${i ? "" : "open"}><summary>${tr(topic)} <span lang="es">${topic[1]}</span></summary><dl>${terms.map(([term, en, es]) => `<div><dt>${escapeText(term)}</dt><dd>${escapeText(en)}</dd><dd lang="es">${escapeText(es)}</dd></div>`).join("")}</dl></details>`).join("")}</section>`,
+ ${glossary.map(([topic, terms], i) => `<details ${i ? "" : "open"}><summary>${tr(topic)} <span lang="es">${topic[1]}</span></summary><dl>${terms.map(([term, en, es]) => `<div><dt>${escapeText(term)}</dt>${lang === "es" ? "" : `<dd>${escapeText(en)}</dd>`}<dd lang="es">${escapeText(es)}</dd></div>`).join("")}</dl></details>`).join("")}</section>`,
   );
   const section = $("#glossary");
   const plain = (text) =>

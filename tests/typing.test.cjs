@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const Core = require("../js/typing-engine.js");
+const Core = require("../typing/typing-engine.js");
 const curriculum = JSON.parse(
   fs.readFileSync(
     require("node:path").join(__dirname, "../data/typing-curriculum.json"),

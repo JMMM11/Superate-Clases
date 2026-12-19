@@ -5,14 +5,6 @@ const passwords = {
 };
 const materials = [
   {
-    id: "typing",
-    icon: "keyboard",
-    title: ["Typing Lab", "Laboratorio de mecanografía"],
-    text: ["Build typing speed and accuracy with open lessons and short games. No account needed.", "Practica velocidad y precisión con lecciones abiertas y juegos cortos. Sin cuenta."],
-    url: "pages/typing.html",
-    date: "",
-  },
-  {
     id: "slides",
     icon: "slides",
     title: ["Presentations", "Presentaciones"],
@@ -47,16 +39,6 @@ const materials = [
     title: ["Questions", "Preguntas"],
     text: ["Ask about a topic or a bug.", "Pregunta sobre un tema o un error."],
     url: "pages/exit-ticket.html?category=question",
-  },
-  {
-    id: "exit",
-    icon: "check",
-    title: ["Exit tickets", "Boletos de salida"],
-    text: [
-      "Write one thing you learned today.",
-      "Escribe algo que aprendiste hoy.",
-    ],
-    url: "pages/exit-ticket.html",
   },
   {
     id: "test",

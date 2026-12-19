@@ -57,3 +57,42 @@ export function enhanceNavigation(menu: HTMLElement) {
     slot.querySelectorAll("a")[focused]?.focus({ preventScroll: true });
   menu.dataset.enhanced = "true";
 }
+
+// El botón EN/ES usa la misma gota de agua que el menú. Los botones del HTML siguen siendo la fuente.
+export function enhanceLanguage(
+  group: HTMLElement,
+  choose: (code: string) => void,
+) {
+  const buttons = Array.from(group.querySelectorAll("button"));
+  if (buttons.length !== 2 || group.dataset.enhanced) return;
+  const active = Math.max(
+    0,
+    buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true"),
+  );
+  const codes = buttons.map((b) => b.lang);
+  const items = buttons.map((b) => ({
+    label: b.textContent!.trim(),
+    fx: "none" as NimbusFx,
+  }));
+  const original = group.innerHTML;
+  const root = createRoot(group, {
+    onUncaughtError: () => {
+      group.innerHTML = original;
+      delete group.dataset.enhanced;
+    },
+  });
+  flushSync(() =>
+    root.render(
+      <LiquidNavbar
+        embedded
+        defaultActive={active}
+        items={items}
+        className="select-none touch-manipulation"
+        tone={document.body.dataset.page === "home" ? "dark" : "light"}
+        compact={false}
+        onChange={(i) => choose(codes[i])}
+      />,
+    ),
+  );
+  group.dataset.enhanced = "true";
+}

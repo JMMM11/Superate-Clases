@@ -61,7 +61,7 @@ function mountHome() {
   window.addEventListener("pageshow", resumeVideo);
   $("#copy").innerHTML =
     `<div class="kicker">${glyph("code")} Student campus</div>
- <h1 aria-label="Supérate Classes"><span aria-hidden="true">Supérate </span><em aria-hidden="true">Classes</em></h1>`;
+ <h1 aria-label="Supérate Classes" translate="no"><span aria-hidden="true">Supérate </span><em aria-hidden="true">Classes</em></h1>`;
   typeHeadlines($("#copy h1"));
   const track = $(".tech-track");
   const repeat = track.cloneNode(true);
@@ -69,16 +69,19 @@ function mountHome() {
   track.after(repeat);
   const statement = $(".statement p");
   statement.innerHTML =
-    "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.";
+    tr([
+      "At ¡Supérate!, we turn <em>questions</em> into code and code into <em>projects</em> for our community.",
+      "En ¡Supérate!, convertimos <em>preguntas</em> en código y el código en <em>proyectos</em> para nuestra comunidad.",
+    ]);
   reveal(statement);
 }
 
 function typeHeadlines(title) {
   const phrases = [
     ["Supérate ", "Classes"],
-    ["Think, plan, ", "code"],
-    ["Imagine it, ", "build it"],
-    ["Build, test, ", "repeat"],
+    tr([["Think, plan, ", "code"], ["Piensa, planea, ", "programa"]]),
+    tr([["Imagine it, ", "build it"], ["Imagínalo, ", "constrúyelo"]]),
+    tr([["Build, test, ", "repeat"], ["Crea, prueba, ", "repite"]]),
   ];
   const [lead, accent] = title.children;
   let index = 0, count = phrases[0].join("").length, deleting = true;

@@ -40,7 +40,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
     return feed
       .map(
         ([en, sp, date], i) =>
-          `<article><small>${i === messages.length ? "Sample announcement, " : ""}${escapeText(date)}</small><p>${escapeText(en || en || sp)}</p></article>`,
+          `<article><small>${i === messages.length ? "Sample announcement, " : ""}${escapeText(date)}</small><p>${escapeText(tr([en, sp]) || en || sp)}</p></article>`,
       )
       .join("");
   }
@@ -54,7 +54,7 @@ if (typeof passwords !== "undefined" && typeof materials !== "undefined") {
       intro(
         "Your learning path",
         "Choose your <span>classroom.</span>",
-        "Each space has its own presentations, activities, announcements, evaluations and exit tickets.",
+        "Each space has its own presentations, activities, announcements, evaluations and questions.",
       ) +
       `<div class="grid classroom-picker">${levels
         .map(
